@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import { missions } from "./data";
+import { missions } from "./missionStore";
 import type { Mission, Mode, Work } from "./model";
 import { Icon } from "./ui";
 import "./RoleHome.css";
@@ -128,7 +128,7 @@ export function RoleHome({
               <button
                 onClick={() => {
                   if (menu.current) menu.current.open = false;
-                  create(missions[0]);
+                  if (missions[0]) create(missions[0]);
                 }}
               >
                 {t("첫 작품 만들기")}

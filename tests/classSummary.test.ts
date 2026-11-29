@@ -45,7 +45,7 @@ describe("학급 작품 모으기", () => {
     const [head, row] = csv.slice(1).split("\r\n");
     expect(head).toContain("문제와 요구사항");
     expect(head).toContain(
-      "힌트 사용,역할 교대,버그 탐정 일지,최근 수정,스스로: 문제와 요구사항",
+      "힌트 사용,도전 과제 달성,역할 교대,버그 탐정 일지,최근 수정,스스로: 문제와 요구사항",
     );
     expect(row).toContain(`"'=HYPERLINK(""x"")"`);
     expect(row).toContain("설명·적용,수행,시작,미평가");

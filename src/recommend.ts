@@ -1,4 +1,4 @@
-import { missions } from "./data";
+import { missions } from "./missionStore";
 import { kinds, stageDone } from "./model";
 import type { Mission, Work } from "./model";
 // 미션 추천: 내가 한 것을 보고 다음에 해 볼 미션을 셋까지 고른다. 순위나 점수는 쓰지 않는다.

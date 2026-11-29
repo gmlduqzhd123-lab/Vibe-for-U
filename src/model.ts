@@ -252,6 +252,8 @@ export type Work = {
   feedback: Feedback | null;
   // 미션 힌트를 몇 번째까지 열어 보았는지(0 = 열지 않음)
   hintsUsed: number;
+  // 달성한 도전 과제의 이름표(challenges.ts의 id). 한 번 달성하면 설정을 다시 바꿔도 남는다. 없으면 아직 달성한 것이 없다.
+  challengesMet?: string[];
   // 학생이 과정 평가표로 스스로 매긴 단계
   selfAssessment: Feedback | null;
 };

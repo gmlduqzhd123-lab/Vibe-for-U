@@ -7,11 +7,13 @@ describe("CI 설정", () => {
     const version = JSON.parse(
       readFileSync("node_modules/@playwright/test/package.json", "utf8"),
     ).version;
-    const yml = readFileSync(".github/workflows/browser-tests.yml", "utf8");
+    const yml =
+      readFileSync(".github/workflows/browser-tests.yml", "utf8") +
+      readFileSync(".github/workflows/pages.yml", "utf8");
     const tags = [
       ...yml.matchAll(/mcr\.microsoft\.com\/playwright:v([\d.]+)-/g),
     ];
-    expect(tags.length).toBeGreaterThan(0);
+    expect(tags.length).toBeGreaterThanOrEqual(3);
     for (const m of tags) expect(m[1]).toBe(version);
   });
 });

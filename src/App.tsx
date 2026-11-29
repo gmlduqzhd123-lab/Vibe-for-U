@@ -34,7 +34,7 @@ import {
   now,
   clone,
 } from "./model";
-import { missions } from "./data";
+import { loadMissions, missions } from "./missionStore";
 import {
   clearClassSession,
   clearWorks,
@@ -163,8 +163,9 @@ type Dialog = {
   backup: Work[];
   label?: string;
 };
-// 선생님이 만든 미션을 기본 미션 뒤에 붙인다(첫 화면을 그리기 전에).
-loadCustomMissions();
+// 미션 글은 첫 화면 뒤에 받아 오고, 받은 뒤 선생님이 만든 미션을 기본 미션 뒤에 붙인다.
+// 작품을 읽기 전에 이 일이 끝나기를 기다린다(작품의 미션 번호를 확인해야 하므로).
+const missionsReady = loadMissions().then(() => loadCustomMissions());
 const readRoute = () => location.hash.replace(/^#\/?/, "") || "home";
 export default function App() {
   const [route, setRoute] = useState(readRoute);
@@ -315,7 +316,8 @@ export default function App() {
   );
   // 다른 탭이 저장·삭제하면 아직 저장 전인 이 탭의 편집본은 그대로 두고 목록을 새로 읽는다.
   const refresh = useCallback(() => {
-    void readAllWorks()
+    void missionsReady
+      .then(readAllWorks)
       .then(({ works: all, unreadable }) => {
         setUnreadable(unreadable);
         const ids = new Set(all.map((w) => w.id));
@@ -329,7 +331,8 @@ export default function App() {
   useChanges(refresh);
   useEffect(() => {
     let alive = true;
-    readAllWorks()
+    missionsReady
+      .then(readAllWorks)
       .then(({ works: all, unreadable }) => {
         if (alive) {
           setAll(all);

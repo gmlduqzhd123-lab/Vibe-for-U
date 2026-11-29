@@ -370,7 +370,7 @@ export function standaloneHtml(w: Work, t: Tr, lang: string) {
     loopOne: t("한 번 반복"),
     loopAll: t("끝까지 반복"),
     listCount: t("{n}개 / 가장 많이 {m}개"),
-    listHas: t("「{item}」은 이미 목록에 있어요."),
+    listHas: t("「{item}」 → 이미 목록에 있어요."),
     listTake: t("하나 빼기"),
     listFill: t("모두 차례로 넣기"),
   };

@@ -2,16 +2,17 @@ import "./late.css";
 import { RunHistory, useRunHistory } from "./runHistory";
 import { SpeakButton } from "./Speak";
 import { useState } from "react";
-import { initialRule, pressRule, resetRule, ruleMessage } from "./engines";
+import {
+  conditionWords,
+  initialRule,
+  pressRule,
+  resetRule,
+  ruleMessage,
+} from "./engines";
 import type { RuleConfig } from "./model";
 import { Pill } from "./ui";
 import { useT } from "./i18n";
 // 만약 규칙 앱의 실행 화면: 버튼으로 값을 바꾸면 위에서부터 처음 맞는 조건의 문구가 나온다.
-const conditionText = {
-  gte: "{v} 이상이면",
-  lte: "{v} 이하이면",
-  eq: "{v}과 같으면",
-};
 export function RulePreview({
   config,
   onRun,
@@ -89,7 +90,7 @@ export function RulePreview({
           {config.rules.map((r, i) => (
             <li key={i} className={i === hit.index ? "hit" : ""}>
               {t("만약 {cond} → 「{msg}」", {
-                cond: t(conditionText[r.when], { v: r.value }),
+                cond: t(conditionWords(r.when, r.value), { v: r.value }),
                 msg: r.message,
               })}
               {i === hit.index ? ` ← ${t("지금 맞는 조건")}` : ""}

@@ -54,7 +54,7 @@ test("목록 만들기: 같은 이름이 두 번 들어가는 버그를 찾아 �
     "1개 / 가장 많이 8개",
   );
   await expect(preview.locator(".rule-message")).toHaveText(
-    "「하늘」은 이미 목록에 있어요.",
+    "「하늘」 → 이미 목록에 있어요.",
   );
   await preview.getByRole("button", { name: "바다", exact: true }).click();
   await preview.getByRole("button", { name: "하나 빼기" }).click();
@@ -136,7 +136,7 @@ test("미션 찾기: 낱말과 진행 상태로 걸러 본다", async ({ page })
   await expect(page.getByText("기기에 저장됨", { exact: true })).toBeVisible();
   await page.goto("#/missions");
   const cards = page.locator(".mission-card");
-  await expect(cards).toHaveCount(39);
+  await expect(cards).toHaveCount(41);
   await page.getByLabel("미션 찾기").fill("급식 줄");
   await expect(cards).toHaveCount(1);
   await expect(cards).toContainText("먼저 온 사람 먼저");
@@ -151,7 +151,7 @@ test("미션 찾기: 낱말과 진행 상태로 걸러 본다", async ({ page })
   // 앱 종류 걸러 보기와 함께 쓴다.
   await page.getByLabel("진행 상태").selectOption("all");
   await page.getByRole("button", { name: "목록 만들기", exact: true }).click();
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(7);
   await axe(page, ".mission-find");
   expect(await problems(page)).toEqual([]);
 });

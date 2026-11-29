@@ -192,80 +192,85 @@ export function SortSettings({
         value={config.otherwise}
         onChange={(name) => onChange(renameBasket(config, -1, name))}
       />
-      <h4>{t("카드 (1~12장)")}</h4>
-      {cards.map((c, i) => (
-        <div className="form-grid sort-card-edit" key={i}>
-          <Field
-            label={t("카드 {n} 이름", { n: i + 1 })}
-            max={LIMITS.short}
-            value={c.label}
-            onChange={(label) => setCard(i, { label })}
-          />
-          <label className="field">
-            <span>
-              {t("카드 {n} {name}", { n: i + 1, name: config.property })}
-            </span>
-            <input
-              type="number"
-              value={c.value}
-              onChange={(e) => setCard(i, { value: num(e.target.value) })}
+      {/* 카드가 많으면 설정이 길어지므로 접을 수 있게 묶는다. */}
+      <details className="settings-group" open>
+        <summary>
+          {t("카드 (1~12장)")} · {t("지금 {n}장", { n: cards.length })}
+        </summary>
+        {cards.map((c, i) => (
+          <div className="form-grid sort-card-edit" key={i}>
+            <Field
+              label={t("카드 {n} 이름", { n: i + 1 })}
+              max={LIMITS.short}
+              value={c.label}
+              onChange={(label) => setCard(i, { label })}
             />
-          </label>
-          {config.property2 ? (
             <label className="field">
               <span>
-                {t("카드 {n} {name}", { n: i + 1, name: config.property2 })}
+                {t("카드 {n} {name}", { n: i + 1, name: config.property })}
               </span>
               <input
                 type="number"
-                value={c.value2 ?? 0}
-                onChange={(e) => setCard(i, { value2: num(e.target.value) })}
+                value={c.value}
+                onChange={(e) => setCard(i, { value: num(e.target.value) })}
               />
             </label>
-          ) : null}
-          <label className="field">
-            <span>{t("카드 {n}이 들어갈 바구니", { n: i + 1 })}</span>
-            <select
-              value={names.includes(c.expect) ? c.expect : ""}
-              onChange={(e) => setCard(i, { expect: e.target.value })}
-            >
-              {names.includes(c.expect) ? null : (
-                <option value="">{t("바구니를 골라 주세요")}</option>
-              )}
-              {names.map((n, k) => (
-                <option key={k} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
-          {cards.length > 1 ? (
-            <button
-              type="button"
-              className="danger-text"
-              onClick={() => edit({ cards: cards.filter((_, j) => j !== i) })}
-            >
-              <Icon name="trash" />
-              {t("카드 {n} 삭제", { n: i + 1 })}
-            </button>
-          ) : null}
-        </div>
-      ))}
-      <button
-        type="button"
-        disabled={cards.length >= 12}
-        onClick={() =>
-          edit({
-            cards: [
-              ...cards,
-              { label: t("새 카드"), value: 0, expect: config.otherwise },
-            ],
-          })
-        }
-      >
-        <Icon name="plus" />
-        {t("카드 추가")}
-      </button>
+            {config.property2 ? (
+              <label className="field">
+                <span>
+                  {t("카드 {n} {name}", { n: i + 1, name: config.property2 })}
+                </span>
+                <input
+                  type="number"
+                  value={c.value2 ?? 0}
+                  onChange={(e) => setCard(i, { value2: num(e.target.value) })}
+                />
+              </label>
+            ) : null}
+            <label className="field">
+              <span>{t("카드 {n} · 들어갈 바구니", { n: i + 1 })}</span>
+              <select
+                value={names.includes(c.expect) ? c.expect : ""}
+                onChange={(e) => setCard(i, { expect: e.target.value })}
+              >
+                {names.includes(c.expect) ? null : (
+                  <option value="">{t("바구니를 골라 주세요")}</option>
+                )}
+                {names.map((n, k) => (
+                  <option key={k} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {cards.length > 1 ? (
+              <button
+                type="button"
+                className="danger-text"
+                onClick={() => edit({ cards: cards.filter((_, j) => j !== i) })}
+              >
+                <Icon name="trash" />
+                {t("카드 {n} 삭제", { n: i + 1 })}
+              </button>
+            ) : null}
+          </div>
+        ))}
+        <button
+          type="button"
+          disabled={cards.length >= 12}
+          onClick={() =>
+            edit({
+              cards: [
+                ...cards,
+                { label: t("새 카드"), value: 0, expect: config.otherwise },
+              ],
+            })
+          }
+        >
+          <Icon name="plus" />
+          {t("카드 추가")}
+        </button>
+      </details>
     </div>
   );
 }

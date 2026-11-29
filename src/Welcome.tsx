@@ -7,6 +7,7 @@ import { answerQuiz, initialQuiz } from "./engines";
 import type { Kind, Mission, QuizConfig } from "./model";
 import { Preview } from "./Preview";
 import { Icon, Pill } from "./ui";
+import { learningWords } from "./WordHelp";
 
 type Go = (path: string) => void;
 type Create = (
@@ -28,17 +29,7 @@ export function LearningWords({ compact = false }: { compact?: boolean }) {
     >
       <summary>{t("낯선 말은 쉽게 풀어볼까요?")}</summary>
       <dl className="word-grid">
-        {[
-          ["요청문", "만들고 싶은 것과 지켜야 할 약속을 설명하는 말이에요."],
-          ["검사", "내 생각대로 움직이는지 직접 확인하는 일이에요."],
-          ["버그", "기대한 것과 다르게 움직이는 부분이에요."],
-          ["상태", "점수나 남은 시간처럼 앱이 지금 기억하는 값이에요."],
-          ["버전", "고치기 전후의 모습을 이름 붙여 남긴 것이에요."],
-          [
-            "포트폴리오",
-            "예상·검사·수정 이유를 모아 내가 배운 것을 소개하는 기록이에요.",
-          ],
-        ].map(([term, meaning]) => (
+        {learningWords.map(([term, meaning]) => (
           <div key={term}>
             <dt>{t(term)}</dt>
             <dd>{t(meaning)}</dd>

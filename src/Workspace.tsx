@@ -10,6 +10,8 @@ import { kinds } from "./model";
 import { localizeMission } from "./missionText";
 import { challenges } from "./challenges";
 import { Tour } from "./Tour";
+import { FriendMission } from "./FriendMission";
+import { WordHelp, stageWords } from "./WordHelp";
 import {
   compareSnapshots,
   configSummary,
@@ -79,6 +81,14 @@ export const promiseFields = [
     "예: 여러 번 눌러도 한 번만 채점해요.",
   ],
 ] as const;
+// 단계마다 아직 남은 일(‘아직 남은 것’ 상자와 ‘지금 뭐 하면 돼요?’가 함께 쓴다).
+export const stageTodos = [
+  "예시를 읽고 ‘목표 정했어요’를 눌러요.",
+  "내 말로 요청을 적고, 정리 버튼을 눌러요.",
+  "예상을 적고, 실행 화면의 앱을 눌러 봐요.",
+  "자동 검사를 누르고, 직접 눌러 본 결과와 고친 이유를 적어요.",
+  "어떻게 움직이는지와 도움받은 것을 적어요.",
+];
 export const stageGuides = [
   "누가, 어떤 순간에 쓸 앱인지 약속해요.",
   "내 말로 적고, 검사할 수 있는 요청으로 정리해요.",
@@ -206,6 +216,18 @@ export function Workspace({
     missions.find(
       (x) => x.order === 1 && kinds.indexOf(x.kind) > kinds.indexOf(m.kind),
     );
+  // 도전 과제: 지금 설정이 조건에 맞으면 달성한 것으로 작품에 적어 둔다(한 번 달성하면 남는다).
+  const metNow = challenges[d.config.kind]
+    .filter((c) => c.met(d.config))
+    .map((c) => c.id);
+  const metBefore = w.challengesMet ?? [];
+  const newlyMet = metNow.filter((id) => !metBefore.includes(id)).join();
+  useEffect(() => {
+    if (step === 4 && newlyMet && !readOnly)
+      updateWork({ challengesMet: [...metBefore, ...newlyMet.split(",")] });
+    // 새로 달성한 과제가 생겼을 때만 적는다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, newlyMet, readOnly]);
   const promiseField = ([key, label, hint]: (typeof promiseFields)[number]) => (
     <Field
       key={key}
@@ -225,6 +247,9 @@ export function Workspace({
   const b = w.versions.find((v) => v.id === compareB)?.data ?? d;
   const diff = compareSnapshots(a, b, t);
   const [sideBySide, setSideBySide] = useState(false);
+  // 지금 뭐 하면 돼요?: 아직 기록하지 않은 첫 단계와 거기서 할 일을 알려 준다.
+  const [helpOpen, setHelpOpen] = useState(false);
+  const nextTodo = done.findIndex((x) => !x);
   return (
     <>
       <div className="workspace-heading">
@@ -322,6 +347,47 @@ export function Workspace({
           </button>
         ))}
       </nav>
+      {mode !== "adult" ? (
+        <div className="next-help no-print">
+          <button
+            type="button"
+            aria-expanded={helpOpen}
+            onClick={() => setHelpOpen(!helpOpen)}
+          >
+            {t("지금 뭐 하면 돼요?")}
+          </button>
+          {helpOpen ? (
+            <p role="status">
+              {nextTodo < 0 ? (
+                t(
+                  "다섯 단계를 모두 했어요! 과정 포트폴리오를 보거나 다음 미션을 해 봐요.",
+                )
+              ) : (
+                <>
+                  <b>
+                    {t("{n}단계 {name}", {
+                      n: nextTodo + 1,
+                      name: t(stageNames[nextTodo]),
+                    })}
+                  </b>
+                  : {t(stageTodos[nextTodo])}{" "}
+                  {nextTodo === step ? (
+                    t("지금 이 화면에서 하면 돼요.")
+                  ) : (
+                    <button
+                      type="button"
+                      className="text-button"
+                      onClick={() => go(`work/${w.id}/${nextTodo}`)}
+                    >
+                      {t("그 단계로 가기")} →
+                    </button>
+                  )}
+                </>
+              )}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       {readOnly ? (
         <div role="alert" className="warning tab-lock no-print">
           <p>
@@ -339,7 +405,7 @@ export function Workspace({
       <div className="workspace-meta">
         <span>
           <span className="status-dot" />
-          {t(w.editingLabel)} · {t("고치면 오른쪽 앱에 바로 반영돼요")}
+          {t(w.editingLabel)} · {t("고치면 실행 화면의 앱에 바로 반영돼요")}
         </span>
         {(d.config.kind === "quiz" &&
           (d.config.scoring === "attempt" || !d.config.resetScore)) ||
@@ -495,6 +561,7 @@ export function Workspace({
                   .join(". ")}
                 label={t("이 단계 안내 듣기")}
               />
+              {mode !== "adult" ? <WordHelp words={stageWords[step]} /> : null}
             </div>
             {step === 0 ? (
               <>
@@ -681,6 +748,17 @@ export function Workspace({
                     ) : null}
                   </fieldset>
                 ) : null}
+                <button
+                  type="button"
+                  className="jump-preview"
+                  onClick={() =>
+                    document
+                      .querySelector(".preview-panel")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                  }
+                >
+                  {t("실행 화면으로 내려가기")} ↓
+                </button>
                 <h3>{t("설정과 규칙")}</h3>
                 <p className="muted small">
                   {mode === "adult"
@@ -688,7 +766,7 @@ export function Workspace({
                         "설정을 바꾸면 새 설정 버전이 생겨요. 이전 검사 기록은 보존되며 재검사가 필요해요.",
                       )
                     : t(
-                        "여기서 앱을 고쳐요. 고치면 오른쪽 앱이 처음으로 돌아가고, 검사는 다시 해야 해요.",
+                        "여기서 앱을 고쳐요. 고치면 실행 화면의 앱이 처음으로 돌아가고, 검사는 다시 해야 해요.",
                       )}
                 </p>
                 <Settings
@@ -855,7 +933,7 @@ export function Workspace({
                   </p>
                   <ul className="challenge-list">
                     {challenges[d.config.kind].map((c) => {
-                      const met = c.met(d.config);
+                      const met = c.met(d.config) || metBefore.includes(c.id);
                       return (
                         <li key={c.id} className={met ? "met" : ""}>
                           <span>{t(c.text)}</span>
@@ -975,6 +1053,7 @@ export function Workspace({
                     }
                   />
                 </section>
+                {readOnly ? null : <FriendMission work={w} message={message} />}
                 {done.every(Boolean) ? (
                   <section
                     className="finish-panel"
@@ -1012,15 +1091,7 @@ export function Workspace({
                 {done[step] ? null : <b>{t("아직 남은 것")}</b>}
                 {done[step]
                   ? t("이 단계의 기록이 채워졌어요.")
-                  : t(
-                      [
-                        "예시를 읽고 ‘목표 정했어요’를 눌러요.",
-                        "내 말로 요청을 적고, 정리 버튼을 눌러요.",
-                        "예상을 적고, 오른쪽 앱을 눌러 봐요.",
-                        "자동 검사를 누르고, 직접 눌러 본 결과와 고친 이유를 적어요.",
-                        "어떻게 움직이는지와 도움받은 것을 적어요.",
-                      ][step],
-                    )}
+                  : t(stageTodos[step])}
               </span>
               <button
                 className="primary"

@@ -10,7 +10,9 @@ import { easyLevels, lessons, rubric } from "../src/lessonData";
 import { bugNames, filters, levelNames, orders } from "../src/classSummary";
 import { debugFields } from "../src/model";
 import { builtInPhrases } from "../src/Phrases";
-import { promiseFields, stageGuides } from "../src/Workspace";
+import { promiseFields, stageGuides, stageTodos } from "../src/Workspace";
+import { learningWords } from "../src/WordHelp";
+import { observeMarks, observePoints } from "../src/Observe";
 import { blockGroups, predictionStarters } from "../src/BlockPrompt";
 import { codeKeys, listedKeys } from "./i18nKeys";
 import { configStrings } from "../src/missionText";
@@ -53,6 +55,11 @@ describe("학생 화면 전체 번역", () => {
       "예상이 맞았는지 아직 표시하지 않았어요.",
       "어떻게 눌러 봤는지 실행 기록 증거가 없어요.",
       "스스로 평가를 아직 다 고르지 않았어요.",
+      // 단계마다 남은 일, 낱말 풀이, 학생 써 보기 관찰표
+      ...stageTodos,
+      ...learningWords.flat(),
+      ...observePoints,
+      ...observeMarks.filter(Boolean),
       // 목표 정하기의 칸 이름과 예시(Workspace.tsx)
       ...promiseFields.flatMap(([, label, hint]) => [label, hint]),
       // 학생 자기 평가의 쉬운 단계 설명(lessonData.ts)

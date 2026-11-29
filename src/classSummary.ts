@@ -37,6 +37,7 @@ export function summarize(w: Work) {
       current.some((c) => c.status === "pass"),
     versions: w.versions.length,
     hintsUsed: w.hintsUsed,
+    challenges: w.challengesMet?.length ?? 0,
     updatedAt: w.updatedAt,
     // 짝 활동에서 역할을 바꾼 횟수(짝 활동을 하지 않았으면 null)와 버그 탐정 일지를 다 적었는지
     swaps: d.pair ? Math.max(0, d.pair.swaps.length - 1) : null,
@@ -90,6 +91,7 @@ export function toCSV(entries: Entry[]) {
     "재검사",
     "버전 수",
     "힌트 사용",
+    "도전 과제 달성",
     "역할 교대",
     "버그 탐정 일지",
     "최근 수정",
@@ -111,6 +113,7 @@ export function toCSV(entries: Entry[]) {
       s.retested ? "예" : "아니요",
       s.versions,
       s.hintsUsed,
+      s.challenges,
       s.swaps === null ? "짝 활동 안 함" : s.swaps,
       s.journal ? "적음" : "없음",
       new Date(s.updatedAt).toLocaleString("ko-KR"),

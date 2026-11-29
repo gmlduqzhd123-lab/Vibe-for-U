@@ -15,11 +15,11 @@ test("분류 앱: 나머지 바구니 이름을 바꿔도 카드가 따라 바�
   await page
     .getByLabel("나머지 바구니 이름 (어떤 조건에도 맞지 않을 때)")
     .fill("중간이에요");
-  await expect(page.getByLabel("카드 2이 들어갈 바구니")).toHaveValue(
+  await expect(page.getByLabel("카드 2 · 들어갈 바구니")).toHaveValue(
     "중간이에요",
   );
   await page.getByLabel("바구니 1 이름").fill("묵직해요");
-  await expect(page.getByLabel("카드 3이 들어갈 바구니")).toHaveValue(
+  await expect(page.getByLabel("카드 3 · 들어갈 바구니")).toHaveValue(
     "묵직해요",
   );
   await page.goto(`#/work/${id}/3`);
