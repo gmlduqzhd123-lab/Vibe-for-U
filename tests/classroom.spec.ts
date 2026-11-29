@@ -27,7 +27,7 @@ test("교사가 학생 파일을 모아 단계 표를 보고 평가를 학생에
     .click();
   await page.getByLabel("작품 제목", { exact: true }).fill("민서의 퀴즈");
   await page
-    .getByRole("button", { name: "이 약속으로 만들기", exact: true })
+    .getByRole("button", { name: "목표 정했어요", exact: true })
     .click();
   await expect(page.getByText("기기에 저장됨", { exact: true })).toBeVisible();
   const exported = page.waitForEvent("download");

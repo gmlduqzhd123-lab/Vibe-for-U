@@ -56,7 +56,7 @@ export function ListPreview({
     <div className="preview-inner list-preview">
       <div className="preview-caption">
         <Pill tone="green">{t("실행 화면")}</Pill>
-        <span>{t("준비된 목록 만들기 템플릿")}</span>
+        <span>{t("준비된 목록 만들기 앱")}</span>
       </div>
       <div className="rule-value">
         <span>{config.name}</span>

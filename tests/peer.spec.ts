@@ -15,6 +15,7 @@ test("친구 검사 요청 파일을 다른 기기에서 검사하고 결과를 
     .getByRole("button")
     .nth(3)
     .click();
+  await page.locator(".peer-request summary").click();
   const requested = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "친구 검사 요청 파일 만들기" })

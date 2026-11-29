@@ -67,7 +67,7 @@ export function PatternPreview({
     <div className="preview-inner">
       <div className="preview-caption">
         <Pill tone="green">{t("실행 화면")}</Pill>
-        <span>{t("준비된 패턴 그리기 템플릿")}</span>
+        <span>{t("준비된 패턴 그리기 앱")}</span>
       </div>
       <PatternBoard
         size={config.size}

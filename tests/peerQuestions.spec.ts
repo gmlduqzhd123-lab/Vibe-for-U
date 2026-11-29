@@ -11,6 +11,7 @@ test("친구 검사 요청에 질문을 붙이면 친구가 답을 적고, 답�
     .click();
   const id = page.url().split("/work/")[1].split("/")[0];
   await page.goto(`#/work/${id}/3`);
+  await page.locator(".peer-request summary").click();
   await page
     .getByLabel("친구에게 물어볼 것 (선택 · 한 줄에 하나, 5개까지)")
     .fill("점수가 두 번 오르는지 확인해 줘\n안내 문장이 읽기 쉬워?");

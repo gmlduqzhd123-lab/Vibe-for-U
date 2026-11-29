@@ -170,6 +170,9 @@ export function RoleHome({
               <Icon name="play" size={28} />
             </div>
             <div className="role-home-copy">
+              <span className="role-home-first">
+                {t("처음이라면 여기부터")}
+              </span>
               <span className="role-home-overline">
                 {t("직접 해 보고 싶어요")}
               </span>

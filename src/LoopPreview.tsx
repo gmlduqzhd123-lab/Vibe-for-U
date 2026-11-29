@@ -46,7 +46,7 @@ export function LoopPreview({
     <div className="preview-inner loop-preview">
       <div className="preview-caption">
         <Pill tone="green">{t("실행 화면")}</Pill>
-        <span>{t("준비된 반복 계산기 템플릿")}</span>
+        <span>{t("준비된 반복 계산기 앱")}</span>
       </div>
       <div className="rule-value">
         <span>{config.variable}</span>

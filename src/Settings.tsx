@@ -34,6 +34,12 @@ export function Settings({
               <option value="attempt">{t("누를 때마다 (학습용 규칙)")}</option>
             </select>
           </label>
+          {/* 도움말은 칸 이름에 섞이지 않게 칸 밖에 둔다. */}
+          <small className="settings-help">
+            {t(
+              "같은 답을 또 누를 때: ‘문제당 한 번’은 점수가 그대로이고, ‘누를 때마다’는 점수가 또 올라요.",
+            )}
+          </small>
           <label className="field">
             <span>{t("문제당 점수 (1~10)")}</span>
             <input
