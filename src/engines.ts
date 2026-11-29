@@ -176,16 +176,21 @@ export const sortBin = (
   c: SortConfig,
   card: Pick<SortCard, "value" | "value2">,
 ) => c.bins.findIndex((b) => binMatches(c, b, card));
-const conditionWords = {
-  gte: "{v} 이상이면",
-  lte: "{v} 이하이면",
-  eq: "{v}과 같으면",
-};
+// 조건을 읽는 말. ‘같으면’ 앞의 조사는 숫자를 읽었을 때 받침이 있으면 ‘과’, 없으면 ‘와’다(6과, 4와).
+// 끝자리가 2·4·5·9이면 받침이 없다(이·사·오·구). 0으로 끝나는 수(십·백·천)는 받침이 있다.
+export const conditionWords = (when: RuleCondition, value: number) =>
+  when === "gte"
+    ? "{v} 이상이면"
+    : when === "lte"
+      ? "{v} 이하이면"
+      : [2, 4, 5, 9].includes(Math.abs(value) % 10)
+        ? "{v}와 같으면"
+        : "{v}과 같으면";
 // 사람이 읽는 바구니 조건(예: "다리 수 6과 같으면 그리고 날개 수 1 이상이면")
 export function binCondition(c: SortConfig, b: SortBin, t: Tr = ko) {
-  const first = `${c.property} ${t(conditionWords[b.when], { v: b.value })}`;
+  const first = `${c.property} ${t(conditionWords(b.when, b.value), { v: b.value })}`;
   if (!c.property2 || !b.second) return first;
-  return `${first} ${t(b.second.op === "and" ? "그리고" : "또는")} ${c.property2} ${t(conditionWords[b.second.when], { v: b.second.value })}`;
+  return `${first} ${t(b.second.op === "and" ? "그리고" : "또는")} ${c.property2} ${t(conditionWords(b.second.when, b.second.value), { v: b.second.value })}`;
 }
 // 카드의 특징 값(예: "다리 수 6 · 날개 수 4")
 export const cardValues = (c: SortConfig, card: SortCard) =>
@@ -297,7 +302,9 @@ export function loopRounds(c: LoopConfig) {
   return max;
 }
 export const loopUntil = (c: LoopConfig, t: Tr = ko) =>
-  c.until ? t(conditionWords[c.until.when], { v: c.until.value }) : "";
+  c.until
+    ? t(conditionWords(c.until.when, c.until.value), { v: c.until.value })
+    : "";
 export const initialLoop = (c: LoopConfig, t: Tr = ko): LoopState => ({
   round: 0,
   value: c.start,
@@ -399,6 +406,42 @@ export function removeList(c: ListConfig, s: ListState, t: Tr = ko): ListState {
     ),
   };
 }
+// 목록에서 낱말 찾기: 앞에서부터 하나씩 견주어 처음 만나는 자리를 알려 준다(목록은 바뀌지 않는다).
+export function findList(
+  c: ListConfig,
+  s: ListState,
+  index: number,
+  t: Tr = ko,
+): ListState {
+  const item = c.items[index];
+  if (item === undefined) return s;
+  const at = s.list.indexOf(item);
+  return {
+    list: s.list,
+    event:
+      at < 0
+        ? t("「{item}」 찾기 → {n}개를 모두 견주어 봄 → 목록에 없음", {
+            item,
+            n: s.list.length,
+          })
+        : t(
+            "「{item}」 찾기 → 앞에서부터 {n}번 견주어 봄 → {n}번 자리에 있음",
+            {
+              item,
+              n: at + 1,
+            },
+          ),
+  };
+}
+// 순서 뒤집기: 맨 뒤가 맨 앞이 된다.
+export const reverseList = (s: ListState, t: Tr = ko): ListState => ({
+  list: [...s.list].reverse(),
+  event: s.list.length
+    ? t("순서 뒤집기 → 맨 뒤 「{item}」이 1번 자리로", {
+        item: s.list[s.list.length - 1],
+      })
+    : t("순서 뒤집기 → 목록이 비어 있어 그대로"),
+});
 export const resetList = (t: Tr = ko): ListState => ({
   list: [],
   event: t("처음으로 → 빈 목록"),

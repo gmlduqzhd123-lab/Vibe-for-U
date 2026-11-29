@@ -1,7 +1,13 @@
 import type { Config, Snapshot, Work } from "./model";
 import { stageDone, stageNames } from "./model";
 import { uid } from "./model";
-import { binCondition, cardValues, dirNames, loopUntil } from "./engines";
+import {
+  binCondition,
+  cardValues,
+  conditionWords,
+  dirNames,
+  loopUntil,
+} from "./engines";
 import { translate } from "./i18n";
 export function updatePrediction(d: Snapshot, prediction: string): Snapshot {
   // 예상을 바꾸면 "눌러 봤다" 기록과 맞았는지 표시도 처음으로 돌아간다.
@@ -156,11 +162,6 @@ export function configSummary(c: Config, t: Tr = ko): string[] {
       ),
     ];
   if (c.kind === "rule") {
-    const when = {
-      gte: "{v} 이상이면",
-      lte: "{v} 이하이면",
-      eq: "{v}과 같으면",
-    };
     return [
       t("기억하는 값: {name} · 처음 {v}", { name: c.variable, v: c.start }),
       t("가장 작은 값: {v}", {
@@ -176,7 +177,7 @@ export function configSummary(c: Config, t: Tr = ko): string[] {
       ...c.rules.map((r, i) =>
         t("조건 {n}: 만약 {cond} 「{msg}」", {
           n: i + 1,
-          cond: t(when[r.when], { v: r.value }),
+          cond: t(conditionWords(r.when, r.value), { v: r.value }),
           msg: r.message,
         }),
       ),

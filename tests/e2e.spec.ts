@@ -435,9 +435,9 @@ test("클립보드 실패는 직접 선택 대체 UI를 연다", async ({ page }
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).not.toBeVisible();
 });
-test("39개 미션·8차시·검사표·평가표·공유 경로", async ({ page }) => {
+test("41개 미션·8차시·검사표·평가표·공유 경로", async ({ page }) => {
   await page.goto("#/missions");
-  await expect(page.locator(".mission-card")).toHaveCount(39);
+  await expect(page.locator(".mission-card")).toHaveCount(41);
   await page.goto("#/teacher");
   await expect(page.locator(".lesson")).toHaveCount(8);
   await savePdf(page, "test-results/evidence/teacher-check.pdf");
@@ -448,7 +448,7 @@ test("39개 미션·8차시·검사표·평가표·공유 경로", async ({ page
     page.getByRole("heading", { name: "인쇄용 검사 카드", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "과정 평가표", exact: true }).click();
-  await expect(page.locator("table tbody tr")).toHaveCount(4);
+  await expect(page.locator(".printable table tbody tr")).toHaveCount(4);
   await page.goto("#/mission/timer-3");
   await page.reload();
   await expect(

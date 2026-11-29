@@ -14,6 +14,7 @@ import { levelNames } from "./classSummary";
 import { dateLocale, useLang, useT } from "./i18n";
 import { PairRecord } from "./Pair";
 import { FamilyCard } from "./FamilyCard";
+import { challenges } from "./challenges";
 const hasAssessment = (f: Feedback | null) =>
   Boolean(f && (f.levels.some((l) => l > 0) || f.note.trim()));
 export function Portfolio({
@@ -339,6 +340,18 @@ export function Portfolio({
               ? t("{n}번째 힌트까지 열어 봄", { n: w.hintsUsed })
               : t("열어 보지 않음")}
           </p>
+          {w.challengesMet?.length ? (
+            <>
+              <h3>{t("달성한 도전 과제")}</h3>
+              <ul>
+                {challenges[w.kind]
+                  .filter((c) => w.challengesMet!.includes(c.id))
+                  .map((c) => (
+                    <li key={c.id}>{t(c.text)}</li>
+                  ))}
+              </ul>
+            </>
+          ) : null}
           {d.pair ? <PairRecord pair={d.pair} time={when} /> : null}
         </section>
         <section>

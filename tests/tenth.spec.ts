@@ -74,7 +74,7 @@ test("미션 목록: 앱 종류별 묶음과 진행 막대", async ({ page }) =>
   await page.getByLabel("미션 찾기").fill("");
   await page.getByRole("button", { name: "목록 만들기", exact: true }).click();
   await expect(groups).toHaveCount(0);
-  await expect(page.locator(".mission-card")).toHaveCount(5);
+  await expect(page.locator(".mission-card")).toHaveCount(7);
 });
 
 test("앱 잇기: 반복 안의 조건과 반복으로 목록 채우기", async ({ page }) => {

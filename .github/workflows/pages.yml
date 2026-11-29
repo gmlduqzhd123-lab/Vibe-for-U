@@ -52,6 +52,8 @@ jobs:
     needs: [build, deploy]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # 브라우저와 시스템 라이브러리가 이미 들어 있는 Playwright 공식 이미지에서 돌린다(브라우저 검사와 같은 이미지).
+    container: mcr.microsoft.com/playwright:v1.64.1-noble
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -63,28 +65,25 @@ jobs:
         env:
           URL: ${{ needs.deploy.outputs.page_url }}
           ASSET: ${{ needs.build.outputs.asset }}
+        # 이미지에 어떤 도구가 있든 돌아가게 Node로 확인한다(10초 간격, 5분까지).
         run: |
-          for i in $(seq 1 30); do
-            if curl -fsS "$URL" | grep -q "$ASSET"; then exit 0; fi
-            sleep 10
-          done
-          echo "공개 주소가 5분 안에 $ASSET 을(를) 제공하지 않았어요." >&2
-          exit 1
-      # 내려받은 브라우저는 Playwright 버전(package-lock)이 같을 때 다시 쓴다(브라우저 검사와 같은 캐시).
-      - id: browsers
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-chromium-${{ hashFiles('package-lock.json') }}
-      - if: steps.browsers.outputs.cache-hit != 'true'
-        timeout-minutes: 12
-        run: npx playwright install --with-deps chromium
-      - if: steps.browsers.outputs.cache-hit == 'true'
-        timeout-minutes: 12
-        run: npx playwright install-deps chromium
+          node -e '
+            const url = process.env.URL, asset = process.env.ASSET;
+            (async () => {
+              for (let i = 0; i < 30; i++) {
+                try {
+                  if ((await (await fetch(url, { cache: "no-store" })).text()).includes(asset)) return;
+                } catch {}
+                await new Promise((r) => setTimeout(r, 10000));
+              }
+              console.error("공개 주소가 5분 안에 " + asset + " 을(를) 제공하지 않았어요.");
+              process.exit(1);
+            })();
+          '
       - run: npx playwright test -c playwright.public.config.ts
         env:
           PW_BROWSER: chromium
+          HOME: /root
           PUBLIC_URL: ${{ needs.deploy.outputs.page_url }}
       - if: failure()
         uses: actions/upload-artifact@v6

@@ -1,4 +1,4 @@
-import { missions } from "./data";
+import { missions } from "./missionStore";
 import { APP_PREFIX, LIMITS, uid } from "./model";
 import type { Mission } from "./model";
 import { validateConfig } from "./storage";
@@ -9,7 +9,7 @@ export const MISSION_FORMAT = "ttukttak-vibe-mission";
 export const CUSTOM_LIMIT = 30;
 const KEY = `${APP_PREFIX}missions`;
 export const isCustom = (id: string) => id.startsWith("custom-");
-const builtIn = missions.filter((m) => !isCustom(m.id)).length;
+
 type Obj = Record<string, unknown>;
 // 영어 글(선택): 제목·목표·예상·과제·마무리가 모두 있어야 쓰고, 검사·힌트 수는 한국어와 같아야 한다.
 function englishOf(raw: unknown, tests: number, hints: number) {
@@ -132,7 +132,7 @@ function read(): Mission[] {
 }
 // 기본 미션 뒤에 붙이고, 종류마다 이어지는 번호를 매긴다.
 function register(list: Mission[]) {
-  missions.splice(builtIn);
+  missions.splice(missions.filter((m) => !isCustom(m.id)).length);
   for (const m of list) {
     const order = missions.filter((x) => x.kind === m.kind).length + 1;
     missions.push({ ...m, order });

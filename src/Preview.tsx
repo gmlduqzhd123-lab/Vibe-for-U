@@ -247,9 +247,13 @@ export function Preview({
                 ]);
                 history.record({
                   label: ch.label,
-                  state: t("장면 {a} → {b}", { a: scene.id, b: ch.to }),
+                  state: t("장면 {a} → {b}", {
+                    a: scene.title,
+                    b:
+                      config.scenes.find((x) => x.id === ch.to)?.title ?? ch.to,
+                  }),
                   event: t(
-                    "선택 → 연결된 장면 ID 확인 → 현재 장면 변경 → 새 장면 표시",
+                    "선택을 누르면 → 이어진 장면을 찾고 → 그 장면을 보여 줘요",
                   ),
                 });
                 setSceneId(ch.to);
@@ -279,11 +283,9 @@ export function Preview({
         <RunHistory history={history} />
         <details className="trace" open>
           <summary>{t("동작 설명 · 장면의 연결")}</summary>
+          <p>{t("선택을 누르면 → 이어진 장면을 찾고 → 그 장면을 보여 줘요")}</p>
           <p>
-            {t("선택 → 연결된 장면 ID 확인 → 현재 장면 변경 → 새 장면 표시")}
-          </p>
-          <p>
-            {t("현재 장면:")} <b>{scene.id}</b> ·{" "}
+            {t("현재 장면:")} <b>{scene.title}</b> ·{" "}
             {t("지나온 길 {n}개", { n: trail.length })}
           </p>
           {trail.length ? <small>{trail.join(" / ")}</small> : null}
@@ -387,7 +389,7 @@ export function Preview({
         <summary>{t("동작 설명 · 시간과 상태")}</summary>
         <p>
           {t(
-            "시작 → 실행 중인지 확인 → 종료 시각 기억 → 현재 시각과의 차이 표시",
+            "시작을 누르면 → 이미 돌고 있는지 확인하고 → 끝나는 때를 기억해 → 남은 시간을 보여 줘요",
           )}
         </p>
         <dl>
@@ -406,7 +408,7 @@ export function Preview({
         </dl>
         <small>
           {t(
-            "멈추면 남은 시간을 기억해요. 화면을 떠나면 실행을 정리하며, 다시 열면 정지 상태예요.",
+            "멈추면 남은 시간을 기억해요. 다른 화면에 다녀오면 타이머는 멈춘 상태로 돌아와요.",
           )}
         </small>
       </details>

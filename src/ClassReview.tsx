@@ -739,6 +739,9 @@ export function ClassReview({ message }: { message: (s: string) => void }) {
                             ? "–"
                             : t("역할 교대 {n}번", { n: s.swaps })}
                           {s.journal ? ` · ${t("일지 적음")}` : ""}
+                          {s.challenges
+                            ? ` · ${t("도전 {n}개", { n: s.challenges })}`
+                            : ""}
                         </td>
                         <td>
                           {graded(e.work.feedback) ? (

@@ -895,4 +895,50 @@ export const missionsEn: Record<string, MissionText> = {
     closing:
       "How is pressing the same thing many times different from leaving it to a loop?",
   },
+  "list-6": {
+    title: "Where is it?",
+    goal: "Find a word in the list and learn which place it is in.",
+    prediction:
+      "Add Haneul, Bada and Namu in order, then find “Namu”. How many times does it compare? What about “Noeul”, which is not there?",
+    tests: [
+      {
+        label: "Finding a word that is there",
+        expected: "It compares from the front and tells the word's place.",
+      },
+      {
+        label: "Finding a word that is not there",
+        expected: "It compares to the very end, then says it is not there.",
+      },
+    ],
+    task: "Add every word, then find the first and the last word, and write how the number of comparisons differs.",
+    hints: [
+      "The app compares one at a time, starting from place 1.",
+      "The further back the word is, the more comparisons it takes.",
+      "If the word is not in the list, it must compare all the way to the end to know.",
+    ],
+    closing: "Why does finding take longer when a list is very long?",
+  },
+  "list-7": {
+    title: "Lining up backwards",
+    goal: "Reverse the relay order so the last runner comes to the front.",
+    prediction:
+      "Add runners 1, 2 and 3, then press “Reverse order”. Who is in place 1?",
+    tests: [
+      {
+        label: "Reversing the order",
+        expected: "The runner who was last moves to place 1.",
+      },
+      {
+        label: "Reversing twice",
+        expected: "Reversing twice brings back the first order.",
+      },
+    ],
+    task: "Add all four runners, reverse the order, then press “Take one out” and check who leaves first.",
+    hints: [
+      "Reversing makes the last one the first.",
+      "Watch whether the runners in the middle change places too.",
+      "“Take one out” removes the runner who is at the front now.",
+    ],
+    closing: "What stays the same even when the order is reversed?",
+  },
 };

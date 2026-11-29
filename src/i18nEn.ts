@@ -298,8 +298,8 @@ export const en: Record<string, string> = {
   "이야기의 결말": "The end of the story",
   "↺ 처음으로 돌아가기": "↺ Back to the start",
   "동작 설명 · 장면의 연결": "How it works · Linking scenes",
-  "선택 → 연결된 장면 ID 확인 → 현재 장면 변경 → 새 장면 표시":
-    "Choice → Check linked scene ID → Change current scene → Show new scene",
+  "선택을 누르면 → 이어진 장면을 찾고 → 그 장면을 보여 줘요":
+    "Press a choice → find the linked scene → show that scene",
   "현재 장면:": "Current scene:",
   "준비된 타이머 앱": "Ready-made timer template",
   "시간이 흐르고 있어요": "Time is running",
@@ -313,13 +313,13 @@ export const en: Record<string, string> = {
   "시작 전 시간을 예상해 보세요.":
     "Before you start, guess how long it will take.",
   "동작 설명 · 시간과 상태": "How it works · Time and state",
-  "시작 → 실행 중인지 확인 → 종료 시각 기억 → 현재 시각과의 차이 표시":
-    "Start → Check if running → Remember end time → Show difference from current time",
+  "시작을 누르면 → 이미 돌고 있는지 확인하고 → 끝나는 때를 기억해 → 남은 시간을 보여 줘요":
+    "Press start → check if it is already running → remember the end time → show the time left",
   "남은 초": "Seconds left",
   "실행 중": "Running",
   "안내 횟수": "Message count",
-  "멈추면 남은 시간을 기억해요. 화면을 떠나면 실행을 정리하며, 다시 열면 정지 상태예요.":
-    "When paused, it remembers the time left. If you leave the screen, it stops running, and it will be stopped when you open it again.",
+  "멈추면 남은 시간을 기억해요. 다른 화면에 다녀오면 타이머는 멈춘 상태로 돌아와요.":
+    "When paused, it remembers the time left. If you visit another screen, the timer comes back paused.",
   "뚝딱 바이브 공작소 홈": "Ttukttak Vibe Workshop home",
   앱: "App",
   설치: "Install",
@@ -1344,7 +1344,7 @@ export const en: Record<string, string> = {
     "Smallest value (leave blank for no limit)",
   "버튼 (1~4개)": "Buttons (1–4)",
   "버튼 {n} 이름": "Button {n} name",
-  "버튼 {n}이 바꾸는 값": "Value button {n} changes",
+  "버튼 {n} · 바꾸는 값": "Value button {n} changes",
   "버튼 {n} 삭제": "Delete button {n}",
   "새 버튼": "New button",
   "버튼 추가": "Add button",
@@ -1820,7 +1820,7 @@ export const en: Record<string, string> = {
   "카드 (1~12장)": "Cards (1–12)",
   "카드 {n} 이름": "Card {n} name",
   "카드 {n} {name}": "Card {n} {name}",
-  "카드 {n}이 들어갈 바구니": "Basket card {n} should go into",
+  "카드 {n} · 들어갈 바구니": "Basket card {n} should go into",
   "바구니를 골라 주세요": "Choose a basket",
   "카드 {n} 삭제": "Delete card {n}",
   "새 카드": "New card",
@@ -2128,7 +2128,7 @@ export const en: Record<string, string> = {
   "{v} 이하이면": "{v} or less",
   "{v}과 같으면": "equal to {v}",
   "「{item}」 넣기": "Add “{item}”",
-  "「{item}」은 이미 목록에 있어요.": "“{item}” is already in the list.",
+  "「{item}」 → 이미 목록에 있어요.": "“{item}” is already in the list.",
   "{n}개 / 가장 많이 {m}개": "{n} / at most {m}",
   "준비된 목록 만들기 앱": "Ready-made list maker template",
   "하나 빼기": "Take one out",
@@ -2372,8 +2372,8 @@ export const en: Record<string, string> = {
   "처음이라면 여기부터": "New here? Start here",
   "같은 답을 또 누를 때: ‘문제당 한 번’은 점수가 그대로이고, ‘누를 때마다’는 점수가 또 올라요.":
     "When the same answer is pressed again: “once per question” keeps the score, and “every press” adds to it again.",
-  "고치면 오른쪽 앱에 바로 반영돼요":
-    "Changes show up in the app on the right at once",
+  "고치면 실행 화면의 앱에 바로 반영돼요":
+    "Changes show up in the running app at once",
   "지금은 기본 연습실이에요. 옆의 탭은 선생님과 함께할 때만 써요.":
     "This is the basic practice room. The other tab is only for when you work with your teacher.",
   "아래 글은 예시예요. 그대로 써도 되고 내 생각대로 고쳐도 돼요. 다 읽었으면 아래의 ‘목표 정했어요’를 눌러요.":
@@ -2386,8 +2386,8 @@ export const en: Record<string, string> = {
     "② Press the button and it is tidied up using the goal you set.",
   "여기 쓴 글은 계획이에요. 앱은 다음 단계에서 설정을 바꿔 직접 고쳐요.":
     "What you write here is a plan. You change the app yourself in the next step, using the settings.",
-  "여기서 앱을 고쳐요. 고치면 오른쪽 앱이 처음으로 돌아가고, 검사는 다시 해야 해요.":
-    "Change the app here. After a change, the app on the right starts over and the checks need doing again.",
+  "여기서 앱을 고쳐요. 고치면 실행 화면의 앱이 처음으로 돌아가고, 검사는 다시 해야 해요.":
+    "Change the app here. After a change, the running app starts over and the checks need doing again.",
   "(하고 싶을 때만)": "(only if you want)",
   "다섯 단계를 모두 마쳤어요!": "You finished all five steps!",
   "목표를 정하고, 예상하고, 검사하고, 고친 까닭까지 적었어요. 내가 한 일은 포트폴리오에 모여 있어요.":
@@ -2398,8 +2398,8 @@ export const en: Record<string, string> = {
     "Read the example and press “Goal set”.",
   "내 말로 요청을 적고, 정리 버튼을 눌러요.":
     "Write the request in your own words, then press the tidy-up button.",
-  "예상을 적고, 오른쪽 앱을 눌러 봐요.":
-    "Write your prediction, then press the app on the right.",
+  "예상을 적고, 실행 화면의 앱을 눌러 봐요.":
+    "Write your prediction, then press the running app.",
   "자동 검사를 누르고, 직접 눌러 본 결과와 고친 이유를 적어요.":
     "Press the auto check, then write what you saw yourself and why you fixed it.",
   "어떻게 움직이는지와 도움받은 것을 적어요.":
@@ -2450,4 +2450,61 @@ export const en: Record<string, string> = {
     "e.g. Press the choice you think is right.",
   "예: 여러 번 눌러도 한 번만 채점해요.":
     "e.g. It scores only once even if pressed many times.",
+  "{v}와 같으면": "equal to {v}",
+  "친구가 낸 확인": "Friend's check",
+  "설정을 하나씩 바꿔 보며 무엇이 달라지는지 살펴봐요.":
+    "Change the settings one at a time and watch what changes.",
+  "친구의 앱은 어떤 규칙으로 움직였나요?":
+    "What rules did your friend's app follow?",
+  "미션 파일을 만들었어요. 친구가 작품 선반의 ‘파일 가져오기’로 열면 미션 목록에 생겨요.":
+    "The mission file is ready. When your friend opens it with “Import file” in My works, it appears in the mission list.",
+  "미션 파일을 만들지 못했어요.": "Could not make the mission file.",
+  "친구에게 미션 내기": "Give a friend a mission",
+  "지금 내 앱이 친구의 시작 작품이 돼요. 친구가 풀 질문과 할 일을 적어 미션 파일로 보내요. 내 기록은 들어가지 않아요.":
+    "Your app as it is now becomes your friend's starting work. Write a question and a task for your friend and send them as a mission file. Your records are not included.",
+  "미션 이름": "Mission name",
+  "친구가 먼저 예상할 질문": "Question for your friend to predict first",
+  "예: 같은 답을 두 번 누르면 점수는 몇 점일까?":
+    "e.g. If you press the same answer twice, what is the score?",
+  "친구가 할 일": "What your friend should do",
+  "예: 점수가 두 번 오르지 않게 고쳐 줘.":
+    "e.g. Fix it so the score does not go up twice.",
+  "이렇게 되면 성공": "It works when",
+  "예: 같은 답을 또 눌러도 1점 그대로다.":
+    "e.g. Pressing the same answer again still gives 1 point.",
+  "친구 미션 파일 만들기": "Make the friend mission file",
+  "찾을 낱말": "Word to find",
+  "목록에서 찾기": "Find in the list",
+  "「{item}」 → 목록에 없어요.": "“{item}” is not in the list.",
+  "「{item}」 → {n}번 자리에 있어요.": "“{item}” is in place {n}.",
+  "순서 뒤집기": "Reverse order",
+  "더 해 보기 · 멈춤 조건과 반복 안의 조건":
+    "Go further · stop condition and condition inside the loop",
+  "달성한 도전 과제": "Challenges done",
+  "지금 {n}장": "{n} now",
+  "이 말이 뭐예요?": "What does this word mean?",
+  "지금 뭐 하면 돼요?": "What do I do now?",
+  "다섯 단계를 모두 했어요! 과정 포트폴리오를 보거나 다음 미션을 해 봐요.":
+    "You did all five steps! Look at your process portfolio or try the next mission.",
+  "{n}단계 {name}": "Step {n} {name}",
+  "지금 이 화면에서 하면 돼요.": "You can do it right on this screen.",
+  "그 단계로 가기": "Go to that step",
+  "실행 화면으로 내려가기": "Go down to the running app",
+  "「{item}」 찾기 → {n}개를 모두 견주어 봄 → 목록에 없음":
+    "Find “{item}” → compared all {n} → not in the list",
+  "「{item}」 찾기 → 앞에서부터 {n}번 견주어 봄 → {n}번 자리에 있음":
+    "Find “{item}” → compared {n} times from the front → it is in place {n}",
+  "순서 뒤집기 → 맨 뒤 「{item}」이 1번 자리로":
+    "Reverse order → the last one, “{item}”, moves to place 1",
+  "순서 뒤집기 → 목록이 비어 있어 그대로":
+    "Reverse order → the list is empty, so nothing changes",
+  "도전 과제": "Challenge",
+  "사물함 번호표": "Locker list",
+  "사물함이 모두 찼어요.": "All the lockers are taken.",
+  "이어달리기 순서": "Relay order",
+  "1번 주자": "Runner 1",
+  "2번 주자": "Runner 2",
+  "3번 주자": "Runner 3",
+  "4번 주자": "Runner 4",
+  "주자는 네 명이에요.": "There are four runners.",
 };

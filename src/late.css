@@ -983,5 +983,85 @@ button.phrase {
 }
 .settings-help {
   grid-column: 1 / -1;
-  order: 99;
+}
+/* 휴대전화처럼 좁은 화면: 실행 화면이 설정 아래로 내려가므로 바로 가는 버튼을 보여 주고, 단계 줄의 상태 글은 숨긴다(체크 표시로 구분). */
+.jump-preview {
+  display: none;
+}
+@media (max-width: 900px) {
+  .jump-preview {
+    display: inline-flex;
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .stage-nav small {
+    display: none;
+  }
+}
+/* 단계에서 처음 만나는 낱말의 뜻 보기 */
+.word-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.8125rem;
+}
+.word-chip {
+  padding: 4px 12px;
+  border: 1px dashed var(--purple);
+  border-radius: 20px;
+  background: transparent;
+  font-size: 0.8125rem;
+}
+.word-chip[aria-expanded="true"] {
+  border-style: solid;
+  background: #f1edf9;
+}
+.word-help p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+/* 지금 뭐 하면 돼요? */
+.next-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.next-help > button {
+  border: 2px solid var(--orange);
+  border-radius: 20px;
+  background: #fff7ee;
+  font-size: 0.8125rem;
+}
+.next-help p {
+  flex: 1 1 16rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.list-tools {
+  align-items: end;
+}
+.list-tools .field {
+  flex: 0 1 10rem;
+  margin: 0;
+}
+/* 학생 써 보기 관찰표 */
+.observe-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.observe-table th,
+.observe-table td {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.observe-table input {
+  width: 100%;
+  min-width: 10rem;
 }

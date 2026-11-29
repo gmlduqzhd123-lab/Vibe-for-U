@@ -7,7 +7,7 @@ import {
   kinds,
   uid,
 } from "./model";
-import { missions } from "./data";
+import { missions } from "./missionStore";
 import { EXPORT_STEPS, recentSteps } from "./undoHistory";
 import { markBackedUp } from "./backupReminder";
 import type { Step } from "./undoHistory";
@@ -725,6 +725,13 @@ export function validateWork(v: unknown): Work {
     versions,
     feedback: validateFeedback(w.feedback),
     hintsUsed: num(w.hintsUsed, "힌트 사용", 0, 10),
+    ...(w.challengesMet === undefined
+      ? {}
+      : {
+          challengesMet: arr(w.challengesMet, "도전 과제", 0, 20).map((v) =>
+            str(v, "도전 과제", 40),
+          ),
+        }),
     selfAssessment: validateFeedback(w.selfAssessment, "자기 평가"),
   };
 }

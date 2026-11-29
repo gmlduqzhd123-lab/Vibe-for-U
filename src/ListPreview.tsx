@@ -5,6 +5,8 @@ import { useState } from "react";
 import {
   addList,
   fillList,
+  findList,
+  reverseList,
   initialList,
   listText,
   removeList,
@@ -24,6 +26,7 @@ export function ListPreview({
   const t = useT();
   const [s, setS] = useState(() => initialList(t));
   const [note, setNote] = useState("");
+  const [seek, setSeek] = useState(0);
   const history = useRunHistory();
   const act = (label: string, next: typeof s, message = "") => {
     onRun();
@@ -45,7 +48,7 @@ export function ListPreview({
         ? ""
         : s.list.length >= config.max
           ? config.fullMessage
-          : t("「{item}」은 이미 목록에 있어요.", { item }),
+          : t("「{item}」 → 이미 목록에 있어요.", { item }),
     );
   };
   const count = t("{n}개 / 가장 많이 {m}개", {
@@ -99,6 +102,45 @@ export function ListPreview({
           onClick={() => act(t("↺ 처음으로"), resetList(t))}
         >
           {t("↺ 처음으로")}
+        </button>
+      </div>
+      <div className="button-row list-tools">
+        <label className="field">
+          <span>{t("찾을 낱말")}</span>
+          <select
+            value={Math.min(seek, config.items.length - 1)}
+            onChange={(e) => setSeek(Number(e.target.value))}
+          >
+            {config.items.map((item, i) => (
+              <option key={i} value={i}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          onClick={() => {
+            const i = Math.min(seek, config.items.length - 1);
+            const at = s.list.indexOf(config.items[i]);
+            act(
+              t("목록에서 찾기"),
+              findList(config, s, i, t),
+              at < 0
+                ? t("「{item}」 → 목록에 없어요.", { item: config.items[i] })
+                : t("「{item}」 → {n}번 자리에 있어요.", {
+                    item: config.items[i],
+                    n: at + 1,
+                  }),
+            );
+          }}
+        >
+          {t("목록에서 찾기")}
+        </button>
+        <button
+          disabled={s.list.length < 2}
+          onClick={() => act(t("순서 뒤집기"), reverseList(s, t))}
+        >
+          {t("순서 뒤집기")}
         </button>
       </div>
       {s.list.length ? (

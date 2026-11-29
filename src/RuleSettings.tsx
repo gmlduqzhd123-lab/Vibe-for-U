@@ -71,7 +71,7 @@ export function RuleSettings({
             }
           />
           <label className="field">
-            <span>{t("버튼 {n}이 바꾸는 값", { n: i + 1 })}</span>
+            <span>{t("버튼 {n} · 바꾸는 값", { n: i + 1 })}</span>
             <input
               type="number"
               value={b.change}
