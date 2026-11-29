@@ -46,7 +46,7 @@ export function SortPreview({
     <div className="preview-inner sort-preview">
       <div className="preview-caption">
         <Pill tone="green">{t("실행 화면")}</Pill>
-        <span>{t("준비된 분류 템플릿")}</span>
+        <span>{t("준비된 분류 앱")}</span>
       </div>
       <p className="sort-next" role="status">
         {next

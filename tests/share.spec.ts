@@ -81,6 +81,7 @@ test("파일 공유를 지원하는 기기에서는 공유 창으로 작품 파�
     .getByRole("button")
     .nth(3)
     .click();
+  await page.locator(".peer-request summary").click();
   await page.getByRole("button", { name: "요청 파일 공유로 보내기" }).click();
   // 공유는 비동기로 끝나므로 기록이 생길 때까지 기다린다.
   await expect

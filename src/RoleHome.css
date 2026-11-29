@@ -432,3 +432,17 @@
 .role-home-brand span {
   word-break: keep-all;
 }
+/* 혼자 시작하는 학생이 바로 고르도록 학생 카드를 먼저 눈에 띄게 한다. */
+.role-home-card.student {
+  border: 2px solid var(--purple);
+}
+.role-home-first {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}

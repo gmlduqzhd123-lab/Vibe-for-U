@@ -87,6 +87,7 @@ test("친구 검사: 친구가 눌러 본 순서를 증거로 담아 돌려주�
 }) => {
   const id = await start(page, "quiz-3");
   await page.goto(`#/work/${id}/3`);
+  await page.locator(".peer-request summary").click();
   const requested = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "친구 검사 요청 파일 만들기" })

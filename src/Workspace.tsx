@@ -5,6 +5,9 @@ import { Inspection } from "./Inspection";
 import { RunEvidenceContext } from "./runHistory";
 import { PairPanel } from "./Pair";
 import { diagnose } from "./diagnose";
+import { missions } from "./data";
+import { kinds } from "./model";
+import { localizeMission } from "./missionText";
 import { challenges } from "./challenges";
 import { Tour } from "./Tour";
 import {
@@ -43,6 +46,39 @@ import { standaloneHtml } from "./standalone";
 import { QrSendButton } from "./QrShare";
 import { peerPayload, workPayload } from "./qrTransfer";
 const ruleKinds = ["rule", "sort", "loop", "list"];
+// 목표 정하기의 칸: 앞의 세 칸만 먼저 보여 주고 나머지는 ‘더 자세히’ 안에 둔다.
+export const promiseFields = [
+  [
+    "audience",
+    "누가 사용할 앱인가요?",
+    "예: 쉬는 시간에 함께 노는 우리 반 친구",
+  ],
+  [
+    "problem",
+    "어떤 문제를 해결하나요?",
+    "예: 배운 내용을 재미있게 복습하고 싶어요.",
+  ],
+  [
+    "done",
+    "어떻게 되면 다 만든 걸까요?",
+    "예: 한 문제에서는 점수가 한 번만 올라가요.",
+  ],
+  [
+    "features",
+    "어떤 기능과 결과가 필요한가요?",
+    "예: 답을 고르면 안내와 점수가 나와요.",
+  ],
+  [
+    "input",
+    "무엇을 누르거나 입력하나요?",
+    "예: 정답이라고 생각하는 선택지를 눌러요.",
+  ],
+  [
+    "exceptions",
+    "같은 것을 또 누르거나 다시 시작하면 어떻게 되나요?",
+    "예: 여러 번 눌러도 한 번만 채점해요.",
+  ],
+] as const;
 export const stageGuides = [
   "누가, 어떤 순간에 쓸 앱인지 약속해요.",
   "내 말로 적고, 검사할 수 있는 요청으로 정리해요.",
@@ -164,6 +200,25 @@ export function Workspace({
     addEventListener("keydown", key);
     return () => removeEventListener("keydown", key);
   }, [undo, redo]);
+  // 다 마쳤을 때 권할 다음 미션: 같은 종류의 다음 번호, 없으면 다음 종류의 첫 미션.
+  const nextMission =
+    missions.find((x) => x.kind === m.kind && x.order === m.order + 1) ??
+    missions.find(
+      (x) => x.order === 1 && kinds.indexOf(x.kind) > kinds.indexOf(m.kind),
+    );
+  const promiseField = ([key, label, hint]: (typeof promiseFields)[number]) => (
+    <Field
+      key={key}
+      area={key === "done"}
+      label={t(label)}
+      value={d.promise[key]}
+      max={LIMITS.promise}
+      placeholder={t(hint)}
+      onChange={(v) =>
+        patch({ promise: { ...d.promise, [key]: v }, goalReviewed: false })
+      }
+    />
+  );
   const change = (key: keyof Snapshot["change"], v: string) =>
     patch({ change: { ...d.change, [key]: v } });
   const a = w.versions.find((v) => v.id === compareA)?.data ?? d;
@@ -263,7 +318,7 @@ export function Workspace({
           >
             <span>{done[i] ? <Icon name="check" size={15} /> : i + 1}</span>
             <b>{t(name)}</b>
-            <small>{t(done[i] ? "기록 완료" : "기록할 내용 있음")}</small>
+            <small>{t(done[i] ? "기록 완료" : "아직 할 일이 있어요")}</small>
           </button>
         ))}
       </nav>
@@ -284,7 +339,7 @@ export function Workspace({
       <div className="workspace-meta">
         <span>
           <span className="status-dot" />
-          {t(w.editingLabel)} · {t("실행 화면도 이 설정을 사용해요")}
+          {t(w.editingLabel)} · {t("고치면 오른쪽 앱에 바로 반영돼요")}
         </span>
         {(d.config.kind === "quiz" &&
           (d.config.scoring === "attempt" || !d.config.resetScore)) ||
@@ -316,7 +371,11 @@ export function Workspace({
           </button>
           <span>
             {d.activity === "practice"
-              ? t("준비된 코드와 규칙을 바꾸며 연습해요.")
+              ? mode === "adult"
+                ? t("준비된 코드와 규칙을 바꾸며 연습해요.")
+                : t(
+                    "지금은 기본 연습실이에요. 옆의 탭은 선생님과 함께할 때만 써요.",
+                  )
               : t("외부 도구는 교사·성인이 조작해요.")}
           </span>
         </div>
@@ -441,7 +500,7 @@ export function Workspace({
               <>
                 <div className="note">
                   {t(
-                    "아래 내용은 시작 예시예요. 내 생각에 맞게 고치고, 아래의 ‘이 약속으로 만들기’를 눌러 확인해요.",
+                    "아래 글은 예시예요. 그대로 써도 되고 내 생각대로 고쳐도 돼요. 다 읽었으면 아래의 ‘목표 정했어요’를 눌러요.",
                   )}
                 </div>
                 <Field
@@ -450,55 +509,12 @@ export function Workspace({
                   value={d.title}
                   onChange={(v) => patch({ title: v })}
                 />
-                {(
-                  [
-                    [
-                      "audience",
-                      "누가 사용할 앱인가요?",
-                      "예: 쉬는 시간에 함께 노는 우리 반 친구",
-                    ],
-                    [
-                      "problem",
-                      "어떤 문제를 해결하나요?",
-                      "예: 배운 내용을 재미있게 복습하고 싶어요.",
-                    ],
-                    [
-                      "features",
-                      "어떤 기능과 결과가 필요한가요?",
-                      "예: 답을 고르면 안내와 점수가 나와요.",
-                    ],
-                    [
-                      "done",
-                      "어떤 조건이면 완성인가요?",
-                      "예: 한 문제에서는 점수가 한 번만 올라가요.",
-                    ],
-                    [
-                      "input",
-                      "무엇을 누르거나 입력하나요?",
-                      "예: 정답이라고 생각하는 선택지를 눌러요.",
-                    ],
-                    [
-                      "exceptions",
-                      "반복 클릭·빈 입력·다시 시작은요?",
-                      "예: 여러 번 눌러도 한 번만 채점해요.",
-                    ],
-                  ] as const
-                ).map(([key, label, hint]) => (
-                  <Field
-                    key={key}
-                    area={key === "done"}
-                    label={t(label)}
-                    value={d.promise[key]}
-                    max={LIMITS.promise}
-                    placeholder={t(hint)}
-                    onChange={(v) =>
-                      patch({
-                        promise: { ...d.promise, [key]: v },
-                        goalReviewed: false,
-                      })
-                    }
-                  />
-                ))}
+                {promiseFields.slice(0, 3).map(promiseField)}
+                {/* 처음 하는 학생은 세 가지만 정한다. 나머지는 예시가 채워져 있고, 펼쳐서 고칠 수 있다. */}
+                <details className="hint more-promise" open={mode === "adult"}>
+                  <summary>{t("더 자세히 정하기 (하고 싶을 때만)")}</summary>
+                  {promiseFields.slice(3).map(promiseField)}
+                </details>
                 <details className="hint" open={mode !== "adult"}>
                   <summary>{t("입력 · 조건 · 앱이 기억하는 값")}</summary>
                   <p>
@@ -511,6 +527,21 @@ export function Workspace({
             ) : null}
             {step === 1 ? (
               <>
+                {mode !== "adult" ? (
+                  <ol className="note plan-steps">
+                    <li>{t("① 만들고 싶은 앱을 내 말로 적어요.")}</li>
+                    <li>
+                      {t(
+                        "② 버튼을 누르면 앞에서 정한 목표로 깔끔하게 정리돼요.",
+                      )}
+                    </li>
+                    <li>
+                      {t(
+                        "여기 쓴 글은 계획이에요. 앱은 다음 단계에서 설정을 바꿔 직접 고쳐요.",
+                      )}
+                    </li>
+                  </ol>
+                ) : null}
                 {mode === "easy" ? (
                   <BlockPrompt
                     kind={w.kind}
@@ -564,11 +595,13 @@ export function Workspace({
                   <Icon name="copy" />
                   {t("제작 요청문 복사")}
                 </button>
-                <div className="note">
-                  {t(
-                    "원문은 따로 보존해요. 자유롭게 적은 문장을 실행 코드로 바꾸지 않아요. 실행 결과는 다음 단계에서 확인한 설정과 규칙에 따라 결정돼요.",
-                  )}
-                </div>
+                {mode === "adult" ? (
+                  <div className="note">
+                    {t(
+                      "원문은 따로 보존해요. 자유롭게 적은 문장을 실행 코드로 바꾸지 않아요. 실행 결과는 다음 단계에서 확인한 설정과 규칙에 따라 결정돼요.",
+                    )}
+                  </div>
+                ) : null}
               </>
             ) : null}
             {step === 2 ? (
@@ -650,9 +683,13 @@ export function Workspace({
                 ) : null}
                 <h3>{t("설정과 규칙")}</h3>
                 <p className="muted small">
-                  {t(
-                    "설정을 바꾸면 새 설정 버전이 생겨요. 이전 검사 기록은 보존되며 재검사가 필요해요.",
-                  )}
+                  {mode === "adult"
+                    ? t(
+                        "설정을 바꾸면 새 설정 버전이 생겨요. 이전 검사 기록은 보존되며 재검사가 필요해요.",
+                      )
+                    : t(
+                        "여기서 앱을 고쳐요. 고치면 오른쪽 앱이 처음으로 돌아가고, 검사는 다시 해야 해요.",
+                      )}
                 </p>
                 <Settings
                   config={d.config}
@@ -747,8 +784,10 @@ export function Workspace({
                     {t("수정 요청문 복사")}
                   </button>
                 </details>
-                <div className="note peer-request">
-                  <b>{t("친구에게 검사 부탁하기")}</b>
+                <details className="note peer-request" open={mode === "adult"}>
+                  <summary>
+                    <b>{t("친구에게 검사 부탁하기")}</b> {t("(하고 싶을 때만)")}
+                  </summary>
                   <p>
                     {t(
                       "요청 파일에는 앱 설정과 검사 항목만 들어가요. 친구가 자기 기기의 ‘친구 작품 검사하기’에서 열어 결과 파일을 돌려주면, ‘파일 가져오기’로 열어 친구 의견 기록으로 더해요.",
@@ -794,7 +833,7 @@ export function Workspace({
                     label={t("요청을 QR로 보내기")}
                     message={message}
                   />
-                </div>
+                </details>
                 <button className="subtle" onClick={() => go(`work/${w.id}/2`)}>
                   {t("설정으로 돌아가 수정하기")} <Icon name="arrow" />
                 </button>
@@ -908,6 +947,7 @@ export function Workspace({
                   </p>
                   <RubricChoices
                     name={`self-${w.id}`}
+                    easy={mode !== "adult"}
                     levels={self.levels}
                     disabled={readOnly}
                     onChange={(levels) =>
@@ -935,6 +975,30 @@ export function Workspace({
                     }
                   />
                 </section>
+                {done.every(Boolean) ? (
+                  <section
+                    className="finish-panel"
+                    aria-labelledby="finish-title"
+                  >
+                    <h3 id="finish-title">{t("다섯 단계를 모두 마쳤어요!")}</h3>
+                    <p>
+                      {t(
+                        "목표를 정하고, 예상하고, 검사하고, 고친 까닭까지 적었어요. 내가 한 일은 포트폴리오에 모여 있어요.",
+                      )}
+                    </p>
+                    {nextMission ? (
+                      <button
+                        className="primary"
+                        onClick={() => go(`mission/${nextMission.id}`)}
+                      >
+                        {t("다음 미션: {title}", {
+                          title: localizeMission(nextMission, lang).title,
+                        })}{" "}
+                        <Icon name="arrow" />
+                      </button>
+                    ) : null}
+                  </section>
+                ) : null}
                 <button
                   className="primary"
                   onClick={() => go(`portfolio/${w.id}`)}
@@ -944,16 +1008,17 @@ export function Workspace({
               </>
             ) : null}
             <div className="step-bottom">
-              <span className="small muted">
+              <span className={done[step] ? "small muted" : "todo-note"}>
+                {done[step] ? null : <b>{t("아직 남은 것")}</b>}
                 {done[step]
                   ? t("이 단계의 기록이 채워졌어요.")
                   : t(
                       [
-                        "예시를 읽고, 내 약속을 정한 뒤 아래 버튼으로 확인해 주세요.",
-                        "원문과 정리한 요청문을 모두 적어 주세요.",
-                        "예상을 적고 현재 설정의 앱을 눌러 보세요.",
-                        "직접 관찰·수정 이유를 적고, 미확인·수정 필요 항목을 다시 검사해요.",
-                        "작동 원리와 도움받은 내용을 적어 주세요.",
+                        "예시를 읽고 ‘목표 정했어요’를 눌러요.",
+                        "내 말로 요청을 적고, 정리 버튼을 눌러요.",
+                        "예상을 적고, 오른쪽 앱을 눌러 봐요.",
+                        "자동 검사를 누르고, 직접 눌러 본 결과와 고친 이유를 적어요.",
+                        "어떻게 움직이는지와 도움받은 것을 적어요.",
                       ][step],
                     )}
               </span>
@@ -971,7 +1036,7 @@ export function Workspace({
               >
                 {t(
                   step === 0
-                    ? "이 약속으로 만들기"
+                    ? "목표 정했어요"
                     : step < 4
                       ? "다음 단계"
                       : "이 과정 버전으로 저장",
@@ -987,6 +1052,13 @@ export function Workspace({
             <h2>{t("직접 해 보는 작은 앱")}</h2>
             <Pill tone="paper">{t("기본 연습")}</Pill>
           </div>
+          {step < 2 && mode !== "adult" ? (
+            <p className="preview-early">
+              {t(
+                "지금은 미리 보기예요. 눌러 봐도 되지만, 3단계에서 예상을 적고 제대로 눌러 볼 거예요.",
+              )}
+            </p>
+          ) : null}
           {!d.prediction.trim() ? (
             <div className="prediction-nudge">
               <b>{t("누르기 전에, 어떻게 될지 예상해 볼까요?")}</b>
@@ -1072,9 +1144,13 @@ export function Workspace({
             </button>
           </div>
           <p className="small muted">
-            {t(
-              "자동 저장은 현재 편집 내용을 보관해요. 버전 저장은 설정·검사·수정 이유를 한 묶음으로 남겨요. 복원 전 편집본도 버전으로 보존해요. 버전은 30개·묶음 600KB까지, 직접 검사 글은 항목당 500자까지 보관해요.",
-            )}
+            {mode === "adult"
+              ? t(
+                  "자동 저장은 현재 편집 내용을 보관해요. 버전 저장은 설정·검사·수정 이유를 한 묶음으로 남겨요. 복원 전 편집본도 버전으로 보존해요. 버전은 30개·묶음 600KB까지, 직접 검사 글은 항목당 500자까지 보관해요.",
+                )
+              : t(
+                  "고친 내용은 저절로 저장돼요. ‘버전으로 저장’을 누르면 지금 모습에 이름을 붙여 남겨 두고, 나중에 다시 열 수 있어요. 30개까지 남길 수 있어요.",
+                )}
           </p>
           <div className="version-list">
             {w.versions.map((v, i) => (
@@ -1200,11 +1276,18 @@ export function Workspace({
               </label>
               <h3>{v.data.title}</h3>
               <p>
-                {t("설정 {rev} · 검사 {n}개", {
-                  rev: v.data.revision.slice(0, 6),
-                  n: v.data.checks.filter((c) => c.revision === v.data.revision)
-                    .length,
-                })}
+                {mode === "adult"
+                  ? t("설정 {rev} · 검사 {n}개", {
+                      rev: v.data.revision.slice(0, 6),
+                      n: v.data.checks.filter(
+                        (c) => c.revision === v.data.revision,
+                      ).length,
+                    })
+                  : t("검사 {n}개", {
+                      n: v.data.checks.filter(
+                        (c) => c.revision === v.data.revision,
+                      ).length,
+                    })}
               </p>
               <ul className="config-summary">
                 {configSummary(v.data.config, t).map((line, k) => (
@@ -1223,32 +1306,37 @@ export function Workspace({
                 ))}
               </ul>
               <p>
-                {t("예상:")} {v.data.prediction || t("미기록")}
+                {t("예상:")} {v.data.prediction || t("아직 안 적었어요")}
               </p>
               <p className="preserve">
-                {t("원문:")} {v.data.originalPrompt || t("미기록")}
+                {t("원문:")} {v.data.originalPrompt || t("아직 안 적었어요")}
               </p>
               <p className="preserve">
-                {t("정리한 요청:")} {v.data.arrangedPrompt || t("미기록")}
+                {t("정리한 요청:")}{" "}
+                {v.data.arrangedPrompt || t("아직 안 적었어요")}
               </p>
               <p>
-                {t("수정 이유:")} {v.data.change.reason || t("미기록")}
+                {t("수정 이유:")}{" "}
+                {v.data.change.reason || t("아직 안 적었어요")}
               </p>
-              <details>
-                <summary>{t("설정과 해당 검사 기록 자세히 보기")}</summary>
-                <pre>
-                  {JSON.stringify(
-                    {
-                      설정: v.data.config,
-                      검사: v.data.checks.filter(
-                        (c) => c.revision === v.data.revision,
-                      ),
-                    },
-                    null,
-                    2,
-                  )}
-                </pre>
-              </details>
+              {/* 설정 원문(영어 이름이 섞인 자료)은 일반 입문자 모드에서만 보여 준다. */}
+              {mode === "adult" ? (
+                <details>
+                  <summary>{t("설정과 해당 검사 기록 자세히 보기")}</summary>
+                  <pre>
+                    {JSON.stringify(
+                      {
+                        설정: v.data.config,
+                        검사: v.data.checks.filter(
+                          (c) => c.revision === v.data.revision,
+                        ),
+                      },
+                      null,
+                      2,
+                    )}
+                  </pre>
+                </details>
+              ) : null}
             </div>
           ))}
         </div>

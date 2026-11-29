@@ -65,7 +65,7 @@ const en: Record<string, string> = {
   "어떻게 움직이는지, 무엇을 바꿨는지 설명해요.":
     "Explain how it works and what you changed.",
   "기록 완료": "Recorded",
-  "기록할 내용 있음": "Still to record",
+  "아직 할 일이 있어요": "Still to do",
   "파일 백업": "Back up file",
   되돌리기: "Undo",
   "읽어 주기": "Read aloud",

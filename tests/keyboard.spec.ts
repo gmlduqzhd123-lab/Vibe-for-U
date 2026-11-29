@@ -36,6 +36,9 @@ test("키보드만으로 미션 시작부터 다섯 단계 기록 완료까지 �
 }) => {
   await page.goto("#/mission/quiz-3");
   await page.locator("body").focus();
+  // 정상 규칙으로 시작하는 버튼은 ‘다른 방법으로 시작하기’ 안에 있다. 키보드로 펼친다.
+  await tabTo(page, "다른 방법으로 시작하기");
+  await page.keyboard.press("Enter");
   await tabTo(page, "정상 규칙의 새 작품 만들기");
   await page.keyboard.press("Enter");
   const nav = page.getByRole("navigation", { name: "학습 단계" });
@@ -43,7 +46,7 @@ test("키보드만으로 미션 시작부터 다섯 단계 기록 완료까지 �
   const stage = (n: number) => nav.getByRole("button").nth(n);
 
   // 1. 목표 정하기: 약속 칸은 채워져 있으니 확인하고 다음 단계로.
-  await tabTo(page, "이 약속으로 만들기");
+  await tabTo(page, "목표 정했어요");
   await page.keyboard.press("Enter");
   await expect(stage(0)).toContainText("기록 완료");
   await expect(stage(1)).toHaveAttribute("aria-current", "step");

@@ -150,7 +150,7 @@ export const en: Record<string, string> = {
   "가져오기: JSON 2MB 이하 · 한 파일 최대 50작품 · 작품당 버전 30개 · 문항 20개 · 장면 24개 · 글 4,000자":
     "Import: JSON up to 2MB · up to 50 works per file · 30 versions per work · 20 questions · 24 scenes · 4,000 characters",
   "실행 화면": "Run view",
-  "준비된 패턴 그리기 템플릿": "Ready-made pattern drawing template",
+  "준비된 패턴 그리기 앱": "Ready-made pattern drawing template",
   "{n}×{n} 판 · 칠한 칸 {p}개 · 현재 위치 {at}":
     "{n}×{n} board · {p} cells colored · now at {at}",
   "점선은 목표 칸 {n}개": "Dotted lines show {n} target cells",
@@ -274,7 +274,7 @@ export const en: Record<string, string> = {
   "선생님 · 확인한 근거와 다음 도움":
     "Teacher · Evidence checked and next help",
   "선생님 평가:": "Teacher's assessment:",
-  "준비된 퀴즈 템플릿": "Ready-made quiz template",
+  "준비된 퀴즈 앱": "Ready-made quiz template",
   완료: "Done",
   "문제 {i} / {n}": "Question {i} / {n}",
   "{n}점": "{n} pts",
@@ -293,7 +293,7 @@ export const en: Record<string, string> = {
   "아직 답하지 않았을 때만 점수 반영": "Add points only if not answered yet",
   "누를 때마다 점수 반영 (학습용)": "Add points on every tap (practice)",
   "문제당 {n}점": "{n} pts per question",
-  "준비된 이야기 템플릿": "Ready-made story template",
+  "준비된 이야기 앱": "Ready-made story template",
   "나의 선택, 새로운 장면": "My choice, a new scene",
   "이야기의 결말": "The end of the story",
   "↺ 처음으로 돌아가기": "↺ Back to the start",
@@ -301,7 +301,7 @@ export const en: Record<string, string> = {
   "선택 → 연결된 장면 ID 확인 → 현재 장면 변경 → 새 장면 표시":
     "Choice → Check linked scene ID → Change current scene → Show new scene",
   "현재 장면:": "Current scene:",
-  "준비된 타이머 템플릿": "Ready-made timer template",
+  "준비된 타이머 앱": "Ready-made timer template",
   "시간이 흐르고 있어요": "Time is running",
   "시간 종료": "Time's up",
   "멈춘 상태": "Paused",
@@ -1334,7 +1334,7 @@ export const en: Record<string, string> = {
   "{n}분": "{n} min",
   확인: "OK",
   "지나온 길 {n}개": "Path so far: {n}",
-  "준비된 만약 규칙 템플릿": "Ready-made if-then rule templates",
+  "준비된 만약 규칙 앱": "Ready-made if-then rule templates",
   "만약 {cond} → 「{msg}」": "If {cond} → “{msg}”",
   "지금 맞는 조건": "Condition that matches now",
   "그 밖에 → 「{msg}」": "Otherwise → “{msg}”",
@@ -1792,7 +1792,7 @@ export const en: Record<string, string> = {
   "이렇게 눌러 봤어요": "Here is what I pressed",
   "지난 설정에서 남긴 기록이에요.": "This record is from earlier settings.",
   "넣은 카드 {n}장 / {m}장": "{n} of {m} cards placed",
-  "준비된 분류 템플릿": "Ready-made sorting template",
+  "준비된 분류 앱": "Ready-made sorting template",
   "다음 카드: 「{card}」 {name} {v}": "Next card: “{card}” {name} {v}",
   "카드를 모두 넣었어요.": "All cards are placed.",
   "한 장 넣기": "Place one card",
@@ -2040,7 +2040,7 @@ export const en: Record<string, string> = {
     "{n} lines where the rules differ are marked below.",
   "다른 곳": "Different",
   "이 작품 열기": "Open this work",
-  "준비된 반복 계산기 템플릿": "Ready-made loop calculator template",
+  "준비된 반복 계산기 앱": "Ready-made loop calculator template",
   "반복한 횟수": "Number of repeats done",
   "{n}번째 했어요": "Repeat {n} done",
   "{n}번째 아직": "Repeat {n} not yet",
@@ -2130,7 +2130,7 @@ export const en: Record<string, string> = {
   "「{item}」 넣기": "Add “{item}”",
   "「{item}」은 이미 목록에 있어요.": "“{item}” is already in the list.",
   "{n}개 / 가장 많이 {m}개": "{n} / at most {m}",
-  "준비된 목록 만들기 템플릿": "Ready-made list maker template",
+  "준비된 목록 만들기 앱": "Ready-made list maker template",
   "하나 빼기": "Take one out",
   "빈 목록": "Empty list",
   "낱말은 맨 뒤에 들어가고, 하나 빼기는 맨 앞(먼저 넣은 것)을 꺼내요.":
@@ -2361,4 +2361,93 @@ export const en: Record<string, string> = {
   노을: "Noeul",
   별: "Byeol",
   "오늘 발표는 네 명까지예요.": "Only four speakers today.",
+  "완료 기준과 마무리 질문 미리 보기":
+    "Preview the finish criteria and closing question",
+  "다른 방법으로 시작하기": "Start another way",
+  "오류가 없는 정상 규칙으로 새 작품을 만들어, 내 마음대로 꾸며 볼 수 있어요.":
+    "Make a new work with normal rules and no bug, and shape it however you like.",
+  "지금까지 {n} / 5단계를 기록했어요": "You have recorded {n} / 5 steps so far",
+  "여기를 더 채우면 좋아요.": "It would be good to fill in these.",
+  "아직 안 적었어요": "Not written yet",
+  "처음이라면 여기부터": "New here? Start here",
+  "같은 답을 또 누를 때: ‘문제당 한 번’은 점수가 그대로이고, ‘누를 때마다’는 점수가 또 올라요.":
+    "When the same answer is pressed again: “once per question” keeps the score, and “every press” adds to it again.",
+  "고치면 오른쪽 앱에 바로 반영돼요":
+    "Changes show up in the app on the right at once",
+  "지금은 기본 연습실이에요. 옆의 탭은 선생님과 함께할 때만 써요.":
+    "This is the basic practice room. The other tab is only for when you work with your teacher.",
+  "아래 글은 예시예요. 그대로 써도 되고 내 생각대로 고쳐도 돼요. 다 읽었으면 아래의 ‘목표 정했어요’를 눌러요.":
+    "The text below is an example. Keep it or change it to your own idea. When you have read it, press “Goal set” below.",
+  "더 자세히 정하기 (하고 싶을 때만)":
+    "Decide in more detail (only if you want)",
+  "① 만들고 싶은 앱을 내 말로 적어요.":
+    "① Write the app you want in your own words.",
+  "② 버튼을 누르면 앞에서 정한 목표로 깔끔하게 정리돼요.":
+    "② Press the button and it is tidied up using the goal you set.",
+  "여기 쓴 글은 계획이에요. 앱은 다음 단계에서 설정을 바꿔 직접 고쳐요.":
+    "What you write here is a plan. You change the app yourself in the next step, using the settings.",
+  "여기서 앱을 고쳐요. 고치면 오른쪽 앱이 처음으로 돌아가고, 검사는 다시 해야 해요.":
+    "Change the app here. After a change, the app on the right starts over and the checks need doing again.",
+  "(하고 싶을 때만)": "(only if you want)",
+  "다섯 단계를 모두 마쳤어요!": "You finished all five steps!",
+  "목표를 정하고, 예상하고, 검사하고, 고친 까닭까지 적었어요. 내가 한 일은 포트폴리오에 모여 있어요.":
+    "You set a goal, predicted, tested, and wrote why you fixed things. Everything you did is gathered in your portfolio.",
+  "다음 미션: {title}": "Next mission: {title}",
+  "아직 남은 것": "Still to do",
+  "예시를 읽고 ‘목표 정했어요’를 눌러요.":
+    "Read the example and press “Goal set”.",
+  "내 말로 요청을 적고, 정리 버튼을 눌러요.":
+    "Write the request in your own words, then press the tidy-up button.",
+  "예상을 적고, 오른쪽 앱을 눌러 봐요.":
+    "Write your prediction, then press the app on the right.",
+  "자동 검사를 누르고, 직접 눌러 본 결과와 고친 이유를 적어요.":
+    "Press the auto check, then write what you saw yourself and why you fixed it.",
+  "어떻게 움직이는지와 도움받은 것을 적어요.":
+    "Write how it works and what help you got.",
+  "목표 정했어요": "Goal set",
+  "지금은 미리 보기예요. 눌러 봐도 되지만, 3단계에서 예상을 적고 제대로 눌러 볼 거예요.":
+    "This is a preview for now. You may press it, but in step 3 you will write a prediction and try it properly.",
+  "고친 내용은 저절로 저장돼요. ‘버전으로 저장’을 누르면 지금 모습에 이름을 붙여 남겨 두고, 나중에 다시 열 수 있어요. 30개까지 남길 수 있어요.":
+    "Your changes are saved automatically. “Save as a version” keeps the current state under a name so you can open it again later. You can keep up to 30.",
+  "검사 {n}개": "{n} checks",
+  "누가 쓸 앱인지 골랐어요.": "I chose who the app is for.",
+  "무엇을 만들지와 다 만든 모습을 정했어요.":
+    "I decided what to make and what “finished” looks like.",
+  "다른 사람이 쓸 때는 무엇을 바꿀지 말할 수 있어요.":
+    "I can say what to change when someone else uses it.",
+  "무엇을 누르면 무엇이 나오는지 찾았어요.":
+    "I found what appears when I press something.",
+  "앱이 기억하는 값이 규칙에 따라 바뀌는 걸 알아요.":
+    "I know the value the app remembers changes by the rules.",
+  "값이 왜 그렇게 바뀌는지 친구에게 설명할 수 있어요.":
+    "I can explain to a friend why the value changes that way.",
+  "예상한 것과 본 것을 적었어요.": "I wrote what I predicted and what I saw.",
+  "예상과 실제를 비교하고, 고친 뒤 다시 검사했어요.":
+    "I compared prediction and result, and checked again after fixing.",
+  "왜 고쳤는지 말하고, 새 검사를 스스로 만들었어요.":
+    "I said why I fixed it and made a new check myself.",
+  "무엇을 바꿨는지 말할 수 있어요.": "I can say what I changed.",
+  "도움받은 것과 바꾼 까닭을 설명했어요.":
+    "I explained the help I got and why I changed things.",
+  "배운 방법을 다른 앱에도 써 볼 수 있어요.":
+    "I can use what I learned on another app.",
+  "어떻게 되면 다 만든 걸까요?": "When is it finished?",
+  "같은 것을 또 누르거나 다시 시작하면 어떻게 되나요?":
+    "What happens if you press the same thing again or start over?",
+  "누가 사용할 앱인가요?": "Who will use the app?",
+  "예: 쉬는 시간에 함께 노는 우리 반 친구":
+    "e.g. classmates who play together at break",
+  "어떤 문제를 해결하나요?": "What problem does it solve?",
+  "예: 배운 내용을 재미있게 복습하고 싶어요.":
+    "e.g. I want a fun way to review what we learned.",
+  "예: 한 문제에서는 점수가 한 번만 올라가요.":
+    "e.g. The score goes up only once per question.",
+  "어떤 기능과 결과가 필요한가요?": "What features and results does it need?",
+  "예: 답을 고르면 안내와 점수가 나와요.":
+    "e.g. Picking an answer shows a message and the score.",
+  "무엇을 누르거나 입력하나요?": "What do you press or type?",
+  "예: 정답이라고 생각하는 선택지를 눌러요.":
+    "e.g. Press the choice you think is right.",
+  "예: 여러 번 눌러도 한 번만 채점해요.":
+    "e.g. It scores only once even if pressed many times.",
 };

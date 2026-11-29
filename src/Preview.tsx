@@ -68,7 +68,7 @@ export function Preview({
       <div className="preview-inner">
         <div className="preview-caption">
           <Pill tone="green">{t("실행 화면")}</Pill>
-          <span>{t("준비된 퀴즈 템플릿")}</span>
+          <span>{t("준비된 퀴즈 앱")}</span>
         </div>
         <div className="quiz-top">
           <span>
@@ -222,7 +222,7 @@ export function Preview({
       <div className="preview-inner">
         <div className="preview-caption">
           <Pill tone="green">{t("실행 화면")}</Pill>
-          <span>{t("준비된 이야기 템플릿")}</span>
+          <span>{t("준비된 이야기 앱")}</span>
         </div>
         <div className="story-illustration">
           <Icon name="book" size={54} />
@@ -296,7 +296,7 @@ export function Preview({
     <div className="preview-inner">
       <div className="preview-caption">
         <Pill tone="green">{t("실행 화면")}</Pill>
-        <span>{t("준비된 타이머 템플릿")}</span>
+        <span>{t("준비된 타이머 앱")}</span>
       </div>
       <div className={`clock ${clock.running ? "running" : ""}`}>
         <Icon name="timer" size={28} />

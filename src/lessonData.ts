@@ -171,6 +171,29 @@ export const rubric: string[][] = defaultRubric.map((row) => [...row]);
 const apply = (rows: string[][]) =>
   rows.forEach((row, i) => rubric[i].splice(0, 4, ...row));
 export const isCustomRubric = () => stored() !== null;
+// 학생 자기 평가에서 보여 주는 쉬운 단계 설명(기본 평가표의 네 항목 × 시작·수행·설명 단계).
+export const easyLevels: string[][] = [
+  [
+    "누가 쓸 앱인지 골랐어요.",
+    "무엇을 만들지와 다 만든 모습을 정했어요.",
+    "다른 사람이 쓸 때는 무엇을 바꿀지 말할 수 있어요.",
+  ],
+  [
+    "무엇을 누르면 무엇이 나오는지 찾았어요.",
+    "앱이 기억하는 값이 규칙에 따라 바뀌는 걸 알아요.",
+    "값이 왜 그렇게 바뀌는지 친구에게 설명할 수 있어요.",
+  ],
+  [
+    "예상한 것과 본 것을 적었어요.",
+    "예상과 실제를 비교하고, 고친 뒤 다시 검사했어요.",
+    "왜 고쳤는지 말하고, 새 검사를 스스로 만들었어요.",
+  ],
+  [
+    "무엇을 바꿨는지 말할 수 있어요.",
+    "도움받은 것과 바꾼 까닭을 설명했어요.",
+    "배운 방법을 다른 앱에도 써 볼 수 있어요.",
+  ],
+];
 export function saveRubric(rows: unknown) {
   const next = validateRubric(rows);
   localStorage.setItem(RUBRIC_KEY, JSON.stringify(next));

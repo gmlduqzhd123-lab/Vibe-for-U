@@ -109,7 +109,12 @@ export function Portfolio({
         className="panel portfolio-gaps no-print"
         aria-labelledby="gaps-title"
       >
-        <h2 id="gaps-title">{t("빠진 기록 살펴보기")}</h2>
+        <h2 id="gaps-title">
+          {t("지금까지 {n} / 5단계를 기록했어요", {
+            n: stageDone(d).filter(Boolean).length,
+          })}
+        </h2>
+        {gaps.length ? <p>{t("여기를 더 채우면 좋아요.")}</p> : null}
         {gaps.length ? (
           <ul>
             {gaps.map((g, i) => (
@@ -309,7 +314,7 @@ export function Portfolio({
                     (c) =>
                       `${c.source === "auto" ? t(c.label) : c.label}: ${status(c.status)}`,
                   )
-                  .join(" / ") || t("미기록")}
+                  .join(" / ") || t("아직 안 적었어요")}
               </p>
               <ul className="config-summary">
                 {configSummary(v.data.config, t).map((line, k) => (

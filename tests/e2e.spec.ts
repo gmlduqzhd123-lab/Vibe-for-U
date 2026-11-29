@@ -8,6 +8,7 @@ const mission = async (
   normal = false,
 ) => {
   await page.goto(`#/mission/${id}`);
+  if (normal) await page.getByText("다른 방법으로 시작하기").click();
   await page
     .getByRole("button", {
       name: normal ? "정상 규칙의 새 작품 만들기" : "이 미션 시작하기",
@@ -539,9 +540,9 @@ test("학생 UX: 약속 확인·예상 수정·단계 이동 상태·한 번에 
   const stages = page
     .getByRole("navigation", { name: "학습 단계" })
     .getByRole("button");
-  await expect(stages.nth(0)).toContainText("기록할 내용 있음");
+  await expect(stages.nth(0)).toContainText("아직 할 일이 있어요");
   await page
-    .getByRole("button", { name: "이 약속으로 만들기", exact: true })
+    .getByRole("button", { name: "목표 정했어요", exact: true })
     .click();
   await expect(stages.nth(0)).toContainText("기록 완료");
   await page
@@ -584,7 +585,7 @@ test("학생 UX: 약속 확인·예상 수정·단계 이동 상태·한 번에 
   await page
     .getByRole("textbox", { name: "실행 전 나의 예상", exact: true })
     .fill("같은 답을 다시 눌러도 1점일 것 같아요.");
-  await expect(stages.nth(2)).toContainText("기록할 내용 있음");
+  await expect(stages.nth(2)).toContainText("아직 할 일이 있어요");
   await page.getByRole("button", { name: /1\s*햇빛과 물/ }).click();
   await expect(stages.nth(2)).toContainText("기록 완료");
   await expect(page.getByTestId("score")).toHaveText("1점");

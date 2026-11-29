@@ -6,11 +6,11 @@ const en = { ...student, ...enTeacher };
 import { stageNames, kindNames, aiStatus, makeWork } from "../src/model";
 import { dirNames, autoChecks } from "../src/engines";
 import { missions, quiz, story, timer } from "../src/data";
-import { lessons, rubric } from "../src/lessonData";
+import { easyLevels, lessons, rubric } from "../src/lessonData";
 import { bugNames, filters, levelNames, orders } from "../src/classSummary";
 import { debugFields } from "../src/model";
 import { builtInPhrases } from "../src/Phrases";
-import { stageGuides } from "../src/Workspace";
+import { promiseFields, stageGuides } from "../src/Workspace";
 import { blockGroups, predictionStarters } from "../src/BlockPrompt";
 import { codeKeys, listedKeys } from "./i18nKeys";
 import { configStrings } from "../src/missionText";
@@ -53,6 +53,10 @@ describe("학생 화면 전체 번역", () => {
       "예상이 맞았는지 아직 표시하지 않았어요.",
       "어떻게 눌러 봤는지 실행 기록 증거가 없어요.",
       "스스로 평가를 아직 다 고르지 않았어요.",
+      // 목표 정하기의 칸 이름과 예시(Workspace.tsx)
+      ...promiseFields.flatMap(([, label, hint]) => [label, hint]),
+      // 학생 자기 평가의 쉬운 단계 설명(lessonData.ts)
+      ...easyLevels.flat(),
       // 도전 과제 글(challenges.ts)
       ...Object.values(challenges).flatMap((l) => l.map((c) => c.text)),
       // 화면 둘러보기의 안내 글(Tour.tsx)

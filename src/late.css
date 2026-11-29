@@ -943,3 +943,45 @@ button.phrase {
 .mission-group[open] summary::before {
   content: "▾";
 }
+/* 혼자 하는 학생용 안내: 남은 일, 계획 순서, 미리 보기, 다 마쳤을 때 */
+.todo-note {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--orange);
+  border-radius: 8px;
+  background: #fff7ee;
+  font-size: 0.8125rem;
+}
+.plan-steps {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding-left: 14px;
+  list-style: none;
+}
+.preview-early {
+  margin: 0;
+  padding: 8px 16px;
+  background: #f0ede8;
+  font-size: 0.75rem;
+}
+.finish-panel {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 16px;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  background: #f1f8f4;
+}
+.finish-panel h3 {
+  margin: 0;
+}
+.mission-more {
+  margin-top: 12px;
+}
+.settings-help {
+  grid-column: 1 / -1;
+  order: 99;
+}

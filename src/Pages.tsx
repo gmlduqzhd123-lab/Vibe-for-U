@@ -264,10 +264,13 @@ export function MissionDetail({
               </div>
             </div>
           ))}
-          <h3>{t("완료 기준")}</h3>
-          <p>{m.completion}</p>
-          <h3>{t("마무리 질문")}</h3>
-          <p>{m.closing}</p>
+          <details className="hint mission-more">
+            <summary>{t("완료 기준과 마무리 질문 미리 보기")}</summary>
+            <h3>{t("완료 기준")}</h3>
+            <p>{m.completion}</p>
+            <h3>{t("마무리 질문")}</h3>
+            <p>{m.closing}</p>
+          </details>
         </div>
         <aside className="panel mission-start">
           <span className={`project-icon ${m.kind}`}>
@@ -282,9 +285,17 @@ export function MissionDetail({
           <button className="primary full" onClick={() => create(m)}>
             {t("이 미션 시작하기")} <Icon name="arrow" />
           </button>
-          <button className="full" onClick={() => create(m, true)}>
-            {t("정상 규칙의 새 작품 만들기")}
-          </button>
+          <details className="hint mission-more">
+            <summary>{t("다른 방법으로 시작하기")}</summary>
+            <p className="small">
+              {t(
+                "오류가 없는 정상 규칙으로 새 작품을 만들어, 내 마음대로 꾸며 볼 수 있어요.",
+              )}
+            </p>
+            <button className="full" onClick={() => create(m, true)}>
+              {t("정상 규칙의 새 작품 만들기")}
+            </button>
+          </details>
           <button
             className="text-button"
             onClick={() =>

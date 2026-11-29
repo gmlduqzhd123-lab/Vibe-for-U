@@ -58,6 +58,7 @@ test("친구 검사 요청도 QR로 보내 받는 기기의 친구 검사 화면
     .click();
   const id = page.url().split("/work/")[1].split("/")[0];
   await page.goto(`#/work/${id}/3`);
+  await page.locator(".peer-request summary").click();
   await page.getByRole("button", { name: "요청을 QR로 보내기" }).click();
   const dialog = page.getByRole("dialog", { name: "요청을 QR로 보내기" });
   await dialog.getByRole("button", { name: "주소 복사" }).click();
