@@ -90,6 +90,7 @@ test("미션 추천과 작품 나란히 비교", async ({ page }) => {
   await axe(page, ".mission-picks");
 
   await page.goto("#/library");
+  await page.locator(".more-menu summary").click();
   await page.getByRole("button", { name: "작품 나란히 비교" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "작품 나란히 비교",

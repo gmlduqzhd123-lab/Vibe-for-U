@@ -272,6 +272,8 @@ export type Mission = {
   closing: string;
   learningError: boolean;
   starter: Config;
+  // 친구가 ‘친구에게 미션 내기’로 만든 미션이면 "friend". 없으면 선생님 미션이나 기본 미션이다.
+  by?: "friend";
   // 선생님 미션의 판(고쳐서 다시 나눠 줄 때 1씩 올린다). 기본 미션에는 없다.
   version?: number;
   // 선생님 미션의 영어 글(선택). 비워 두면 영어 화면에서도 한국어 글을 보여 준다.

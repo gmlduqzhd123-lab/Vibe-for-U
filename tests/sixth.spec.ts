@@ -43,6 +43,8 @@ test("짝 활동: 역할을 바꾼 기록이 포트폴리오에 남는다", asyn
     .getByRole("button", { name: "이 미션 시작하기", exact: true })
     .click();
   const id = page.url().split("/work/")[1].split("/")[0];
+  // 짝 활동은 도움 한 줄의 ‘짝과 함께 하기’를 눌러야 나온다.
+  await page.getByRole("button", { name: "짝과 함께 하기" }).click();
   const panel = page.locator(".pair-panel");
   await panel.locator("summary").click();
   await panel.getByRole("button", { name: "짝 활동 시작" }).click();

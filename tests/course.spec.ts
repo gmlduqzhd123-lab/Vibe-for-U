@@ -37,7 +37,7 @@ test("선생님이 미션 묶음(코스)을 파일로 나눠 주면 학생 미�
   await student.goto(page.url().split("#")[0] + "#/library");
   await student.locator("input[type=file]").setInputFiles(file!);
   await expect(student.locator(".toast")).toContainText(
-    "코스 「우리 반 1주 코스」을 받았어요",
+    "코스 「우리 반 1주 코스」를 받았어요",
   );
   const course = student.locator(".map-row.course");
   await expect(course).toContainText("우리 반 코스 · 우리 반 1주 코스");

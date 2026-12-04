@@ -38,6 +38,7 @@ export function FriendMission({
         // 맞춤 힌트가 찾는 문제가 남아 있으면 ‘버그 찾기’ 미션이 된다.
         learningError: diagnose(d.config).length > 0,
         starter: d.config,
+        by: "friend",
       });
       guard([w], () => {
         downloadText(

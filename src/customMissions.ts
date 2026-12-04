@@ -91,6 +91,7 @@ export function validateMission(data: unknown): Mission {
     closing: text(m.closing, "마무리 질문", LIMITS.promise),
     learningError: m.learningError === true,
     starter,
+    ...(m.by === "friend" ? { by: "friend" as const } : {}),
     version:
       typeof m.version === "number" &&
       Number.isInteger(m.version) &&

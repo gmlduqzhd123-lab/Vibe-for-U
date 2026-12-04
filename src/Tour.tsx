@@ -63,40 +63,30 @@ export function Tour() {
     setFresh(false);
     remember();
   };
-  // 처음 온 학생에게는 한 번만 물어본다. 괜찮다고 하면 조용한 버튼으로 바뀐다.
+  // 처음 온 학생에게는 한 번만 물어본다(한 줄). 괜찮다고 하면 조용한 버튼으로 바뀐다.
   if (!step && fresh)
     return (
-      <section
-        className="tour tour-ask no-print"
-        aria-label={t("화면 둘러보기")}
-      >
-        <p>
-          <b>{t("처음 오셨나요?")}</b>{" "}
-          {t("이 화면의 다섯 곳을 차례로 짚어 드릴게요. 1분이면 돼요.")}
-        </p>
-        <div className="button-row">
-          <button className="primary" onClick={open}>
-            {t("둘러보기 시작")}
-          </button>
-          <button
-            className="text-button"
-            onClick={() => {
-              setFresh(false);
-              remember();
-            }}
-          >
-            {t("괜찮아요, 바로 할게요")}
-          </button>
-        </div>
-      </section>
+      <span className="tour-ask" role="group" aria-label={t("화면 둘러보기")}>
+        <b>{t("처음 오셨나요?")}</b>
+        <button className="primary" onClick={open}>
+          {t("둘러보기 시작")}
+        </button>
+        <button
+          className="text-button"
+          onClick={() => {
+            setFresh(false);
+            remember();
+          }}
+        >
+          {t("괜찮아요, 바로 할게요")}
+        </button>
+      </span>
     );
   if (!step)
     return (
-      <p className="tour-start no-print">
-        <button className="text-button" onClick={open}>
-          {t("화면 둘러보기")}
-        </button>
-      </p>
+      <button className="text-button" onClick={open}>
+        {t("화면 둘러보기")}
+      </button>
     );
   return (
     <section className="tour no-print" aria-label={t("화면 둘러보기")}>

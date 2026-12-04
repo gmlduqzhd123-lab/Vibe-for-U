@@ -37,6 +37,16 @@ export function Missions({
         (state === "all" || x.state === state) &&
         missionMatches(x.m, query, t(kindNames[x.m.kind])),
     );
+  // 미션 묶음: 하던 종류와 추천하는 종류만 펼치고 나머지는 접어 둔다. 찾거나 걸러 볼 때는 모두 펼친다.
+  const searching = Boolean(query.trim()) || state !== "all";
+  const [openKinds, setOpenKinds] = useState(
+    () =>
+      new Set<Kind>([
+        ...works.map((w) => w.kind),
+        ...(picks[0] ? [picks[0].mission.kind] : []),
+        ...(works.length ? [] : (["quiz"] as Kind[])),
+      ]),
+  );
   const card = ({ m, state: progress }: (typeof shown)[number]) => (
     <button
       className={`mission-card ${m.kind}`}
@@ -49,7 +59,9 @@ export function Missions({
         </Pill>
         {m.id === "quiz-1" ? <Pill>{t("첫 미션 추천")}</Pill> : null}
         {m.id.startsWith("custom-") ? (
-          <Pill tone="green">{t("선생님 미션")}</Pill>
+          <Pill tone="green">
+            {t(m.by === "friend" ? "친구 미션" : "선생님 미션")}
+          </Pill>
         ) : null}
         {m.learningError ? (
           <Pill tone="orange">{t("학습용 오류 포함")}</Pill>
@@ -171,7 +183,20 @@ export function Missions({
               (m) => missionState(m.id, works) === "done",
             ).length;
             return (
-              <details className="mission-group" key={k} open>
+              <details
+                className="mission-group"
+                key={k}
+                open={searching || openKinds.has(k)}
+                onToggle={(e) => {
+                  // 찾는 중에는 모두 펼쳐 보여 주므로 접힘 상태를 바꾸지 않는다.
+                  if (searching || e.currentTarget.open === openKinds.has(k))
+                    return;
+                  const next = new Set(openKinds);
+                  if (e.currentTarget.open) next.add(k);
+                  else next.delete(k);
+                  setOpenKinds(next);
+                }}
+              >
                 <summary>
                   <Icon name={k} />
                   <b>{t(kindNames[k])}</b>
@@ -363,17 +388,23 @@ export function Library({
             <Icon name="folder" />
             {t("파일 가져오기")}
           </button>
-          <button disabled={works.length < 2} onClick={() => go("compare")}>
-            {t("작품 나란히 비교")}
-          </button>
-          <button onClick={() => go("growth")}>
-            <Icon name="print" />
-            {t("학기말 성장 포트폴리오")}
-          </button>
-          <button disabled={!works.length} onClick={exportAll}>
-            <Icon name="download" />
-            {t("목록 백업")}
-          </button>
+          {/* 자주 쓰지 않는 것은 한 메뉴로 묶어, 작품이 먼저 눈에 들어오게 한다. */}
+          <details className="more-menu">
+            <summary>{t("더 보기")}</summary>
+            <div className="more-menu-items">
+              <button disabled={works.length < 2} onClick={() => go("compare")}>
+                {t("작품 나란히 비교")}
+              </button>
+              <button onClick={() => go("growth")}>
+                <Icon name="print" />
+                {t("학기말 성장 포트폴리오")}
+              </button>
+              <button disabled={!works.length} onClick={exportAll}>
+                <Icon name="download" />
+                {t("목록 백업")}
+              </button>
+            </div>
+          </details>
         </div>
       </div>
       <div className="note">
@@ -483,11 +514,14 @@ export function Library({
               "다음 사용자는 이전 기록을 자동으로 이어받지 않아요. 삭제 전에는 파일 백업을 선택할 수 있어요.",
             )}
           </p>
-          <small>
-            {t(
-              "가져오기: JSON 2MB 이하 · 한 파일 최대 50작품 · 작품당 버전 30개 · 문항 20개 · 장면 24개 · 글 4,000자",
-            )}
-          </small>
+          <details className="hint">
+            <summary>{t("가져올 수 있는 파일의 크기")}</summary>
+            <small>
+              {t(
+                "가져오기: JSON 2MB 이하 · 한 파일 최대 50작품 · 작품당 버전 30개 · 문항 20개 · 장면 24개 · 글 4,000자",
+              )}
+            </small>
+          </details>
         </div>
         <div className="button-row">
           <button className="primary" onClick={() => go("wrapup")}>

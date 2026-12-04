@@ -84,7 +84,10 @@ export async function problems(page: Page) {
       ...document.querySelectorAll<HTMLElement>(
         "main button, main a, main input, main select, main textarea, .topbar button, .topbar select, .topbar summary",
       ),
-    ].filter(visible);
+    ]
+      .filter(visible)
+      // 스크롤해도 화면에 붙어 있는 줄(휴대전화의 탭)은 내용 위를 지나가는 것이 정상이라 겹침 검사에서 뺀다.
+      .filter((el) => !el.closest(".pane-tabs"));
     for (let i = 0; i < controls.length; i++)
       for (let j = i + 1; j < controls.length; j++) {
         const a = controls[i];
