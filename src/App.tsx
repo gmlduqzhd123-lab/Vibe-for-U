@@ -832,6 +832,8 @@ export default function App() {
   const importFile = async (file?: File) => {
     if (!file) return;
     try {
+      // 미션 글을 다 받은 뒤에 연다. 그 전에 열면 파일 속 미션을 더할 곳이 아직 없다.
+      await missionsReady;
       if (file.size > LIMITS.bytes)
         throw new Error("파일은 2MB 이하여야 해요.");
       const text = await file.text();

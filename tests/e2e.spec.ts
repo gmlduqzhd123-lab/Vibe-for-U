@@ -506,10 +506,12 @@ for (const size of [
   });
 test("키보드로 시작하고 입력·단계 이동", async ({ page }) => {
   await page.goto("");
+  // 앱이 그려지기 전에 Tab을 누르면 초점을 받을 곳이 없다. 건너뛰기 링크가 생긴 뒤에 누른다.
+  const skip = page.getByRole("link", { name: "본문으로 건너뛰기" });
+  await expect(skip).toBeAttached();
+  await expect(page.locator("main h1")).toBeVisible();
   await page.keyboard.press("Tab");
-  await expect(
-    page.getByRole("link", { name: "본문으로 건너뛰기" }),
-  ).toBeFocused();
+  await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
   await page.locator(".role-home-menu summary").focus();

@@ -123,6 +123,8 @@ test("혼자 하는 학생 도우미: 지금 뭐 하면 돼요, 낱말 뜻, 친�
   const friend = await context.newPage();
   await friend.goto("#/library");
   await friend.locator("input[type=file]").setInputFiles(file!);
+  // 가져오기가 끝났다는 알림을 본 뒤에 미션 목록으로 간다.
+  await expect(friend.locator(".toast")).toBeVisible();
   await friend.goto("#/missions");
   const card = friend.locator(".mission-card", {
     hasText: "점수 버그를 잡아라",
