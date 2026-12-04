@@ -1,5 +1,8 @@
 import { defineConfig } from "@playwright/test";
-import local from "./playwright.config";
+import local, { classicFlow } from "./playwright.config";
+// 배포 워크플로는 PUBLIC_URL로 방금 배포한 주소를 넘긴다.
+const PUBLIC =
+  process.env.PUBLIC_URL ?? "https://gmlduqzhd123-lab.github.io/Vibe-for-U/";
 export default defineConfig({
   ...local,
   webServer: undefined,
@@ -8,9 +11,8 @@ export default defineConfig({
   use: {
     ...local.use,
     // 배포 워크플로는 PUBLIC_URL로 방금 배포한 주소를 넘긴다.
-    baseURL:
-      process.env.PUBLIC_URL ??
-      "https://gmlduqzhd123-lab.github.io/Vibe-for-U/",
+    baseURL: PUBLIC,
+    storageState: classicFlow(PUBLIC),
   },
   outputDir: "test-results/public",
   reporter: [

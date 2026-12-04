@@ -446,3 +446,79 @@
   font-size: 0.75rem;
   font-weight: 700;
 }
+/* 길잡이 캐릭터와 말풍선 */
+.guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+}
+.guide img {
+  flex: none;
+}
+.guide-bubble {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 2px solid var(--purple);
+  border-radius: 4px 16px 16px 16px;
+  background: #fff;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+.guide.cheer .guide-bubble {
+  border-color: var(--green);
+  background: #f1f8f4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide.cheer img {
+    animation: guide-hop 0.5s ease-out 3;
+  }
+}
+@keyframes guide-hop {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+/* 첫 화면에서 바로 눌러 보는 퀴즈 */
+.home-try {
+  width: min(560px, 100%);
+  margin: 24px auto 0;
+}
+.home-try-quiz {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+}
+.home-try-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 1.0625rem;
+}
+.home-try-top span {
+  flex: none;
+  padding: 2px 12px;
+  border-radius: 20px;
+  background: #ece6f7;
+  font-weight: 700;
+}
+.home-try-choices {
+  display: grid;
+  gap: 8px;
+}
+.home-try-choices button {
+  justify-content: flex-start;
+  min-height: 44px;
+  font-size: 1rem;
+}
+.role-home-how {
+  margin-top: 32px;
+  font-size: 1.125rem;
+}

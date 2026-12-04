@@ -95,6 +95,8 @@ import {
   localizeMission,
 } from "./missionText";
 import type { Lang } from "./i18n";
+import { flowOrder } from "./model";
+import type { Flow } from "./model";
 const SharePage = lazy(() => import("./SharePage"));
 const Receive = lazy(() =>
   import("./QrShare").then((m) => ({ default: m.Receive })),
@@ -212,6 +214,12 @@ export default function App() {
     );
     return { contrast: v.contrast === true, readable: v.readable === true };
   });
+  // 진행 순서: "play"는 먼저 눌러 보고 고친 뒤 적는 순서(어린이·쉬운 모드의 기본),
+  // "plan"은 활동지와 같은 1→5단계 순서. 일반 입문자 모드는 언제나 활동지 순서다.
+  const [flowChoice, setFlowChoice] = useState<Flow>(() =>
+    getSetting<string>("flow", "play") === "plan" ? "plan" : "play",
+  );
+  const flow: Flow = mode === "adult" ? "plan" : flowChoice;
   const setDisplay = (v: typeof display) => {
     setDisplayState(v);
     setting("view", v);
@@ -426,7 +434,7 @@ export default function App() {
     persist(work);
     setLastId(work.id);
     setting("last", work.id);
-    go(`work/${work.id}/0`);
+    go(`work/${work.id}/${flowOrder(flow)[0]}`);
   };
   // QR로 받은 작품 설정을 이 기기의 새 작품으로 더한다. 처음 시작 버전도 받은 설정으로 둔다.
   const receiveWork = (p: Extract<SharePayload, { k: "work" }>) => {
@@ -1177,6 +1185,20 @@ export default function App() {
                       />
                       {t("읽기 쉬운 글꼴 · 넓은 줄 간격")}
                     </label>
+                    {mode === "adult" ? null : (
+                      <label className="checkbox">
+                        <input
+                          type="checkbox"
+                          checked={flowChoice === "plan"}
+                          onChange={(e) => {
+                            const v: Flow = e.target.checked ? "plan" : "play";
+                            setFlowChoice(v);
+                            setting("flow", v);
+                          }}
+                        />
+                        {t("활동지 순서로 하기 (1→5단계)")}
+                      </label>
+                    )}
                   </div>
                 </details>
                 <label className="mode-select lang-select">
@@ -1276,7 +1298,16 @@ export default function App() {
                   ) : parts[0] === "home" ? (
                     <Home {...{ mode, setMode, lastWork, go, create }} />
                   ) : parts[0] === "missions" ? (
-                    <Missions filter={parts[1]} works={visible} go={go} />
+                    flow === "play" && !parts[1] ? (
+                      // 먼저 눌러 보는 흐름에서는 모험 지도가 미션의 첫 화면이다. 목록은 버튼으로 연다.
+                      <MissionMap
+                        works={visible}
+                        go={go}
+                        listPath="missions/all"
+                      />
+                    ) : (
+                      <Missions filter={parts[1]} works={visible} go={go} />
+                    )
                   ) : parts[0] === "explore" ? (
                     <Explore go={go} />
                   ) : parts[0] === "try" ? (
@@ -1411,6 +1442,7 @@ export default function App() {
                       {...{
                         step,
                         mode,
+                        flow,
                         go,
                         edit,
                         copy,

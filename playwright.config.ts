@@ -12,6 +12,18 @@ const engine =
             : {},
         }
       : { channel: "msedge" };
+// 기존 시나리오는 활동지 순서(1→5단계)를 기준으로 쓰였다. 기본으로 그 순서를 골라 둔 상태에서 시작하고,
+// 먼저 눌러 보는 흐름(어린이 모드의 기본)은 그 흐름을 다루는 시나리오가 이 설정을 비우고 확인한다.
+export const classicFlow = (baseURL: string) => ({
+  cookies: [],
+  origins: [
+    {
+      origin: new URL(baseURL).origin,
+      localStorage: [{ name: "ttukttak-vibe:flow", value: '"plan"' }],
+    },
+  ],
+});
+const LOCAL = "http://127.0.0.1:4173/pages-check/";
 export default defineConfig({
   testDir: "./tests",
   testMatch: ["*.spec.ts"],
@@ -20,7 +32,8 @@ export default defineConfig({
   timeout: 30000,
   expect: { timeout: 5000 },
   use: {
-    baseURL: "http://127.0.0.1:4173/pages-check/",
+    baseURL: LOCAL,
+    storageState: classicFlow(LOCAL),
     ...engine,
     headless: true,
     viewport: { width: 1440, height: 1000 },

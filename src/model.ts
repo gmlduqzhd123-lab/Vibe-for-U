@@ -272,6 +272,8 @@ export type Mission = {
   closing: string;
   learningError: boolean;
   starter: Config;
+  // 예상을 글로 적기 전에 골라 볼 수 있는 보기(먼저 눌러 보는 흐름에서 쓴다). 없으면 글로만 적는다.
+  choices?: string[];
   // 친구가 ‘친구에게 미션 내기’로 만든 미션이면 "friend". 없으면 선생님 미션이나 기본 미션이다.
   by?: "friend";
   // 선생님 미션의 판(고쳐서 다시 나눠 줄 때 1씩 올린다). 기본 미션에는 없다.
@@ -288,6 +290,13 @@ export type MissionEnglish = {
   tests: { label: string; expected: string }[];
   hints: string[];
 };
+// 진행 순서. "plan": 활동지와 같은 1→5단계. "play": 먼저 눌러 보고(3단계) 고친 뒤(4단계) 적는다(1·2·5단계).
+export type Flow = "play" | "plan";
+export const flowOrder = (flow: Flow) =>
+  flow === "play" ? [2, 3, 0, 1, 4] : [0, 1, 2, 3, 4];
+// 먼저 눌러 보는 흐름에서 아이에게 보여 주는 세 장면(순서대로 다섯 단계가 속한 장면 이름)
+export const sceneNames = ["눌러 보기", "고쳐 보기", "자랑하기"];
+export const sceneOf = [2, 2, 0, 1, 2];
 // 다섯 학습 단계의 이름
 export const stageNames = [
   "목표 정하기",

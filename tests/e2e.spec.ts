@@ -362,7 +362,7 @@ test("다음 사용자·선택 삭제·전체 삭제가 다른 앱의 데이터�
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "누가 사용하나요",
+      name: "이 퀴즈, 뭔가 이상해요!",
       exact: true,
     }),
   ).toBeVisible();

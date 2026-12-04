@@ -4,6 +4,7 @@ import { courses } from "./customMissions";
 import { kindNames, kinds, stageDone } from "./model";
 import type { Work } from "./model";
 import { Icon } from "./ui";
+import { Guide } from "./Guide";
 import { useLang, useT } from "./i18n";
 import { localizeMission } from "./missionText";
 import type { Navigate } from "./Pages";
@@ -21,7 +22,16 @@ const label: Record<State, string> = {
   doing: "진행 중",
   new: "아직 시작하지 않음",
 };
-export function MissionMap({ works, go }: { works: Work[]; go: Navigate }) {
+export function MissionMap({
+  works,
+  go,
+  listPath,
+}: {
+  works: Work[];
+  go: Navigate;
+  // 미션의 첫 화면으로 쓸 때: 목록으로 가는 길(없으면 버튼을 보여 주지 않는다)
+  listPath?: string;
+}) {
   const t = useT();
   const lang = useLang();
   const all = missions.map((m) => ({
@@ -43,7 +53,25 @@ export function MissionMap({ works, go }: { works: Work[]; go: Navigate }) {
             })}
           </p>
         </div>
+        {listPath ? (
+          <div className="button-row">
+            <button onClick={() => go(listPath)}>
+              <Icon name="grid" />
+              {t("목록으로 보기")}
+            </button>
+            <button onClick={() => go("bughunt")}>
+              {t("버그 탐정 무한 연습")}
+            </button>
+          </div>
+        ) : null}
       </div>
+      {listPath ? (
+        <Guide>
+          {t(
+            "길을 따라 미션을 하나씩 해 봐요. ‘여기부터’ 표시가 다음에 할 미션이에요. 다른 미션을 먼저 해도 괜찮아요.",
+          )}
+        </Guide>
+      ) : null}
       <ul className="map-legend" aria-label={t("지도 표시")}>
         {(["done", "doing", "new"] as State[]).map((s) => (
           <li key={s} className={`map-dot ${s}`}>
@@ -105,19 +133,31 @@ export function MissionMap({ works, go }: { works: Work[]; go: Navigate }) {
             <ol className="map-path">
               {all
                 .filter((x) => x.m.kind === k)
-                .map(({ m, state }) => (
-                  <li key={m.id} className={`map-stop ${state}`}>
-                    <button
-                      onClick={() => go(`mission/${m.id}`)}
-                      aria-label={`${t(kindNames[k])} ${m.order} · ${m.title} · ${t(label[state])}`}
+                .map(({ m, state }, i, row) => {
+                  // 길마다 아직 끝내지 않은 첫 미션이 ‘여기부터’다.
+                  const next = row.findIndex((x) => x.state !== "done") === i;
+                  return (
+                    <li
+                      key={m.id}
+                      className={`map-stop ${state}${next ? " next" : ""}`}
                     >
-                      <span className="map-dot-big" aria-hidden="true">
-                        {state === "new" ? m.order : mark[state]}
-                      </span>
-                      <span className="map-name">{m.title}</span>
-                    </button>
-                  </li>
-                ))}
+                      <button
+                        onClick={() => go(`mission/${m.id}`)}
+                        aria-label={`${t(kindNames[k])} ${m.order} · ${m.title} · ${t(label[state])}${next ? ` · ${t("여기부터")}` : ""}`}
+                      >
+                        <span className="map-dot-big" aria-hidden="true">
+                          {state === "new" ? m.order : mark[state]}
+                        </span>
+                        <span className="map-name">{m.title}</span>
+                        {next ? (
+                          <span className="map-here" aria-hidden="true">
+                            {t("여기부터")}
+                          </span>
+                        ) : null}
+                      </button>
+                    </li>
+                  );
+                })}
             </ol>
           </section>
         ))}

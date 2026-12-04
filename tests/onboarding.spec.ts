@@ -10,7 +10,7 @@ test("첫 화면의 역할 입구와 세 예제는 작품을 만들지 않고 �
   await page.clock.install();
   await page.goto("#/home");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "누가 사용하나요",
+    "이 퀴즈, 뭔가 이상해요!",
   );
   await expect(page.locator("[data-home-action]")).toHaveCount(2);
   await expect(page.locator(".sidebar")).toBeHidden();
@@ -69,7 +69,7 @@ test("간소화 홈의 전체 메뉴·안내 모드·기존 작품 이어하기"
     .getByRole("combobox", { name: "안내 모드", exact: true })
     .selectOption("adult");
   await page
-    .getByRole("heading", { name: "누가 사용하나요", exact: true })
+    .getByRole("heading", { name: "이 퀴즈, 뭔가 이상해요!", exact: true })
     .click();
   await expect(page.locator(".role-home-menu-panel")).toBeHidden();
   await page.reload();

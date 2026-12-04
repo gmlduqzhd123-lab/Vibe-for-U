@@ -10,7 +10,14 @@ import { easyLevels, lessons, rubric } from "../src/lessonData";
 import { bugNames, filters, levelNames, orders } from "../src/classSummary";
 import { debugFields } from "../src/model";
 import { builtInPhrases } from "../src/Phrases";
-import { promiseFields, stageGuides, stageTodos } from "../src/Workspace";
+import {
+  guideLines,
+  promiseFields,
+  stageGuides,
+  stageTodos,
+} from "../src/Workspace";
+import { guessChoices } from "../src/data";
+import { sceneNames } from "../src/model";
 import { learningWords } from "../src/WordHelp";
 import { observeMarks, observePoints } from "../src/Observe";
 import { blockGroups, predictionStarters } from "../src/BlockPrompt";
@@ -55,6 +62,10 @@ describe("학생 화면 전체 번역", () => {
       "예상이 맞았는지 아직 표시하지 않았어요.",
       "어떻게 눌러 봤는지 실행 기록 증거가 없어요.",
       "스스로 평가를 아직 다 고르지 않았어요.",
+      // 먼저 눌러 보는 흐름: 길잡이 말, 장면 이름, 고르기 예상 보기
+      ...guideLines,
+      ...sceneNames,
+      ...Object.values(guessChoices).flat(),
       // 단계마다 남은 일, 낱말 풀이, 학생 써 보기 관찰표
       ...stageTodos,
       ...learningWords.flat(),

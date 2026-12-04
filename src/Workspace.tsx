@@ -6,10 +6,12 @@ import { RunEvidenceContext } from "./runHistory";
 import { PairPanel } from "./Pair";
 import { diagnose } from "./diagnose";
 import { missions } from "./data";
-import { kinds } from "./model";
+import { flowOrder, kinds, sceneNames, sceneOf } from "./model";
+import type { Flow } from "./model";
 import { localizeMission } from "./missionText";
 import { challenges } from "./challenges";
 import { Tour } from "./Tour";
+import { Guide } from "./Guide";
 import { FriendMission } from "./FriendMission";
 import { WordHelp, stageWords } from "./WordHelp";
 import {
@@ -80,6 +82,14 @@ export const promiseFields = [
     "예: 여러 번 눌러도 한 번만 채점해요.",
   ],
 ] as const;
+// 먼저 눌러 보는 흐름에서 길잡이가 단계마다 하는 말(단계 번호 순서)
+export const guideLines = [
+  "이 앱은 누구를 위한 걸까요? 예시를 읽고, 바꾸고 싶은 곳만 고쳐요.",
+  "어떤 앱인지 내 말로 한두 줄만 적어 봐요. 버튼을 누르면 깔끔하게 정리해 줄게요.",
+  "먼저 눌러 봐요! 누르기 전에 어떻게 될지 골라 보고, 맞았는지 확인해요.",
+  "이상한 점을 찾았나요? 여기서 고치고, 다시 눌러서 확인해요.",
+  "마지막이에요! 앱이 어떻게 움직이는지 친구에게 말하듯 적어요.",
+];
 // 단계마다 아직 남은 일(‘아직 남은 것’ 상자와 ‘지금 뭐 하면 돼요?’가 함께 쓴다).
 export const stageTodos = [
   "예시를 읽고 ‘목표 정했어요’를 눌러요.",
@@ -100,6 +110,8 @@ type Props = {
   mission: Mission;
   step: number;
   mode: Mode;
+  // 진행 순서(먼저 눌러 보기 / 활동지 순서). 없으면 활동지 순서다.
+  flow?: Flow;
   go: Navigate;
   // track=false: 실행 기록처럼 학생이 고친 것이 아닌 변경은 되돌리기에 넣지 않는다.
   edit: (fn: (d: Snapshot) => Snapshot, track?: boolean) => void;
@@ -121,6 +133,7 @@ export function Workspace({
   mission: m,
   step,
   mode,
+  flow = "plan",
   go,
   edit,
   copy,
@@ -223,6 +236,24 @@ export function Workspace({
     // 새로 달성한 과제가 생겼을 때만 적는다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, newlyMet, readOnly]);
+  const settingsBlock = (
+    <>
+      <h3>{t("설정과 규칙")}</h3>
+      <p className="muted small">
+        {mode === "adult"
+          ? t(
+              "설정을 바꾸면 새 설정 버전이 생겨요. 이전 검사 기록은 보존되며 재검사가 필요해요.",
+            )
+          : t(
+              "여기서 앱을 고쳐요. 고치면 실행 화면의 앱이 처음으로 돌아가고, 검사는 다시 해야 해요.",
+            )}
+      </p>
+      <Settings
+        config={d.config}
+        onChange={(config) => edit((s) => updateConfig(s, config))}
+      />
+    </>
+  );
   const promiseField = ([key, label, hint]: (typeof promiseFields)[number]) => (
     <Field
       key={key}
@@ -256,7 +287,16 @@ export function Workspace({
     return () => clearTimeout(id);
   }, [d.revision]);
   const [pane, setPane] = useState<"write" | "app">("write");
-  const nextTodo = done.findIndex((x) => !x);
+  // 고쳤을 때 알려 주기: 처음 작품에는 맞춤 힌트가 찾는 문제가 있었고 지금 설정에는 없다.
+  const bugFixed =
+    diagnose(w.versions[0]?.data.config ?? d.config).length > 0 &&
+    diagnose(d.config).length === 0;
+  // 진행 순서에 따라 단계 줄, 다음 단계, 남은 할 일을 정한다.
+  const order = flowOrder(flow);
+  const play = flow === "play";
+  const position = order.indexOf(step);
+  const nextStep = order[position + 1];
+  const nextTodo = order.find((i) => !done[i]) ?? -1;
   return (
     <>
       <div className="workspace-heading">
@@ -333,15 +373,18 @@ export function Workspace({
         </div>
       </div>
       <nav className="stage-nav" aria-label={t("학습 단계")}>
-        {stageNames.map((name, i) => (
+        {order.map((i, at) => (
           <button
-            key={name}
+            key={stageNames[i]}
             className={step === i ? "active" : done[i] ? "done" : ""}
             aria-current={step === i ? "step" : undefined}
             onClick={() => go(`work/${w.id}/${i}`)}
           >
-            <span>{done[i] ? <Icon name="check" size={15} /> : i + 1}</span>
-            <b>{t(name)}</b>
+            <span>{done[i] ? <Icon name="check" size={15} /> : at + 1}</span>
+            {play ? (
+              <em className="scene-name">{t(sceneNames[sceneOf[i]])}</em>
+            ) : null}
+            <b>{t(stageNames[i])}</b>
             <small>{t(done[i] ? "기록 완료" : "아직 할 일이 있어요")}</small>
           </button>
         ))}
@@ -378,7 +421,7 @@ export function Workspace({
               <>
                 <b>
                   {t("{n}단계 {name}", {
-                    n: nextTodo + 1,
+                    n: order.indexOf(nextTodo) + 1,
                     name: t(stageNames[nextTodo]),
                   })}
                 </b>
@@ -562,6 +605,16 @@ export function Workspace({
         ) : null}
       </fieldset>
       {/* 좁은 화면(휴대전화)에서는 적는 곳과 앱을 탭으로 나눠 한 번에 하나만 보여 준다. 넓은 화면에서는 둘 다 보인다. */}
+      {bugFixed && mode !== "adult" && (step === 2 || step === 3) ? (
+        <div className="fix-cheer no-print">
+          <Guide cheer>
+            <b>{t("버그를 고쳤어요!")}</b>{" "}
+            {t(
+              "처음 작품에 있던 문제가 지금 설정에는 없어요. 다시 눌러서 정말 고쳐졌는지 확인해 봐요.",
+            )}
+          </Guide>
+        </div>
+      ) : null}
       <div className="pane-tabs no-print">
         <button
           type="button"
@@ -582,7 +635,7 @@ export function Workspace({
         <section className="panel editing-panel">
           <fieldset className="plain-fieldset" disabled={readOnly}>
             <div className="step-heading">
-              <Pill>STEP {String(step + 1).padStart(2, "0")}</Pill>
+              <Pill>STEP {String(position + 1).padStart(2, "0")}</Pill>
               <h2>{t(stageNames[step])}</h2>
               <p>{t(stageGuides[step])}</p>
               <SpeakButton
@@ -597,6 +650,7 @@ export function Workspace({
                   .join(". ")}
                 label={t("이 단계 안내 듣기")}
               />
+              {play ? <Guide>{t(guideLines[step])}</Guide> : null}
               {mode !== "adult" ? <WordHelp words={stageWords[step]} /> : null}
             </div>
             {step === 0 ? (
@@ -710,6 +764,24 @@ export function Workspace({
             {step === 2 ? (
               <>
                 <div className="prompt-question">{m.prediction}</div>
+                {play && m.choices?.length ? (
+                  // 글로 적기 어려우면 먼저 골라 본다. 고른 말이 예상 칸에 들어가고, 고쳐 쓸 수 있다.
+                  <fieldset className="plain-fieldset guess-choices">
+                    <legend>{t("어떻게 될 것 같나요? 하나 골라 봐요.")}</legend>
+                    {m.choices.map((c) => (
+                      <button
+                        type="button"
+                        key={c}
+                        aria-pressed={d.prediction === t(c)}
+                        onClick={() =>
+                          edit((x) => updatePrediction(x, t(c)), true)
+                        }
+                      >
+                        {t(c)}
+                      </button>
+                    ))}
+                  </fieldset>
+                ) : null}
                 <div ref={predictionRef}>
                   <Field
                     area
@@ -791,20 +863,17 @@ export function Workspace({
                 >
                   {t("앱 눌러 보러 가기")} →
                 </button>
-                <h3>{t("설정과 규칙")}</h3>
-                <p className="muted small">
-                  {mode === "adult"
-                    ? t(
-                        "설정을 바꾸면 새 설정 버전이 생겨요. 이전 검사 기록은 보존되며 재검사가 필요해요.",
-                      )
-                    : t(
-                        "여기서 앱을 고쳐요. 고치면 실행 화면의 앱이 처음으로 돌아가고, 검사는 다시 해야 해요.",
-                      )}
-                </p>
-                <Settings
-                  config={d.config}
-                  onChange={(config) => edit((s) => updateConfig(s, config))}
-                />
+                {play ? (
+                  // 먼저 눌러 보는 흐름: 이 장면에서는 누르는 데 집중하고, 설정은 펼쳐서 살펴본다. 고치는 일은 다음 장면에서 한다.
+                  <details className="hint settings-peek">
+                    <summary>
+                      {t("설정 살펴보기 (고치는 건 다음 장면에서)")}
+                    </summary>
+                    {settingsBlock}
+                  </details>
+                ) : (
+                  settingsBlock
+                )}
                 <Hint hints={m.hints} onOpen={hintOpened} />
               </>
             ) : null}
@@ -814,6 +883,13 @@ export function Workspace({
                   <b>{t("이번 수정 과제")}</b>
                   <p>{m.task}</p>
                 </div>
+                {play ? (
+                  // 고치기 장면: 설정을 바로 여기서 고친다.
+                  <details className="hint settings-fix" open>
+                    <summary>{t("여기서 앱을 고쳐요")}</summary>
+                    {settingsBlock}
+                  </details>
+                ) : null}
                 <Inspection
                   draft={d}
                   mission={m}
@@ -1130,17 +1206,18 @@ export function Workspace({
                 onClick={() =>
                   step === 0
                     ? Object.values(d.promise).every((v) => v.trim())
-                      ? (patch({ goalReviewed: true }), go(`work/${w.id}/1`))
+                      ? (patch({ goalReviewed: true }),
+                        go(`work/${w.id}/${nextStep}`))
                       : message(t("빈 만들기 약속을 먼저 채워 주세요."))
-                    : step < 4
-                      ? go(`work/${w.id}/${step + 1}`)
+                    : nextStep !== undefined
+                      ? go(`work/${w.id}/${nextStep}`)
                       : saveVersion(versionLabel || t("설명과 성찰 기록"))
                 }
               >
                 {t(
                   step === 0
                     ? "목표 정했어요"
-                    : step < 4
+                    : nextStep !== undefined
                       ? "다음 단계"
                       : "이 과정 버전으로 저장",
                 )}

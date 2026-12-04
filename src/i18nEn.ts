@@ -2516,4 +2516,106 @@ export const en: Record<string, string> = {
   "앱 눌러 보러 가기": "Go try the app",
   "설정이 바뀌어 앱이 처음부터 다시 시작했어요.":
     "The settings changed, so the app started over.",
+  "활동지 순서로 하기 (1→5단계)": "Follow the worksheet order (steps 1→5)",
+  "어? 문제는 하나인데 {n}점이 됐어요! 이런 걸 ‘버그’라고 해요. 직접 고쳐 볼래요?":
+    "Huh? There is only one question, but the score is {n}! This is called a “bug”. Want to fix it yourself?",
+  "정답! 1점이에요. 그런데… 같은 답을 한 번 더 눌러 볼래요?":
+    "Correct! That's 1 point. Now… try pressing the same answer once more.",
+  "아쉬워요. 다른 답도 눌러 봐요.": "Not quite. Try another answer.",
+  "이 퀴즈, 뭔가 이상해요. 먼저 정답을 눌러 볼래요?":
+    "Something is odd about this quiz. First, press the right answer.",
+  "버그 고치러 가기": "Go fix the bug",
+  "목록으로 보기": "View as a list",
+  "길을 따라 미션을 하나씩 해 봐요. ‘여기부터’ 표시가 다음에 할 미션이에요. 다른 미션을 먼저 해도 괜찮아요.":
+    "Follow the path and do the missions one by one. “Start here” marks your next mission. It is fine to try another one first.",
+  여기부터: "Start here",
+  "내 스티커 판": "My sticker board",
+  "아직 스티커가 없어요. 미션 하나를 끝까지 하면 여기에 스티커가 붙어요!":
+    "No stickers yet. Finish one mission to the end and a sticker appears here!",
+  "미션 스티커 {n}개": "{n} mission stickers",
+  "버그 탐정 배지 {n}개": "{n} bug detective badges",
+  "도전 별 {n}개": "{n} challenge stars",
+  "이 퀴즈, 뭔가 이상해요!": "Something is odd about this quiz!",
+  "어떻게 시작할까요?": "How would you like to start?",
+  "버그를 고쳤어요!": "You fixed the bug!",
+  "처음 작품에 있던 문제가 지금 설정에는 없어요. 다시 눌러서 정말 고쳐졌는지 확인해 봐요.":
+    "The problem in the starting work is gone from the settings now. Press again to check it is really fixed.",
+  "어떻게 될 것 같나요? 하나 골라 봐요.":
+    "What do you think will happen? Pick one.",
+  "설정 살펴보기 (고치는 건 다음 장면에서)":
+    "Look at the settings (fixing comes in the next scene)",
+  "여기서 앱을 고쳐요": "Fix the app here",
+  "이 앱은 누구를 위한 걸까요? 예시를 읽고, 바꾸고 싶은 곳만 고쳐요.":
+    "Who is this app for? Read the example and change only what you want.",
+  "어떤 앱인지 내 말로 한두 줄만 적어 봐요. 버튼을 누르면 깔끔하게 정리해 줄게요.":
+    "Write a line or two about the app in your own words. Press the button and it will be tidied up.",
+  "먼저 눌러 봐요! 누르기 전에 어떻게 될지 골라 보고, 맞았는지 확인해요.":
+    "Press it first! Before you press, pick what you think will happen, then check.",
+  "이상한 점을 찾았나요? 여기서 고치고, 다시 눌러서 확인해요.":
+    "Found something odd? Fix it here, then press again to check.",
+  "마지막이에요! 앱이 어떻게 움직이는지 친구에게 말하듯 적어요.":
+    "Last one! Write how the app works, as if telling a friend.",
+  "눌러 보기": "Try it",
+  "고쳐 보기": "Fix it",
+  자랑하기: "Show it",
+  "정답이면 칭찬하는 말이, 다른 답이면 다른 말이 나올 것 같아요.":
+    "I think the right answer gets praise and other answers get a different message.",
+  "무엇을 눌러도 같은 말이 나올 것 같아요.":
+    "I think the same message shows whatever I press.",
+  "누를 때마다 올라서 3점이 될 것 같아요.":
+    "I think it goes up each time and reaches 3 points.",
+  "점수가 0점으로 돌아갈 것 같아요.": "I think the score goes back to 0.",
+  "점수가 그대로 남아 있을 것 같아요.": "I think the score stays as it is.",
+  "나무가 나오는 장면으로 갈 것 같아요.":
+    "I think it goes to the scene with the tree.",
+  "햇빛이 나오는 장면으로 갈 것 같아요.":
+    "I think it goes to the scene with the sunshine.",
+  "햇빛 쪽 선택이 가는 장면을 바꿔야 할 것 같아요.":
+    "I think the scene the sunshine choice leads to must change.",
+  "나무 쪽 선택이 가는 장면을 바꿔야 할 것 같아요.":
+    "I think the scene the tree choice leads to must change.",
+  "여러 번 눌러도 빠르기는 같을 것 같아요.":
+    "I think the speed stays the same however many times I press.",
+  "누를수록 더 빨리 줄어들 것 같아요.":
+    "I think it counts down faster the more I press.",
+  "시간이 끝났다는 말이 나와야 할 것 같아요.":
+    "I think a message saying time is up should appear.",
+  "아무 말 없이 멈춰도 될 것 같아요.":
+    "I think it can just stop without a message.",
+  "ㄱ자 모양이 될 것 같아요.": "I think it makes a corner shape.",
+  "한 줄로 쭉 이어질 것 같아요.": "I think it goes on in one straight line.",
+  "판 끝에서 멈출 것 같아요.": "I think it stops at the edge of the board.",
+  "반대쪽으로 넘어가서 계속 칠할 것 같아요.":
+    "I think it wraps to the other side and keeps painting.",
+  "5번 눌러야 축하 문구가 나올 것 같아요.":
+    "I think the cheer shows after 5 presses.",
+  "4번만 눌러도 축하 문구가 나올 것 같아요.":
+    "I think the cheer shows after only 4 presses.",
+  "가장 좋은 문구가 나와야 하는데, 다른 문구가 나올 것 같아요.":
+    "I think the best message should show, but a different one will.",
+  "가장 좋은 문구가 잘 나올 것 같아요.":
+    "I think the best message shows correctly.",
+  "뱀은 나머지 바구니에 들어갈 것 같아요.":
+    "I think the snake goes into the leftover basket.",
+  "뱀은 두 발 동물 바구니에 들어갈 것 같아요.":
+    "I think the snake goes into the two-legged basket.",
+  "다리가 많아요 바구니에 들어갈 것 같아요.":
+    "I think it goes into the “many legs” basket.",
+  "다른 바구니에 먼저 들어가 버릴 것 같아요.":
+    "I think it lands in another basket first.",
+  "3번이면 1500원, 7번이면 3500원일 것 같아요.":
+    "I think 3 times gives 1500 won and 7 times gives 3500 won.",
+  "3번이면 500원, 7번이면 700원일 것 같아요.":
+    "I think 3 times gives 500 won and 7 times gives 700 won.",
+  "50개가 될 것 같아요.": "I think it will be 50.",
+  "60개가 될 것 같아요.": "I think it will be 60.",
+  "딱 1000mL가 되는 때는 없을 것 같아요.":
+    "I think it is never exactly 1000 mL.",
+  "언젠가 딱 1000mL가 될 것 같아요.":
+    "I think it will be exactly 1000 mL at some point.",
+  "1번 자리에는 물이 있을 것 같아요.": "I think water is in place 1.",
+  "1번 자리에는 도시락이 있을 것 같아요.":
+    "I think the lunch box is in place 1.",
+  "1명일 것 같아요.": "I think there is 1.",
+  "2명일 것 같아요.": "I think there are 2.",
 };

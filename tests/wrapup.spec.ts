@@ -69,7 +69,7 @@ test("수업 끝 정리 도우미: 백업을 건너뛰면 전체 삭제를 고�
     .getByRole("button", { name: "대상 삭제" })
     .click();
   await expect(
-    page.getByRole("heading", { level: 1, name: "누가 사용하나요" }),
+    page.getByRole("heading", { level: 1, name: "이 퀴즈, 뭔가 이상해요!" }),
   ).toBeVisible();
   await page.goto("#/library");
   await expect(page.locator(".work-card")).toHaveCount(0);
