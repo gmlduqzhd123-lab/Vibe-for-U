@@ -173,17 +173,52 @@ export const sameSlots = (a: string, b: string) => {
   return slots(a) === slots(b);
 };
 // {이름} 자리에 값을 넣는다. 예: t("문항 {n} 내용", { n: 2 })
+// 값 뒤에 붙는 조사를 값의 마지막 글자에 맞춘다(은/는, 이/가, 을/를, 과/와, 으로/로).
+// 한글은 받침으로, 숫자는 읽는 소리(영·일·삼·육·칠·팔과 십·백·천은 받침 있음)로 정한다. 알 수 없으면 그대로 둔다.
+const PAIRS: Record<string, [string, string]> = {
+  은: ["은", "는"],
+  는: ["은", "는"],
+  이: ["이", "가"],
+  가: ["이", "가"],
+  을: ["을", "를"],
+  를: ["을", "를"],
+  과: ["과", "와"],
+  와: ["과", "와"],
+  으로: ["으로", "로"],
+  로: ["으로", "로"],
+};
+export function josa(value: string, particle: string) {
+  const pair = PAIRS[particle];
+  const last = value.replace(/[^0-9A-Za-z가-힣]+$/, "").slice(-1);
+  if (!pair || !last) return particle;
+  // final: 받침 있음, rieul: 받침이 ㄹ(‘로’는 ㄹ 받침 뒤에도 ‘로’)
+  const hangul = /[가-힣]/.test(last);
+  if (!hangul && !/[0-9]/.test(last)) return particle;
+  const code = hangul ? (last.charCodeAt(0) - 0xac00) % 28 : -1;
+  const final = hangul ? code !== 0 : !"2459".includes(last);
+  const rieul = hangul ? code === 8 : "178".includes(last);
+  if (pair[0] === "으로") return final && !rieul ? "으로" : "로";
+  return final ? pair[0] : pair[1];
+}
+const SLOT = /\{(\w+)\}/g;
+const SLOT_JOSA = /\{(\w+)\}(」?)(으로|은|는|이|가|을|를|과|와|로)(?![가-힣])/g;
+// {이름} 자리에 값을 넣는다. 예: t("문항 {n} 내용", { n: 2 })
+// 한국어 문장에서는 값 바로 뒤의 조사를 값에 맞게 고른다. 예: "{v}과 같으면" + 4 → "4와 같으면"
 export function translate(
   lang: Lang,
   text: string,
   vars?: Record<string, string | number>,
 ) {
   const out = tables[lang][text] ?? text;
-  return vars
-    ? out.replace(/\{(\w+)\}/g, (all, k: string) =>
-        k in vars ? String(vars[k]) : all,
-      )
-    : out;
+  if (!vars) return out;
+  const korean = out === text;
+  return (
+    korean
+      ? out.replace(SLOT_JOSA, (all, k: string, close: string, p: string) =>
+          k in vars ? String(vars[k]) + close + josa(String(vars[k]), p) : all,
+        )
+      : out
+  ).replace(SLOT, (all, k: string) => (k in vars ? String(vars[k]) : all));
 }
 // 화면 언어에 맞춘 날짜·시각 표시
 export const dateLocale = (lang: Lang) => (lang === "en" ? "en-US" : "ko-KR");

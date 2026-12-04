@@ -36,7 +36,7 @@ test("QR로 보내기: 받기 주소를 다른 기기에서 열어 새 작품으
   const phone = await other.newPage();
   await phone.goto(url);
   await expect(phone.getByRole("heading", { level: 1 })).toHaveText(
-    "작품 「QR 이야기」이 왔어요",
+    "작품 「QR 이야기」가 왔어요",
   );
   await phone.getByRole("button", { name: "새 작품으로 받기" }).click();
   await expect(phone.getByLabel("작품 제목", { exact: true })).toHaveValue(

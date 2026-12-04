@@ -27,6 +27,7 @@ test("학기말 성장 포트폴리오: 작품들을 모아 처음과 마지막 
     buffer: Buffer.from(exportJSON(works)),
   });
   await expect(page.locator(".work-card")).toHaveCount(3);
+  await page.locator(".more-menu summary").click();
   await page.getByRole("button", { name: "학기말 성장 포트폴리오" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "내가 만들고 고쳐 온 길",

@@ -66,16 +66,27 @@ test("패턴 설정: 명령 추가와 목표 칸 고르기, 휴대전화 화면 
     .click();
   await step(page, 2);
   const preview = page.locator(".preview-panel");
+  // 휴대전화 너비에서는 ‘앱 눌러 보기’ 탭으로 바꿔야 실행 화면이 보인다.
+  const appTab = page.getByRole("button", {
+    name: "앱 눌러 보기",
+    exact: true,
+  });
+  const writeTab = page.getByRole("button", { name: "적기·고치기" });
+  await appTab.click();
   await preview.getByRole("button", { name: "모두 그리기" }).click();
   await expect(preview.getByRole("status")).toContainText("빠진 칸 2개");
+  await writeTab.click();
   await page.getByRole("button", { name: "명령 추가" }).click();
   await page.getByRole("combobox", { name: "명령 4 방향" }).selectOption("up");
   await page.getByRole("spinbutton", { name: "명령 4 칸 수" }).fill("2");
+  await appTab.click();
   await preview.getByRole("button", { name: "모두 그리기" }).click();
   await expect(preview.getByRole("status")).toContainText("목표 모양과 같아요");
+  await writeTab.click();
   const target = page.getByRole("button", { name: "목표 칸 2,2" });
   await target.click();
   await expect(target).toHaveAttribute("aria-pressed", "true");
+  await appTab.click();
   await preview.getByRole("button", { name: "모두 그리기" }).click();
   await expect(preview.getByRole("status")).toContainText("빠진 칸 1개");
   expect(

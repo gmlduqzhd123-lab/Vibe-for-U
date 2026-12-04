@@ -2507,4 +2507,13 @@ export const en: Record<string, string> = {
   "3번 주자": "Runner 3",
   "4번 주자": "Runner 4",
   "주자는 네 명이에요.": "There are four runners.",
+  "친구 미션": "Friend's mission",
+  "더 보기": "More",
+  "가져올 수 있는 파일의 크기": "Size limits for imported files",
+  "짝과 함께 하기": "Work with a partner",
+  "적기·고치기": "Write · edit",
+  "앱 눌러 보기": "Try the app",
+  "앱 눌러 보러 가기": "Go try the app",
+  "설정이 바뀌어 앱이 처음부터 다시 시작했어요.":
+    "The settings changed, so the app started over.",
 };

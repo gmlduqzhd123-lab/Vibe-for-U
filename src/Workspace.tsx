@@ -34,7 +34,6 @@ import { isBugChallenge } from "./bugChallenge";
 import { Field, Hint, Icon, Pill } from "./ui";
 import { Settings } from "./Settings";
 import { Preview } from "./Preview";
-import { LearningWords } from "./Welcome";
 import { BlockPrompt, predictionStarters } from "./BlockPrompt";
 import { SpeakButton } from "./Speak";
 import { dateLocale, useLang, useT } from "./i18n";
@@ -143,25 +142,20 @@ export function Workspace({
   const d = w.draft;
   const done = stageDone(d);
   const predictionRef = useRef<HTMLDivElement>(null);
-  // 보내기·내보내기 메뉴: 바깥을 누르거나 Esc를 누르면 닫는다(QR 창이 열려 있을 때는 그대로 둔다).
+  // 보내기·내보내기 메뉴: 제자리에서 펼치므로 다른 곳을 가리지 않는다. Esc를 누르면 닫는다(QR 창이 열려 있을 때는 그대로 둔다).
   const menuRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    const close = (e: Event) => {
+    const close = (e: KeyboardEvent) => {
       const menu = menuRef.current;
-      if (!menu?.open || menu.querySelector("dialog[open]")) return;
       if (
-        e instanceof KeyboardEvent
-          ? e.key === "Escape"
-          : !menu.contains(e.target as Node)
+        e.key === "Escape" &&
+        menu?.open &&
+        !menu.querySelector("dialog[open]")
       )
         menu.open = false;
     };
-    addEventListener("pointerdown", close);
     addEventListener("keydown", close);
-    return () => {
-      removeEventListener("pointerdown", close);
-      removeEventListener("keydown", close);
-    };
+    return () => removeEventListener("keydown", close);
   }, []);
   const focusWhenReady = useRef(false);
   useEffect(() => {
@@ -171,6 +165,7 @@ export function Workspace({
     }
   }, [step]);
   const focusPrediction = () => {
+    setPane("write");
     if (step === 2) predictionRef.current?.querySelector("textarea")?.focus();
     else {
       focusWhenReady.current = true;
@@ -249,6 +244,18 @@ export function Workspace({
   const [sideBySide, setSideBySide] = useState(false);
   // 지금 뭐 하면 돼요?: 아직 기록하지 않은 첫 단계와 거기서 할 일을 알려 준다.
   const [helpOpen, setHelpOpen] = useState(false);
+  const [pairOpen, setPairOpen] = useState(false);
+  // 설정을 바꾸면 실행 화면이 처음으로 돌아간다. 조용히 바뀌지 않게 잠깐 알려 준다.
+  const [resetNote, setResetNote] = useState(false);
+  const seenRevision = useRef(d.revision);
+  useEffect(() => {
+    if (seenRevision.current === d.revision) return;
+    seenRevision.current = d.revision;
+    setResetNote(true);
+    const id = setTimeout(() => setResetNote(false), 4000);
+    return () => clearTimeout(id);
+  }, [d.revision]);
+  const [pane, setPane] = useState<"write" | "app">("write");
   const nextTodo = done.findIndex((x) => !x);
   return (
     <>
@@ -325,14 +332,6 @@ export function Workspace({
           </button>
         </div>
       </div>
-      <Tour />
-      <PairPanel
-        pair={d.pair}
-        step={step}
-        readOnly={readOnly}
-        message={message}
-        onChange={(pair) => patch({ pair })}
-      />
       <nav className="stage-nav" aria-label={t("학습 단계")}>
         {stageNames.map((name, i) => (
           <button
@@ -347,46 +346,67 @@ export function Workspace({
           </button>
         ))}
       </nav>
-      {mode !== "adult" ? (
-        <div className="next-help no-print">
+      {/* 도움 한 줄: 다음 할 일, 화면 둘러보기, 짝 활동을 한 줄에 모아 할 일이 화면 위쪽에 오게 한다. */}
+      <div className="help-row no-print">
+        {mode !== "adult" ? (
           <button
             type="button"
+            className="help-next"
             aria-expanded={helpOpen}
             onClick={() => setHelpOpen(!helpOpen)}
           >
             {t("지금 뭐 하면 돼요?")}
           </button>
-          {helpOpen ? (
-            <p role="status">
-              {nextTodo < 0 ? (
-                t(
-                  "다섯 단계를 모두 했어요! 과정 포트폴리오를 보거나 다음 미션을 해 봐요.",
-                )
-              ) : (
-                <>
-                  <b>
-                    {t("{n}단계 {name}", {
-                      n: nextTodo + 1,
-                      name: t(stageNames[nextTodo]),
-                    })}
-                  </b>
-                  : {t(stageTodos[nextTodo])}{" "}
-                  {nextTodo === step ? (
-                    t("지금 이 화면에서 하면 돼요.")
-                  ) : (
-                    <button
-                      type="button"
-                      className="text-button"
-                      onClick={() => go(`work/${w.id}/${nextTodo}`)}
-                    >
-                      {t("그 단계로 가기")} →
-                    </button>
-                  )}
-                </>
-              )}
-            </p>
-          ) : null}
-        </div>
+        ) : null}
+        <Tour />
+        <button
+          type="button"
+          className="text-button"
+          aria-expanded={pairOpen || Boolean(d.pair)}
+          disabled={Boolean(d.pair)}
+          onClick={() => setPairOpen(!pairOpen)}
+        >
+          {t("짝과 함께 하기")}
+        </button>
+        {helpOpen ? (
+          <p role="status" className="help-wide">
+            {nextTodo < 0 ? (
+              t(
+                "다섯 단계를 모두 했어요! 과정 포트폴리오를 보거나 다음 미션을 해 봐요.",
+              )
+            ) : (
+              <>
+                <b>
+                  {t("{n}단계 {name}", {
+                    n: nextTodo + 1,
+                    name: t(stageNames[nextTodo]),
+                  })}
+                </b>
+                : {t(stageTodos[nextTodo])}{" "}
+                {nextTodo === step ? (
+                  t("지금 이 화면에서 하면 돼요.")
+                ) : (
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => go(`work/${w.id}/${nextTodo}`)}
+                  >
+                    {t("그 단계로 가기")} →
+                  </button>
+                )}
+              </>
+            )}
+          </p>
+        ) : null}
+      </div>
+      {pairOpen || d.pair ? (
+        <PairPanel
+          pair={d.pair}
+          step={step}
+          readOnly={readOnly}
+          message={message}
+          onChange={(pair) => patch({ pair })}
+        />
       ) : null}
       {readOnly ? (
         <div role="alert" className="warning tab-lock no-print">
@@ -401,7 +421,6 @@ export function Workspace({
           </button>
         </div>
       ) : null}
-      <LearningWords compact />
       <div className="workspace-meta">
         <span>
           <span className="status-dot" />
@@ -542,7 +561,24 @@ export function Workspace({
           </section>
         ) : null}
       </fieldset>
-      <div className="workbench">
+      {/* 좁은 화면(휴대전화)에서는 적는 곳과 앱을 탭으로 나눠 한 번에 하나만 보여 준다. 넓은 화면에서는 둘 다 보인다. */}
+      <div className="pane-tabs no-print">
+        <button
+          type="button"
+          aria-pressed={pane === "write"}
+          onClick={() => setPane("write")}
+        >
+          {t("적기·고치기")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={pane === "app"}
+          onClick={() => setPane("app")}
+        >
+          {t("앱 눌러 보기")}
+        </button>
+      </div>
+      <div className="workbench" data-pane={pane}>
         <section className="panel editing-panel">
           <fieldset className="plain-fieldset" disabled={readOnly}>
             <div className="step-heading">
@@ -751,13 +787,9 @@ export function Workspace({
                 <button
                   type="button"
                   className="jump-preview"
-                  onClick={() =>
-                    document
-                      .querySelector(".preview-panel")
-                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                  }
+                  onClick={() => setPane("app")}
                 >
-                  {t("실행 화면으로 내려가기")} ↓
+                  {t("앱 눌러 보러 가기")} →
                 </button>
                 <h3>{t("설정과 규칙")}</h3>
                 <p className="muted small">
@@ -1117,12 +1149,19 @@ export function Workspace({
             </div>
           </fieldset>
         </section>
-        <aside className="preview-panel panel">
+        <aside
+          className={"preview-panel panel" + (resetNote ? " just-reset" : "")}
+        >
           <div className="preview-heading">
             <Icon name="play" size={18} />
             <h2>{t("직접 해 보는 작은 앱")}</h2>
             <Pill tone="paper">{t("기본 연습")}</Pill>
           </div>
+          {resetNote ? (
+            <p className="preview-reset" aria-live="polite">
+              {t("설정이 바뀌어 앱이 처음부터 다시 시작했어요.")}
+            </p>
+          ) : null}
           {step < 2 && mode !== "adult" ? (
             <p className="preview-early">
               {t(

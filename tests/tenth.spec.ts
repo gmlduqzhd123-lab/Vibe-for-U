@@ -37,11 +37,12 @@ test("작업실: 보내기 메뉴로 묶고, 학습용 오류 표시가 규칙 �
   await expect(menu.getByRole("button", { name: "QR로 보내기" })).toBeVisible();
   await axe(page, ".workspace-heading");
   expect(await problems(page)).toEqual([]);
-  // Esc와 바깥 누르기로 닫힌다.
+  // Esc나 메뉴 이름을 다시 눌러 닫는다. 제자리에서 펼치므로 다른 버튼을 가리지 않는다.
   await page.keyboard.press("Escape");
   await expect(exportButton).toBeHidden();
   await menu.locator("summary").click();
-  await page.locator("h1").click();
+  await expect(exportButton).toBeVisible();
+  await menu.locator("summary").click();
   await expect(exportButton).toBeHidden();
 
   // 한 번 더 도는 반복은 학습용 오류로 표시하고, 고치면 표시가 바뀐다.
@@ -62,10 +63,14 @@ test("미션 목록: 앱 종류별 묶음과 진행 막대", async ({ page }) =>
   await expect(
     groups.first().getByRole("progressbar", { name: "퀴즈 진행" }),
   ).toHaveAttribute("value", "0");
+  // 처음에는 추천하는 종류(퀴즈)만 펼쳐 있고, 나머지는 눌러서 펼친다.
+  await expect(groups.first().locator(".mission-card").first()).toBeVisible();
+  await expect(groups.nth(1).locator(".mission-card").first()).toBeHidden();
+  await groups.nth(1).locator("summary").click();
+  await expect(groups.nth(1).locator(".mission-card").first()).toBeVisible();
   // 묶음을 접으면 그 종류의 미션 카드가 보이지 않는다.
   await groups.first().locator("summary").click();
   await expect(groups.first().locator(".mission-card").first()).toBeHidden();
-  await expect(groups.nth(1).locator(".mission-card").first()).toBeVisible();
   await axe(page, ".mission-group");
   expect(await problems(page)).toEqual([]);
   // 찾기 결과가 없는 종류의 묶음은 사라지고, 종류를 고르면 묶음 없이 보여 준다.

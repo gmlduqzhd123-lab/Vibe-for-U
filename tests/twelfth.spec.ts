@@ -83,9 +83,9 @@ test("혼자 하는 학생 도우미: 지금 뭐 하면 돼요, 낱말 뜻, 친�
   await page.goto(`#/work/${id}/3`);
   // 아직 1단계를 확인하지 않았으므로 그 단계로 안내한다.
   await page.getByRole("button", { name: "지금 뭐 하면 돼요?" }).click();
-  const help = page.locator(".next-help");
+  const help = page.locator(".help-row");
   await expect(help).toContainText("1단계 목표 정하기");
-  await axe(page, ".next-help");
+  await axe(page, ".help-row");
   await help.getByRole("button", { name: "그 단계로 가기 →" }).click();
   await expect(page).toHaveURL(new RegExp(`#/work/${id}/0$`));
   await expect(help).toContainText("지금 이 화면에서 하면 돼요.");
@@ -163,8 +163,14 @@ test("휴대전화 화면: 실행 화면으로 가는 버튼과 관찰표", asyn
   await page.setViewportSize({ width: 390, height: 844 });
   const id = await start(page, "quiz-1");
   await page.goto(`#/work/${id}/2`);
-  await page.getByRole("button", { name: "실행 화면으로 내려가기 ↓" }).click();
-  await expect(page.locator(".preview-panel")).toBeInViewport();
+  // 좁은 화면에서는 적는 곳과 앱을 탭으로 나눠 한 번에 하나만 보여 준다.
+  const preview = page.locator(".preview-panel");
+  await expect(preview).toBeHidden();
+  await page.getByRole("button", { name: "앱 눌러 보러 가기 →" }).click();
+  await expect(preview).toBeVisible();
+  await expect(page.locator(".editing-panel")).toBeHidden();
+  await page.getByRole("button", { name: "적기·고치기" }).click();
+  await expect(page.locator(".editing-panel")).toBeVisible();
   expect(await problems(page)).toEqual([]);
 
   await page.setViewportSize({ width: 1280, height: 900 });
