@@ -1161,3 +1161,82 @@ button.phrase {
     display: none;
   }
 }
+/* 먼저 눌러 보는 흐름: 장면 이름, 고르기 예상, 고친 뒤 축하, 지도의 ‘여기부터’ */
+.stage-nav .scene-name {
+  display: block;
+  width: 100%;
+  color: var(--purple-dark);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+}
+.guess-choices {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+.guess-choices legend {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.guess-choices button {
+  justify-content: flex-start;
+  min-height: 44px;
+  text-align: left;
+}
+.guess-choices button[aria-pressed="true"] {
+  border: 2px solid var(--purple);
+  background: #f1edf9;
+}
+.fix-cheer {
+  margin: 8px 0;
+}
+.map-here {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--orange);
+  background: #ffe8d2;
+  color: #5a2b00;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.settings-peek,
+.settings-fix {
+  margin: 12px 0;
+}
+/* 내 스티커 판 */
+.sticker-shelf {
+  margin: 16px 0;
+}
+.sticker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+.sticker-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 2px dashed var(--purple);
+  border-radius: 20px;
+  background: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transform: rotate(-1deg);
+}
+.sticker-list li:nth-child(even) {
+  transform: rotate(1deg);
+}
+.sticker-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 0.8125rem;
+}

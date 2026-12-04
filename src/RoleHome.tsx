@@ -5,6 +5,7 @@ import type { Mission, Mode, Work } from "./model";
 import { Icon } from "./ui";
 import "./RoleHome.css";
 import { useT } from "./i18n";
+import { HomeTry } from "./HomeTry";
 
 export function RoleHome({
   mode,
@@ -154,9 +155,11 @@ export function RoleHome({
           <span className="role-home-eyebrow">
             {t("작은 앱으로 배우는 코딩의 원리")}
           </span>
-          <h1 id="role-home-title">{t("누가 사용하나요")}</h1>
+          <h1 id="role-home-title">{t("이 퀴즈, 뭔가 이상해요!")}</h1>
           <p>{t("퀴즈·이야기·타이머를 만들고 고치며 배워요")}</p>
         </div>
+        <HomeTry onFix={() => go("try")} />
+        <h2 className="role-home-how">{t("어떻게 시작할까요?")}</h2>
         <div className="role-home-cards">
           <a
             className="role-home-card student"

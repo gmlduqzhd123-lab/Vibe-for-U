@@ -10,6 +10,7 @@ import { dateLocale, useLang, useT } from "./i18n";
 import { localizeMission } from "./missionText";
 import { BACKUP_EVENT, backupDue, snoozeBackup } from "./backupReminder";
 import { recommend } from "./recommend";
+import { diagnose } from "./diagnose";
 export type Navigate = (path: string) => void;
 export { RoleHome as Home } from "./RoleHome";
 export function Missions({
@@ -126,7 +127,7 @@ export function Missions({
           <button
             className={(!valid && k === "all") || k === filter ? "active" : ""}
             key={k}
-            onClick={() => go(k === "all" ? "missions" : `missions/${k}`)}
+            onClick={() => go(k === "all" ? "missions/all" : `missions/${k}`)}
           >
             {k === "all"
               ? t("전체 {n}개").replace("{n}", String(missions.length))
@@ -407,6 +408,7 @@ export function Library({
           </details>
         </div>
       </div>
+      <StickerShelf works={works} />
       <div className="note">
         <Icon name="shield" />
         {t(
@@ -534,5 +536,53 @@ export function Library({
         </div>
       </div>
     </>
+  );
+}
+
+// 내 스티커 판: 다섯 단계를 끝낸 미션마다 스티커가 붙는다. 버그를 고친 작품은 탐정 배지, 달성한 도전 과제는 별이 된다.
+// 순위나 점수가 아니라 내가 한 일을 한눈에 보는 곳이다.
+export function stickers(works: Work[]) {
+  const done = missions.filter((m) =>
+    works.some(
+      (w) => w.missionId === m.id && stageDone(w.draft).every(Boolean),
+    ),
+  );
+  const detective = works.filter(
+    (w) =>
+      diagnose(w.versions[0]?.data.config ?? w.draft.config).length > 0 &&
+      diagnose(w.draft.config).length === 0,
+  ).length;
+  const stars = works.reduce((n, w) => n + (w.challengesMet?.length ?? 0), 0);
+  return { done, detective, stars };
+}
+function StickerShelf({ works }: { works: Work[] }) {
+  const t = useT();
+  const lang = useLang();
+  const { done, detective, stars } = stickers(works);
+  return (
+    <section className="panel sticker-shelf" aria-labelledby="sticker-title">
+      <h2 id="sticker-title">{t("내 스티커 판")}</h2>
+      {done.length ? (
+        <ul className="sticker-list">
+          {done.map((m) => (
+            <li key={m.id} className={m.kind}>
+              <Icon name={m.kind} size={22} />
+              <span>{localizeMission(m, lang).title}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          {t(
+            "아직 스티커가 없어요. 미션 하나를 끝까지 하면 여기에 스티커가 붙어요!",
+          )}
+        </p>
+      )}
+      <p className="sticker-count">
+        <span>{t("미션 스티커 {n}개", { n: done.length })}</span>
+        <span>{t("버그 탐정 배지 {n}개", { n: detective })}</span>
+        <span>{t("도전 별 {n}개", { n: stars })}</span>
+      </p>
+    </section>
   );
 }

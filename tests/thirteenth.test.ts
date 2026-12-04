@@ -54,3 +54,38 @@ describe("친구 미션 이름표", () => {
     expect(validateMission(base)).not.toHaveProperty("by");
   });
 });
+import { flowOrder, makeWork, sceneNames, sceneOf } from "../src/model";
+import { guessChoices } from "../src/data";
+import { stickers } from "../src/Pages";
+describe("먼저 눌러 보는 흐름", () => {
+  it("두 순서 모두 다섯 단계를 한 번씩 지나고, 마지막은 설명하고 저장이다", () => {
+    for (const flow of ["play", "plan"] as const) {
+      const order = flowOrder(flow);
+      expect([...order].sort()).toEqual([0, 1, 2, 3, 4]);
+      expect(order[4]).toBe(4);
+    }
+    expect(flowOrder("play")[0]).toBe(2);
+    expect(sceneOf.map((s) => sceneNames[s])).toHaveLength(5);
+  });
+  it("고르기 예상은 있는 미션에만 붙고 보기가 둘 이상이다", () => {
+    for (const [id, list] of Object.entries(guessChoices)) {
+      const m = missions.find((x) => x.id === id);
+      expect(m, id).toBeTruthy();
+      expect(m!.choices).toEqual(list);
+      expect(list.length).toBeGreaterThanOrEqual(2);
+    }
+    expect(missions.find((m) => m.id === "quiz-2")).not.toHaveProperty(
+      "choices",
+    );
+  });
+  it("스티커 판은 끝낸 미션, 고친 버그, 달성한 도전을 센다", () => {
+    const fixed = makeWork(missions.find((m) => m.id === "quiz-3")!);
+    if (fixed.draft.config.kind === "quiz") fixed.draft.config.scoring = "once";
+    fixed.challengesMet = ["quiz-three", "quiz-choices"];
+    const plain = makeWork(missions.find((m) => m.id === "quiz-1")!);
+    const s = stickers([fixed, plain]);
+    expect(s.done).toEqual([]);
+    expect(s.detective).toBe(1);
+    expect(s.stars).toBe(2);
+  });
+});
