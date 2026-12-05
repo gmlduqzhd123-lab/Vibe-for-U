@@ -123,7 +123,9 @@ test("첫 모험은 건너뛸 수 있고, 첫 화면에서 다시 할 수 있다
 });
 
 test.describe("미션 모험", () => {
-  test.use({ storageState: playFlow(LOCAL) });
+  test.use({
+    storageState: async ({ baseURL }, use) => use(playFlow(baseURL ?? LOCAL)),
+  });
   const begin = async (page: P, id: string) => {
     await page.goto(`#/mission/${id}`);
     await page
