@@ -542,9 +542,12 @@ export function Library({
 // 내 스티커 판: 다섯 단계를 끝낸 미션마다 스티커가 붙는다. 버그를 고친 작품은 탐정 배지, 달성한 도전 과제는 별이 된다.
 // 순위나 점수가 아니라 내가 한 일을 한눈에 보는 곳이다.
 export function stickers(works: Work[]) {
+  // 모험 모드로 끝냈거나 공작소에서 다섯 단계를 모두 기록한 미션
   const done = missions.filter((m) =>
     works.some(
-      (w) => w.missionId === m.id && stageDone(w.draft).every(Boolean),
+      (w) =>
+        w.missionId === m.id &&
+        (w.adventureDone || stageDone(w.draft).every(Boolean)),
     ),
   );
   const detective = works.filter(
