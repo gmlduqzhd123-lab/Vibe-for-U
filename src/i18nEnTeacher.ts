@@ -508,4 +508,7 @@ export const enTeacher: Record<string, string> = {
   "어떻게 움직이는지 설명을 적는다": "Writes how it works",
   "혼자 함": "Did it alone",
   "도움 받음": "Needed help",
+  "진행 순서 안내": "About the order of steps",
+  "어린이·쉬운 모드는 먼저 눌러 보고 고친 뒤 적는 순서가 기본이에요. 활동지(1→5단계)와 함께 수업할 때는 학생 기기의 화면 위쪽 ‘화면 보기’에서 ‘활동지 순서로 하기’를 켜 주세요. 기록은 어느 순서로 해도 같은 다섯 단계로 남아요.":
+    "In Kids and Easy modes, the default order is try first, fix, then write. When teaching with the worksheets (steps 1→5), turn on “Follow the worksheet order” under “Display” at the top of each student device. Records are kept as the same five steps in either order.",
 };

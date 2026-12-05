@@ -158,7 +158,7 @@ export function RoleHome({
           <h1 id="role-home-title">{t("이 퀴즈, 뭔가 이상해요!")}</h1>
           <p>{t("퀴즈·이야기·타이머를 만들고 고치며 배워요")}</p>
         </div>
-        <HomeTry onFix={() => go("try")} />
+        <HomeTry onFix={() => go("try/fix")} />
         <h2 className="role-home-how">{t("어떻게 시작할까요?")}</h2>
         <div className="role-home-cards">
           <a

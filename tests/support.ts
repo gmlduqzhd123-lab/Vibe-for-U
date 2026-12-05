@@ -88,13 +88,29 @@ export async function problems(page: Page) {
       .filter(visible)
       // 스크롤해도 화면에 붙어 있는 줄(휴대전화의 탭)은 내용 위를 지나가는 것이 정상이라 겹침 검사에서 뺀다.
       .filter((el) => !el.closest(".pane-tabs"));
+    // 스크롤 상자 안에서 가려진 부분은 화면에 보이지 않으므로, 실제로 보이는 넓이만으로 겹침을 본다.
+    const shown = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      let { left, top, right, bottom } = r;
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        const s = getComputedStyle(p);
+        if (!/(auto|scroll|hidden|clip)/.test(s.overflowX + s.overflowY))
+          continue;
+        const c = p.getBoundingClientRect();
+        left = Math.max(left, c.left);
+        top = Math.max(top, c.top);
+        right = Math.min(right, c.right);
+        bottom = Math.min(bottom, c.bottom);
+      }
+      return { left, top, right, bottom };
+    };
     for (let i = 0; i < controls.length; i++)
       for (let j = i + 1; j < controls.length; j++) {
         const a = controls[i];
         const b = controls[j];
         if (a.contains(b) || b.contains(a)) continue;
-        const r = a.getBoundingClientRect();
-        const q = b.getBoundingClientRect();
+        const r = shown(a);
+        const q = shown(b);
         const w = Math.min(r.right, q.right) - Math.max(r.left, q.left);
         const h = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
         if (w > 3 && h > 3) out.push(`겹친 버튼: ${name(a)} ↔ ${name(b)}`);

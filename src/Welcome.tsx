@@ -8,6 +8,7 @@ import type { Kind, Mission, QuizConfig } from "./model";
 import { Preview } from "./Preview";
 import { Icon, Pill } from "./ui";
 import { learningWords } from "./WordHelp";
+import { Guide } from "./Guide";
 
 type Go = (path: string) => void;
 type Create = (
@@ -569,9 +570,18 @@ export function LessonLanding({ number, go }: { number: number; go: Go }) {
   );
 }
 
-export function QuickTry({ go, create }: { go: Go; create: Create }) {
+export function QuickTry({
+  go,
+  create,
+  found = false,
+}: {
+  go: Go;
+  create: Create;
+  // 첫 화면의 퀴즈에서 이미 버그를 찾고 왔으면 ‘찾기’를 건너뛰고 ‘고치기’부터 시작한다.
+  found?: boolean;
+}) {
   const t = useT();
-  const [phase, setPhase] = useState(0);
+  const [phase, setPhase] = useState(found ? 2 : 0);
   const [prediction, setPrediction] = useState("");
   const [state, setState] = useState(initialQuiz);
   const [clicks, setClicks] = useState(0);
@@ -684,10 +694,18 @@ export function QuickTry({ go, create }: { go: Go; create: Create }) {
                   : "3 한 가지 규칙을 고치고 다시 검사해요",
               )}
             </h2>
-            <p>
-              {t("내 예상")} <b>{t("{n}점", { n: prediction })}</b>{" "}
-              {t("· 같은 정답 세 번 · 문제당 1점")}
-            </p>
+            {prediction ? (
+              <p>
+                {t("내 예상")} <b>{t("{n}점", { n: prediction })}</b>{" "}
+                {t("· 같은 정답 세 번 · 문제당 1점")}
+              </p>
+            ) : (
+              <Guide mood="curious">
+                {t(
+                  "방금 찾은 버그를 여기서 고쳐요. 채점 규칙을 바꾸고, 같은 정답을 세 번 눌러 1점에서 멈추는지 확인해요.",
+                )}
+              </Guide>
+            )}
             {phase === 2 ? (
               <label className="field">
                 <span id="trial-rule-label">{t("채점 규칙")}</span>
@@ -752,9 +770,11 @@ export function QuickTry({ go, create }: { go: Go; create: Create }) {
               {t("같은 행동으로 확인했어요")}
             </h2>
             <div className="try-results">
-              <span>
-                {t("내 예상")} <b>{t("{n}점", { n: prediction })}</b>
-              </span>
+              {prediction ? (
+                <span>
+                  {t("내 예상")} <b>{t("{n}점", { n: prediction })}</b>
+                </span>
+              ) : null}
               <span>
                 {t("고치기 전")} <b>{t("3점")}</b>
               </span>
@@ -788,10 +808,11 @@ export function QuickTry({ go, create }: { go: Go; create: Create }) {
                   missions.find((mission) => mission.id === "quiz-3")!,
                   true,
                   {
-                    prediction: t(
-                      "같은 정답을 세 번 누르면 {n}점일 것 같아요.",
-                      { n: prediction },
-                    ),
+                    prediction: prediction
+                      ? t("같은 정답을 세 번 누르면 {n}점일 것 같아요.", {
+                          n: prediction,
+                        })
+                      : t("같은 정답을 또 눌러도 1점 그대로일 것 같아요."),
                     reason,
                   },
                 )

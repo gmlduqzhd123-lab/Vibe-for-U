@@ -1,5 +1,5 @@
 import type { Mission } from "./model";
-// 미션 본문 영어 번역. 설정 화면의 항목 이름은 아직 한국어라 괄호 안에 함께 적는다.
+// 미션 본문 영어 번역. 설정 화면의 항목 이름도 영어로 나오므로 한국어 이름을 함께 적지 않는다.
 export type MissionText = Pick<
   Mission,
   "title" | "goal" | "prediction" | "tests" | "task" | "hints" | "closing"
@@ -25,7 +25,7 @@ export const missionsEn: Record<string, MissionText> = {
     hints: [
       "Pick one answer in the first question.",
       "Compare the number of the right answer with the number you picked.",
-      "In the settings, change the correct message (정답 안내) and the wrong message (오답 안내).",
+      "In the settings, change the correct message and the wrong message.",
     ],
     closing: "Which condition did your choice meet?",
   },
@@ -68,11 +68,11 @@ export const missionsEn: Record<string, MissionText> = {
         expected: "Pressing the right answer three times still gives 1 point.",
       },
     ],
-    task: "Change the scoring rule (채점 규칙) to once per question (문제당 한 번) and run the same test again.",
+    task: "Change the scoring rule to once per question and run the same test again.",
     hints: [
       "Press the right answer of the first question several times.",
       "The app can remember whether you already answered.",
-      "Change the scoring rule (채점 규칙) to once per question (문제당 한 번) and run it again.",
+      "Change the scoring rule to once per question and run it again.",
     ],
     closing: "Which value must the app remember to stop extra points?",
   },
@@ -91,7 +91,7 @@ export const missionsEn: Record<string, MissionText> = {
     hints: [
       "Solve the questions and press restart.",
       "Compare three values: score, question number and whether you answered.",
-      "Turn on “reset the score when restarting” (다시 시작할 때 점수 초기화) in the settings.",
+      "Turn on “reset the score when restarting” in the settings.",
     ],
     closing: "Is it enough if only the screen goes back to the start?",
   },
@@ -152,7 +152,7 @@ export const missionsEn: Record<string, MissionText> = {
     hints: [
       "Try each of the two choices.",
       "Look at the destination scene setting, not the choice text.",
-      "Change the destination of the second choice (도착 장면 2) to the sunny garden.",
+      "Change the destination of the second choice to the sunny garden.",
     ],
     closing: "Why couldn't you reach a scene that existed?",
   },
@@ -234,7 +234,7 @@ export const missionsEn: Record<string, MissionText> = {
     hints: [
       "With 2 seconds you can check it quickly.",
       "If it's quiet at 0 seconds, look at the end message setting.",
-      "Turn on the end message (종료 안내 표시), reset and run it again.",
+      "Turn on the end message, reset and run it again.",
     ],
     closing: "How are the end condition and the end message connected?",
   },
@@ -323,11 +323,11 @@ export const missionsEn: Record<string, MissionText> = {
         expected: "It matches the 9-square target stairs.",
       },
     ],
-    task: "Change the edge rule (판 가장자리 규칙) to stop at the edge (가장자리에서 멈추기) and test the same drawing again.",
+    task: "Change the edge rule to stop at the edge and test the same drawing again.",
     hints: [
       "Use “draw one step” and watch the end of the stairs.",
       "Check where the move after (4,4) goes.",
-      "Change the board edge rule (판 가장자리 규칙) to stop (멈추기).",
+      "Change the board edge rule to stop.",
     ],
     closing:
       "What should the app check at the moment a move would leave the board?",
@@ -372,11 +372,11 @@ export const missionsEn: Record<string, MissionText> = {
           "It turns right each time it is blocked and paints all 16 border squares.",
       },
     ],
-    task: "Change the condition rule (조건 규칙) to turn right and keep going (오른쪽으로 돌아서 계속 가기), then draw again with the same command.",
+    task: "Change the condition rule to turn right and keep going, then draw again with the same command.",
     hints: [
       "Without the condition, count where it stops.",
       "The edge of the board is a “blocked square”. You can decide what to do when blocked.",
-      "Change the condition rule (조건 규칙) to turn right and keep going (오른쪽으로 돌아서 계속 가기).",
+      "Change the condition rule to turn right and keep going.",
     ],
     closing:
       "Without an “if … then …” condition, how many commands would you need to draw the same border?",

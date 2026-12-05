@@ -97,7 +97,12 @@ export function StoryMap({ config }: { config: StoryConfig }) {
             : ""}
         </span>
       </figcaption>
-      <div className="story-map-scroll">
+      <div
+        className="story-map-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label={t("장면 연결 지도 · 좌우 방향키로 이동해 보기")}
+      >
         <svg
           role="img"
           aria-label={t(

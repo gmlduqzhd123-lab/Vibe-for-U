@@ -61,6 +61,12 @@ export function LessonKit({ number, go }: { number: number; go: Navigate }) {
           </figcaption>
         </figure>
       </header>
+      <div className="note flow-note no-print">
+        <b>{t("진행 순서 안내")}</b>{" "}
+        {t(
+          "어린이·쉬운 모드는 먼저 눌러 보고 고친 뒤 적는 순서가 기본이에요. 활동지(1→5단계)와 함께 수업할 때는 학생 기기의 화면 위쪽 ‘화면 보기’에서 ‘활동지 순서로 하기’를 켜 주세요. 기록은 어느 순서로 해도 같은 다섯 단계로 남아요.",
+        )}
+      </div>
       <section>
         <h2>{t("진행 순서 (40분)")}</h2>
         <ol className="kit-timeline">
