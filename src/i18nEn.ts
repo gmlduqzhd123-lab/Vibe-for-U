@@ -2632,4 +2632,112 @@ export const en: Record<string, string> = {
   "미션의 시작 설정": "The mission's starting settings",
   "장면 연결 지도 · 좌우 방향키로 이동해 보기":
     "Scene link map · use the left and right arrow keys to move",
+  "다시 눌러 보니 기대한 대로 움직였어요.":
+    "I pressed it again and it worked as expected.",
+  "공작소에서 하기": "Do it in the workshop",
+  "시작!": "Start!",
+  "예상 고르기": "Pick a guess",
+  "이 예상으로 할래요": "I'll go with this guess",
+  "이제 직접 눌러 봐요! 다 눌러 봤으면 아래 버튼을 눌러요.":
+    "Now press it yourself! When you are done, press the button below.",
+  "다 눌러 봤어요": "I pressed everything",
+  "내 예상은 「{guess}」였어요. 눌러 보니 어땠나요?":
+    "My guess was “{guess}”. How did it go when you pressed it?",
+  "예상과 비교하기": "Compare with your guess",
+  "이런 문제가 있어요.": "Here is a problem.",
+  "어느 쪽으로 고칠까요?": "Which way shall we fix it?",
+  "설정에서 고쳐 볼까요?": "Shall we fix it in the settings?",
+  "고쳐졌어요! 이제 다시 눌러서 확인해 봐요.":
+    "Fixed! Now press it again to check.",
+  "규칙 고르기": "Pick a rule",
+  "그건 지금 규칙이에요. 다른 쪽을 골라 볼래요?":
+    "That is the rule right now. Want to pick the other one?",
+  "아직 고치는 중": "Still fixing",
+  "확인하러 가기": "Go and check",
+  "다 바꿨어요": "I changed it",
+  "다시 눌러 보니 어땠나요?": "How did it go when you pressed it again?",
+  "고친 앱을 다시 눌러 봐요. 정말 잘 움직이는지 확인해요.":
+    "Press the fixed app again. Check that it really works.",
+  "다시 확인한 결과": "Result of checking again",
+  "기대한 대로 움직였어요": "It worked as expected",
+  "아직 이상해요": "It is still odd",
+  "왜 그렇게 고쳤나요?": "Why did you fix it that way?",
+  "왜 그렇게 바꿨나요?": "Why did you change it that way?",
+  "까닭 고르기": "Pick a reason",
+  "이 앱의 규칙이에요. 가장 중요한 것 하나를 골라 봐요.":
+    "These are this app's rules. Pick the most important one.",
+  "이 앱은 이렇게 움직여요: {rule}": "This app works like this: {rule}",
+  "마지막 질문이에요. 누가 도와줬나요?": "Last question. Who helped you?",
+  "도움받은 것 고르기": "Pick who helped",
+  "모험을 끝냈어요! 스티커를 받았어요.":
+    "Adventure finished! You got a sticker.",
+  "다음에 할 일": "What to do next",
+  "다음 모험: {title}": "Next adventure: {title}",
+  "지도 보기": "See the map",
+  "공작소에서 더 만들기": "Make more in the workshop",
+  모험: "Adventure",
+  "{n} / {m} 화면": "Screen {n} of {m}",
+  앞으로: "Back",
+  "아쉬워요. 다른 것도 눌러 봐요.": "Not quite. Try pressing another one.",
+  "안녕하세요! 나는 뚝딱이예요. 내가 만든 퀴즈를 한번 봐 줄래요?":
+    "Hello! I'm Ttukttak. Will you take a look at the quiz I made?",
+  "정답이라고 생각하는 것을 눌러 봐요.": "Press the one you think is right.",
+  "맞았어요, 1점! 그런데… 같은 답을 한 번 더 눌러 볼래요?":
+    "Correct, 1 point! But… will you press the same answer once more?",
+  "어? 문제는 하나인데 2점이 됐어요! 뭐가 이상한 걸까요?":
+    "Huh? There is one question but the score is 2! What is odd?",
+  "내가 규칙을 잘못 썼나 봐요. 어느 쪽으로 고칠까요?":
+    "I must have written the rule wrong. Which way shall we fix it?",
+  "고쳤어요! 정답을 두 번 눌러서 확인해 줘요.":
+    "Fixed! Press the right answer twice to check.",
+  "1점에서 멈췄어요! 버그를 찾아서 고쳤네요. 고마워요. 다음에는 무엇을 만들어 볼까요?":
+    "It stopped at 1 point! You found the bug and fixed it. Thank you. What shall we make next?",
+  건너뛰기: "Skip",
+  "좋아요!": "OK!",
+  "이상한 점 고르기": "Pick what is odd",
+  "같이 찾아봐요. 같은 답을 또 눌렀는데 점수가 또 오른 게 이상해요. 규칙을 고쳐 볼까요?":
+    "Let's find it together. Pressing the same answer again raised the score again — that is odd. Shall we fix the rule?",
+  "첫 모험 스티커": "First adventure sticker",
+  "다음 모험": "Next adventure",
+  "첫 모험 다시 하기": "Do the first adventure again",
+  "이야기 만들기": "Make a story",
+  "타이머 만들기": "Make a timer",
+  "그림 그리기": "Draw a picture",
+  "같은 답을 또 눌렀는데 점수가 또 올랐어요.":
+    "Pressing the same answer again raised the score again.",
+  "문제가 너무 어려워요.": "The question is too hard.",
+  "잘 모르겠어요.": "I'm not sure.",
+  "한 문제에 한 번만 1점": "1 point only once per question",
+  "생각한 대로 잘 움직일 것 같아요.": "I think it will work the way I expect.",
+  "어딘가 이상하게 움직일 것 같아요.": "I think something will work oddly.",
+  "처음 정한 약속과 다르게 움직여서 고쳤어요.":
+    "I fixed it because it did not work the way we first agreed.",
+  "쓰는 사람이 헷갈리지 않게 하려고 고쳤어요.":
+    "I fixed it so people using it don't get confused.",
+  "더 재미있게 만들고 싶어서 바꿨어요.": "I changed it to make it more fun.",
+  "혼자서 했어요.": "I did it on my own.",
+  "친구가 도와줬어요.": "A friend helped me.",
+  "선생님이나 어른이 도와줬어요.": "A teacher or grown-up helped me.",
+  "누를 때마다 점수 올리기": "Raise the score on every press",
+  "한 문제에 한 번만 점수 올리기": "Raise the score only once per question",
+  "다시 시작해도 점수 그대로 두기": "Keep the score when starting again",
+  "다시 시작하면 0점으로 돌리기": "Go back to 0 points when starting again",
+  "0초가 돼도 아무 말 안 하기": "Say nothing when it reaches 0 seconds",
+  "0초가 되면 끝났다고 알려 주기": "Say it is over when it reaches 0 seconds",
+  "판 끝에서 반대쪽으로 넘어가기":
+    "Jump to the other side at the edge of the board",
+  "판 끝에서 멈추기": "Stop at the edge of the board",
+  "넓은 조건을 먼저 확인하기": "Check the wide condition first",
+  "좁은 조건을 먼저 확인하기": "Check the narrow condition first",
+  "넓은 조건의 바구니를 먼저 확인하기":
+    "Check the wide condition's basket first",
+  "좁은 조건의 바구니를 먼저 확인하기":
+    "Check the narrow condition's basket first",
+  "정한 횟수보다 한 번 더 반복하기": "Repeat one more time than the set count",
+  "정한 횟수만큼만 반복하기": "Repeat only the set number of times",
+  "값이 딱 그 숫자와 같을 때만 멈추기":
+    "Stop only when the value equals that number exactly",
+  "값이 그 숫자를 넘어가면 멈추기": "Stop when the value goes past that number",
+  "이미 있는 낱말도 또 넣기": "Add a word even if it is already there",
+  "이미 있는 낱말은 넣지 않기": "Do not add a word that is already there",
 };

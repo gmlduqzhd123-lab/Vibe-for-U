@@ -725,6 +725,7 @@ export function validateWork(v: unknown): Work {
     versions,
     feedback: validateFeedback(w.feedback),
     hintsUsed: num(w.hintsUsed, "힌트 사용", 0, 10),
+    ...(w.adventureDone === true ? { adventureDone: true } : {}),
     ...(w.challengesMet === undefined
       ? {}
       : {

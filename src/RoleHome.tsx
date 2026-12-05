@@ -221,6 +221,9 @@ export function RoleHome({
           >
             {t("이어서 만들기")} <Icon name="arrow" size={17} />
           </a>
+          <a href="#/hello" onClick={(event) => navigate(event, "hello")}>
+            {t("첫 모험 다시 하기")} <Icon name="arrow" size={17} />
+          </a>
         </div>
       </section>
       <footer className="role-home-footer">

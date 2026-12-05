@@ -73,6 +73,10 @@ import {
 import type { History } from "./undoHistory";
 
 // 친구 검사 파일 검사는 파일을 열 때만 불러온다(첫 화면 묶음을 가볍게).
+const Hello = lazy(() => import("./Hello").then((m) => ({ default: m.Hello })));
+const Adventure = lazy(() =>
+  import("./Adventure").then((m) => ({ default: m.Adventure })),
+);
 const peerTools = () => import("./peer");
 // 개인정보 확인 규칙은 보낼 때만 쓰므로 첫 화면 뒤에 미리 받아 둔다(첫 화면 묶음을 가볍게).
 // 받아 둔 뒤에는 누른 그 자리에서 바로 확인하므로, 공유 창처럼 누른 직후에만 열리는 기능도 그대로 쓴다.
@@ -434,7 +438,12 @@ export default function App() {
     persist(work);
     setLastId(work.id);
     setting("last", work.id);
-    go(`work/${work.id}/${flowOrder(flow)[0]}`);
+    // 먼저 눌러 보는 흐름에서는 한 화면에 한 가지씩 하는 모험 모드로 시작한다(체험에서 옮겨 온 작품은 공작소로).
+    go(
+      flow === "play" && !starter
+        ? `play/${work.id}`
+        : `work/${work.id}/${flowOrder(flow)[0]}`,
+    );
   };
   // QR로 받은 작품 설정을 이 기기의 새 작품으로 더한다. 처음 시작 버전도 받은 설정으로 둔다.
   const receiveWork = (p: Extract<SharePayload, { k: "work" }>) => {
@@ -478,7 +487,7 @@ export default function App() {
   const parts = route.split("/");
   const active = works.find((w) => w.id === parts[1]);
   const lock = useWorkLock(
-    parts[0] === "work" ? active?.id : undefined,
+    parts[0] === "work" || parts[0] === "play" ? active?.id : undefined,
     refresh,
   );
   const readOnly = lock.state === "other";
@@ -494,11 +503,25 @@ export default function App() {
   const activeId = active?.id;
   const view = parts[0];
   useEffect(() => {
-    if (activeId && view === "work") {
+    if (activeId && (view === "work" || view === "play")) {
       setLastId(activeId);
       setting("last", activeId);
     }
   }, [activeId, view, setting]);
+  // 처음 온 아이: 이 기기에 작품이 없고 첫 모험을 한 적이 없으면, 첫 화면 대신 첫 모험을 연다.
+  // 일반 입문자 모드나 활동지 순서를 고른 기기(수업용)에서는 열지 않는다.
+  const firstVisit = useRef(true);
+  useEffect(() => {
+    if (loading || !firstVisit.current) return;
+    firstVisit.current = false;
+    if (
+      view === "home" &&
+      flow === "play" &&
+      !works.length &&
+      getSetting<string>("hello", "") !== "done"
+    )
+      go("hello");
+  }, [loading, view, flow, works.length, go]);
   const edit = (fn: (d: Snapshot) => Snapshot, record = true) => {
     if (!active || readOnly) return;
     const current = worksRef.current.find((w) => w.id === active.id)!;
@@ -1077,7 +1100,7 @@ export default function App() {
     <LangContext.Provider value={lang}>
       <SendGuardContext.Provider value={guardSend}>
         <div
-          className={`app mode-${mode}${parts[0] === "home" ? " home-screen" : ""}${parts[0] === "present" ? " present-screen" : ""}`}
+          className={`app mode-${mode}${parts[0] === "home" ? " home-screen" : ""}${parts[0] === "present" ? " present-screen" : ""}${parts[0] === "hello" || parts[0] === "play" ? " present-screen adventure-screen" : ""}`}
         >
           <a
             className="skip-link"
@@ -1438,6 +1461,24 @@ export default function App() {
                         setHidden([]);
                         setting("hidden", []);
                       }}
+                    />
+                  ) : parts[0] === "hello" ? (
+                    <Hello
+                      start={(id) => {
+                        const next = id && missions.find((x) => x.id === id);
+                        if (next) create(next);
+                        else go("missions");
+                      }}
+                      exit={() => go("home")}
+                    />
+                  ) : parts[0] === "play" && active && mission ? (
+                    <Adventure
+                      key={active.id + runtimeEpoch}
+                      work={active}
+                      mission={mission}
+                      edit={edit}
+                      updateWork={updateWork}
+                      go={go}
                     />
                   ) : parts[0] === "work" && active && mission ? (
                     <Workspace

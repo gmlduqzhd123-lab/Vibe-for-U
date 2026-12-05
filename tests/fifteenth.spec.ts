@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { LOCAL, playFlow } from "../playwright.config";
 import AxeBuilder from "@axe-core/playwright";
 import { missions } from "../src/data";
 import { makeWork } from "../src/model";
@@ -6,7 +7,12 @@ import { exportJSON } from "../src/storage";
 import { problems } from "./support";
 type P = import("@playwright/test").Page;
 // 어린이 모드의 기본인 ‘먼저 눌러 보는 흐름’을 앱 종류마다, 휴대전화 크기에서도 끝까지 따라가 본다.
-test.use({ storageState: { cookies: [], origins: [] } });
+test.use({ storageState: playFlow(LOCAL) });
+// 미션을 시작하면 모험 화면이 먼저 나온다. 이 시나리오들은 공작소의 새 순서를 다루므로 공작소로 건너간다.
+const toWorkshop = async (page: P, name = "공작소에서 하기") => {
+  await expect(page).toHaveURL(/\/play\/[^/]+$/);
+  await page.getByRole("button", { name, exact: true }).click();
+};
 const axe = async (page: P, sel: string) =>
   expect(
     (
@@ -21,6 +27,7 @@ const start = async (page: P, id: string) => {
   await page
     .getByRole("button", { name: "이 미션 시작하기", exact: true })
     .click();
+  await toWorkshop(page);
   await expect(page).toHaveURL(/\/work\/[^/]+\/2$/);
   return page.url().split("/work/")[1].split("/")[0];
 };
@@ -197,6 +204,7 @@ test("영어 화면: 새 순서의 글과 버전 이름이 영어로 나온다",
   await page
     .getByRole("button", { name: "Start this mission", exact: true })
     .click();
+  await toWorkshop(page, "Do it in the workshop");
   await expect(page.locator(".step-heading .guide")).toContainText(
     "Press it first!",
   );

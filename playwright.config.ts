@@ -19,11 +19,26 @@ export const classicFlow = (baseURL: string) => ({
   origins: [
     {
       origin: new URL(baseURL).origin,
-      localStorage: [{ name: "ttukttak-vibe:flow", value: '"plan"' }],
+      localStorage: [
+        { name: "ttukttak-vibe:flow", value: '"plan"' },
+        // 첫 모험은 이미 한 것으로 둔다(처음 온 아이의 길은 그 시나리오가 따로 다룬다).
+        { name: "ttukttak-vibe:hello", value: '"done"' },
+      ],
     },
   ],
 });
-const LOCAL = "http://127.0.0.1:4173/pages-check/";
+// 먼저 눌러 보는 흐름(어린이 모드의 기본)을 다루는 시나리오: 흐름은 기본 그대로 두고 첫 모험만 한 것으로 둔다.
+export const playFlow = (baseURL: string) => {
+  const state = classicFlow(baseURL);
+  return {
+    ...state,
+    origins: state.origins.map((o) => ({
+      ...o,
+      localStorage: o.localStorage.filter((x) => x.name.endsWith(":hello")),
+    })),
+  };
+};
+export const LOCAL = "http://127.0.0.1:4173/pages-check/";
 export default defineConfig({
   testDir: "./tests",
   testMatch: ["*.spec.ts"],
