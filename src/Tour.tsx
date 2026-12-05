@@ -9,7 +9,7 @@ export const tourSteps: { target: string; title: string; text: string }[] = [
   {
     target: ".stage-nav",
     title: "다섯 단계",
-    text: "목표부터 설명까지 다섯 단계를 차례로 해요. 단계 이름을 누르면 그 단계로 가고, 기록을 마친 단계에는 체크 표시가 생겨요.",
+    text: "왼쪽부터 차례로 다섯 단계를 해요. 단계 이름을 누르면 그 단계로 가고, 기록을 마친 단계에는 체크 표시가 생겨요.",
   },
   {
     target: ".workspace-meta",
@@ -19,7 +19,7 @@ export const tourSteps: { target: string; title: string; text: string }[] = [
   {
     target: ".plain-fieldset",
     title: "이번 단계에서 할 일",
-    text: "이 아래에 이번 단계의 글을 적어요. 3단계부터는 설정을 바꾸고 실행 화면을 직접 눌러 볼 수 있어요.",
+    text: "이 아래에서 이번 단계의 일을 해요. 예상을 고르거나 적고, 설정을 바꾸고, 실행 화면의 앱을 직접 눌러 봐요.",
   },
   {
     target: ".workspace-heading .button-row",

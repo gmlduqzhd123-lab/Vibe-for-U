@@ -286,7 +286,22 @@ export function Workspace({
     const id = setTimeout(() => setResetNote(false), 4000);
     return () => clearTimeout(id);
   }, [d.revision]);
-  const [pane, setPane] = useState<"write" | "app">("write");
+  // 눌러 보기 장면에서 이미 예상을 골랐으면 앱부터 보여 준다(예상 전에는 적는 곳이 먼저다).
+  const [pane, setPane] = useState<"write" | "app">(() =>
+    flow === "play" && step === 2 && d.prediction.trim() ? "app" : "write",
+  );
+  // 단계를 옮기면 그 장면에 맞는 탭으로 돌아간다(좁은 화면).
+  const predicted = Boolean(d.prediction.trim());
+  const firstPane = useRef(true);
+  useEffect(() => {
+    if (firstPane.current) {
+      firstPane.current = false;
+      return;
+    }
+    setPane(flow === "play" && step === 2 && predicted ? "app" : "write");
+    // 단계가 바뀔 때만 맞춘다(예상을 고쳐 쓰는 동안에는 탭을 바꾸지 않는다).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
   // 고쳤을 때 알려 주기: 처음 작품에는 맞춤 힌트가 찾는 문제가 있었고 지금 설정에는 없다.
   const bugFixed =
     diagnose(w.versions[0]?.data.config ?? d.config).length > 0 &&
@@ -469,15 +484,16 @@ export function Workspace({
           <span className="status-dot" />
           {t(w.editingLabel)} · {t("고치면 실행 화면의 앱에 바로 반영돼요")}
         </span>
-        {(d.config.kind === "quiz" &&
-          (d.config.scoring === "attempt" || !d.config.resetScore)) ||
-        (d.config.kind === "timer" && !d.config.showEnd) ||
-        (d.config.kind === "pattern" && d.config.edge === "wrap") ||
-        (m.learningError &&
-          d.config.kind === "story" &&
-          d.config.scenes[0]?.choices[1]?.to === "tree") ||
-        // 만약 규칙·분류·반복·목록은 맞춤 힌트와 같은 규칙으로 본다(가린 조건, 한 번 더 도는 반복 등).
-        (ruleKinds.includes(d.config.kind) && diagnose(d.config).length > 0) ? (
+        {play && step === 2 ? null : (d.config.kind === "quiz" &&
+            (d.config.scoring === "attempt" || !d.config.resetScore)) ||
+          (d.config.kind === "timer" && !d.config.showEnd) ||
+          (d.config.kind === "pattern" && d.config.edge === "wrap") ||
+          (m.learningError &&
+            d.config.kind === "story" &&
+            d.config.scenes[0]?.choices[1]?.to === "tree") ||
+          // 만약 규칙·분류·반복·목록은 맞춤 힌트와 같은 규칙으로 본다(가린 조건, 한 번 더 도는 반복 등).
+          (ruleKinds.includes(d.config.kind) &&
+            diagnose(d.config).length > 0) ? (
           <Pill tone="orange">{t("학습용 오류 규칙 포함")}</Pill>
         ) : (
           <Pill tone="green">{t("현재 설정으로 검사해 보세요")}</Pill>
@@ -650,7 +666,11 @@ export function Workspace({
                   .join(". ")}
                 label={t("이 단계 안내 듣기")}
               />
-              {play ? <Guide>{t(guideLines[step])}</Guide> : null}
+              {play ? (
+                <Guide mood={step === 2 || step === 3 ? "curious" : "calm"}>
+                  {t(guideLines[step])}
+                </Guide>
+              ) : null}
               {mode !== "adult" ? <WordHelp words={stageWords[step]} /> : null}
             </div>
             {step === 0 ? (
@@ -773,9 +793,11 @@ export function Workspace({
                         type="button"
                         key={c}
                         aria-pressed={d.prediction === t(c)}
-                        onClick={() =>
-                          edit((x) => updatePrediction(x, t(c)), true)
-                        }
+                        onClick={() => {
+                          edit((x) => updatePrediction(x, t(c)), true);
+                          // 좁은 화면에서는 예상을 고르면 바로 앱을 눌러 볼 수 있게 탭을 바꾼다.
+                          setPane("app");
+                        }}
                       >
                         {t(c)}
                       </button>
@@ -887,7 +909,8 @@ export function Workspace({
                   // 고치기 장면: 설정을 바로 여기서 고친다.
                   <details className="hint settings-fix" open>
                     <summary>{t("여기서 앱을 고쳐요")}</summary>
-                    {settingsBlock}
+                    {/* 설정이 길어도 검사가 화면 밖으로 밀리지 않게, 정해진 높이 안에서 스크롤한다. */}
+                    <div className="settings-scroll">{settingsBlock}</div>
                   </details>
                 ) : null}
                 <Inspection
@@ -1173,6 +1196,21 @@ export function Workspace({
                         "목표를 정하고, 예상하고, 검사하고, 고친 까닭까지 적었어요. 내가 한 일은 포트폴리오에 모여 있어요.",
                       )}
                     </p>
+                    <p className="finish-sticker">
+                      <b>{t("스티커를 받았어요!")}</b>
+                      <span className="sticker-list">
+                        <span className="sticker">
+                          <Icon name={m.kind} size={20} /> {m.title}
+                        </span>
+                      </span>
+                      <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => go("library")}
+                      >
+                        {t("내 스티커 판 보기")} →
+                      </button>
+                    </p>
                     {nextMission ? (
                       <button
                         className="primary"
@@ -1239,7 +1277,7 @@ export function Workspace({
               {t("설정이 바뀌어 앱이 처음부터 다시 시작했어요.")}
             </p>
           ) : null}
-          {step < 2 && mode !== "adult" ? (
+          {step < 2 && mode !== "adult" && !play ? (
             <p className="preview-early">
               {t(
                 "지금은 미리 보기예요. 눌러 봐도 되지만, 3단계에서 예상을 적고 제대로 눌러 볼 거예요.",
@@ -1344,10 +1382,10 @@ export function Workspace({
               <div key={v.id}>
                 <span>
                   <b>
-                    V{i + 1} · {v.label}
+                    V{i + 1} · {t(v.label)}
                   </b>
                   <small>
-                    {v.reason} ·{" "}
+                    {t(v.reason)} ·{" "}
                     {new Date(v.at).toLocaleString(dateLocale(lang))}
                   </small>
                 </span>

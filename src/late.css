@@ -1240,3 +1240,31 @@ button.phrase {
   margin: 0;
   font-size: 0.8125rem;
 }
+/* 고쳐 보기 장면의 설정 상자: 길어도 정해진 높이 안에서 스크롤한다. */
+.settings-fix .settings-scroll {
+  max-height: 26rem;
+  padding-right: 6px;
+  overflow-y: auto;
+}
+.finish-sticker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.finish-sticker .sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 2px dashed var(--purple);
+  border-radius: 20px;
+  background: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+.flow-note {
+  margin-bottom: 14px;
+}

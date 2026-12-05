@@ -2618,4 +2618,18 @@ export const en: Record<string, string> = {
     "I think the lunch box is in place 1.",
   "1명일 것 같아요.": "I think there is 1.",
   "2명일 것 같아요.": "I think there are 2.",
+  "방금 찾은 버그를 여기서 고쳐요. 채점 규칙을 바꾸고, 같은 정답을 세 번 눌러 1점에서 멈추는지 확인해요.":
+    "Fix the bug you just found here. Change the scoring rule, then press the same right answer three times and check it stops at 1 point.",
+  "같은 정답을 또 눌러도 1점 그대로일 것 같아요.":
+    "I think it stays at 1 point even if I press the same right answer again.",
+  "스티커를 받았어요!": "You got a sticker!",
+  "내 스티커 판 보기": "See my sticker board",
+  "왼쪽부터 차례로 다섯 단계를 해요. 단계 이름을 누르면 그 단계로 가고, 기록을 마친 단계에는 체크 표시가 생겨요.":
+    "Do the five steps in order from the left. Press a step name to go there. A finished step gets a check mark.",
+  "이 아래에서 이번 단계의 일을 해요. 예상을 고르거나 적고, 설정을 바꾸고, 실행 화면의 앱을 직접 눌러 봐요.":
+    "Do this step's work below. Pick or write a prediction, change the settings, and press the running app yourself.",
+  "시작 작품": "Starting work",
+  "미션의 시작 설정": "The mission's starting settings",
+  "장면 연결 지도 · 좌우 방향키로 이동해 보기":
+    "Scene link map · use the left and right arrow keys to move",
 };

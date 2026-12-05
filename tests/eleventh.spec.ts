@@ -143,11 +143,11 @@ test("다섯 단계를 마치면 축하와 다음 미션을 보여 주고, 포�
   const finish = page.locator(".finish-panel");
   await expect(finish).toContainText("다섯 단계를 모두 마쳤어요!");
   // 퀴즈의 마지막 미션 다음에는 다음 종류의 첫 미션을 권한다.
-  await expect(finish.getByRole("button")).toContainText(
+  await expect(finish.getByRole("button", { name: /다음 미션/ })).toContainText(
     "다음 미션: 내 선택이 길을 만들어요",
   );
   await axe(page, ".finish-panel");
-  await finish.getByRole("button").click();
+  await finish.getByRole("button", { name: /다음 미션/ }).click();
   await expect(page).toHaveURL(/#\/mission\/story-1$/);
 
   await page.goto(`#/portfolio/${id}`);

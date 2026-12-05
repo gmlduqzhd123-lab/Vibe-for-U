@@ -35,7 +35,7 @@ test("첫 화면: 읽기 전에 바로 눌러 보고 버그를 스스로 찾는�
   await axe(page, ".role-home-content");
   expect(await problems(page)).toEqual([]);
   await tryIt.getByRole("button", { name: "버그 고치러 가기 →" }).click();
-  await expect(page).toHaveURL(/#\/try$/);
+  await expect(page).toHaveURL(/#\/try\/fix$/);
 });
 
 test("먼저 눌러 보는 흐름: 눌러 보기 → 고쳐 보기 → 자랑하기 순서로 간다", async ({

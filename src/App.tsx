@@ -1311,7 +1311,12 @@ export default function App() {
                   ) : parts[0] === "explore" ? (
                     <Explore go={go} />
                   ) : parts[0] === "try" ? (
-                    <QuickTry go={go} create={create} />
+                    <QuickTry
+                      key={parts[1] ?? "start"}
+                      go={go}
+                      create={create}
+                      found={parts[1] === "fix"}
+                    />
                   ) : parts[0] === "prepare" ? (
                     <Prepare go={go} />
                   ) : parts[0] === "lesson" &&
