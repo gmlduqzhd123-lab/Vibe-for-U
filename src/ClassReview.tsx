@@ -716,6 +716,9 @@ export function ClassReview({ message }: { message: (s: string) => void }) {
                             {found
                               ? localizeMission(found, lang).title
                               : s.mission}
+                            {e.work.adventureDone
+                              ? ` · ${t("모험으로 끝냄 (목표·요청 글 없음)")}`
+                              : ""}
                           </small>
                         </td>
                         {s.stages.map((done, i) => (
@@ -821,6 +824,13 @@ function ReviewCard({
         </span>
         {graded(f) ? <Pill tone="green">{t("평가 완료")}</Pill> : null}
       </summary>
+      {e.work.adventureDone ? (
+        <p className="small muted">
+          {t(
+            "모험 모드로 끝낸 작품이에요. 예상·검사·설명은 카드에서 골랐고, 목표와 요청 글(1·2단계)은 적지 않았을 수 있어요.",
+          )}
+        </p>
+      ) : null}
       <dl className="record-list">
         <div>
           <dt>{t("실행 전 예상")}</dt>

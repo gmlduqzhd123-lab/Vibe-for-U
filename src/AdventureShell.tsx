@@ -1,6 +1,7 @@
 import "./late.css";
 import type { ReactNode } from "react";
 import { Guide } from "./Guide";
+import { SpeakButton } from "./Speak";
 import type { Mood } from "./Guide";
 import { useT } from "./i18n";
 // 모험 화면의 틀: 한 화면에 한 가지만 한다. 위에는 얼마나 왔는지, 가운데는 길잡이의 한마디와 할 일,
@@ -18,7 +19,8 @@ export function AdventureShell({
 }: {
   at: number;
   total: number;
-  say: ReactNode;
+  // 길잡이의 한마디. 글을 읽기 어려운 아이는 말풍선 옆 단추로 들을 수 있다.
+  say: string;
   mood?: Mood;
   cheer?: boolean;
   children?: ReactNode;
@@ -50,6 +52,7 @@ export function AdventureShell({
       <div className="adventure-body">
         <Guide mood={mood} cheer={cheer}>
           <span role="status">{say}</span>
+          <SpeakButton key={say} text={say} compact />
         </Guide>
         {children}
       </div>

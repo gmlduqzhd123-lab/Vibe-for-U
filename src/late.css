@@ -1351,12 +1351,39 @@ button.phrase {
 .adventure-app .preview-caption {
   display: none;
 }
+/* 다음 버튼은 화면이 길어져도 언제나 아래 같은 자리에 붙어 있다. */
 .adventure-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 8px;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 8px 0;
+  background: #f8f7f3;
+}
+.adventure-foot:empty,
+.adventure-foot:not(:has(button)) {
+  display: none;
+}
+.adventure .speak-compact {
+  margin: 0 0 0 8px;
+  padding: 4px 6px;
+  min-height: 0;
+  vertical-align: middle;
+}
+.adventure-after {
+  scroll-margin-bottom: 72px;
+}
+.adventure-lang {
+  margin: 0;
+  text-align: center;
+}
+.adventure-kind b {
+  margin-top: 8px;
+  color: #302f38;
+  font-size: 1.15rem;
 }
 .adventure-next {
   min-width: 12rem;

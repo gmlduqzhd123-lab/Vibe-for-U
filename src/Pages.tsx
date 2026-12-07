@@ -5,6 +5,7 @@ import { kindNames, kinds, stageDone } from "./model";
 import type { Kind, Mission, Work } from "./model";
 import { Empty, Icon, Pill } from "./ui";
 import { StoragePanel } from "./storageHealth";
+import { helloSticker } from "./adventureData";
 import { SpeakButton } from "./Speak";
 import { dateLocale, useLang, useT } from "./i18n";
 import { localizeMission } from "./missionText";
@@ -562,11 +563,19 @@ function StickerShelf({ works }: { works: Work[] }) {
   const t = useT();
   const lang = useLang();
   const { done, detective, stars } = stickers(works);
+  // 첫 모험을 끝까지 했으면(건너뛰지 않았으면) 그 스티커도 판에 붙는다.
+  const hello = helloSticker();
   return (
     <section className="panel sticker-shelf" aria-labelledby="sticker-title">
       <h2 id="sticker-title">{t("내 스티커 판")}</h2>
-      {done.length ? (
+      {done.length || hello ? (
         <ul className="sticker-list">
+          {hello ? (
+            <li className="quiz">
+              <Icon name="quiz" size={22} />
+              <span>{t("첫 모험 스티커")}</span>
+            </li>
+          ) : null}
           {done.map((m) => (
             <li key={m.id} className={m.kind}>
               <Icon name={m.kind} size={22} />

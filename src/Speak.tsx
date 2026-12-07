@@ -9,9 +9,12 @@ const supported = () =>
 export function SpeakButton({
   text,
   label = "읽어 주기",
+  compact = false,
 }: {
   text: string;
   label?: string;
+  // 그림만 보이는 작은 단추(이름은 화면 읽기 프로그램에만 알린다)
+  compact?: boolean;
 }) {
   const [speaking, setSpeaking] = useState(false);
   const t = useT();
@@ -27,8 +30,11 @@ export function SpeakButton({
   return (
     <button
       type="button"
-      className="speak-button"
+      className={compact ? "speak-button speak-compact" : "speak-button"}
       aria-pressed={speaking}
+      aria-label={
+        compact ? (speaking ? t("읽기 멈추기") : t(label)) : undefined
+      }
       onClick={() => {
         speechSynthesis.cancel();
         if (speaking) return setSpeaking(false);
@@ -41,7 +47,7 @@ export function SpeakButton({
       }}
     >
       <Icon name="sound" size={17} />
-      {speaking ? t("읽기 멈추기") : t(label)}
+      {compact ? null : speaking ? t("읽기 멈추기") : t(label)}
     </button>
   );
 }

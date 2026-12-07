@@ -39,6 +39,9 @@ export const playFlow = (baseURL: string) => {
   };
 };
 export const LOCAL = "http://127.0.0.1:4173/pages-check/";
+// 검사할 주소. PW_BASE로 다른 주소(예: http://localhost:4173/pages-check/)를 주면 같은 빌드를 다른 출처로 검사한다.
+// 저장 상태가 주소에 묶여 있어, 공개 사이트에서만 드러나던 실수를 PR 단계에서 잡으려는 것이다.
+const BASE = process.env.PW_BASE ?? LOCAL;
 export default defineConfig({
   testDir: "./tests",
   testMatch: ["*.spec.ts"],
@@ -47,8 +50,8 @@ export default defineConfig({
   timeout: 30000,
   expect: { timeout: 5000 },
   use: {
-    baseURL: LOCAL,
-    storageState: classicFlow(LOCAL),
+    baseURL: BASE,
+    storageState: classicFlow(BASE),
     ...engine,
     headless: true,
     viewport: { width: 1440, height: 1000 },
