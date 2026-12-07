@@ -104,7 +104,8 @@ for (const size of [
     await expect(page).toHaveURL(/#\/play\/[^/]+$/);
     // 한 번 끝낸 첫 모험은 다시 저절로 열리지 않는다.
     // 하던 작품이 있는 아이가 다시 오면 글이 많은 첫 화면 대신 모험 지도가 열린다.
-    await page.goto("");
+    await page.goto("#/home");
+    await expect(page).toHaveURL(/#\/home$/);
     await page.reload();
     await expect(page).toHaveURL(/#\/missions$/);
     // 끝까지 한 첫 모험은 스티커 판에 붙는다.
