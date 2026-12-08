@@ -18,8 +18,14 @@ import {
 } from "../src/Workspace";
 import { guessChoices } from "../src/data";
 import { helloNext, helloOdd, helloRules } from "../src/Hello";
-import { genericGuesses, helpChoices, reasonChoices } from "../src/Adventure";
-import { quickFixes } from "../src/quickFix";
+import {
+  changeReasons,
+  fixReasons,
+  genericGuesses,
+  helpChoices,
+} from "../src/Adventure";
+import { quickFixes, turnFix } from "../src/quickFix";
+import { missionIntro, tweaks } from "../src/adventureData";
 import { sceneNames } from "../src/model";
 import { learningWords } from "../src/WordHelp";
 import { observeMarks, observePoints } from "../src/Observe";
@@ -70,9 +76,13 @@ describe("학생 화면 전체 번역", () => {
       ...helloRules,
       ...helloNext.map(([, , label]) => label),
       ...genericGuesses,
-      ...reasonChoices,
-      ...helpChoices,
-      ...Object.values(quickFixes).flatMap((f) => [f.now, f.better]),
+      ...[...fixReasons, ...changeReasons, ...helpChoices].flat(),
+      ...[...Object.values(quickFixes), turnFix].flatMap((f) => [
+        f.now,
+        f.better,
+      ]),
+      ...Object.values(missionIntro),
+      ...Object.values(tweaks).flatMap((list) => list.map((x) => x.label)),
       // 먼저 눌러 보는 흐름: 길잡이 말, 장면 이름, 고르기 예상 보기
       ...guideLines,
       ...sceneNames,

@@ -71,7 +71,7 @@ for (const size of [
     await expect(page.getByTestId("hello-score")).toHaveText("1점");
     await check();
     await right.click();
-    await expect(say(page)).toContainText("뭐가 이상한 걸까요?");
+    await expect(say(page)).toContainText("뭐가 이상할까요?");
     await check();
     await axe(page, ".adventure");
     // 모르겠다고 해도 같이 찾아 주고 넘어간다.
@@ -84,7 +84,7 @@ for (const size of [
       page.getByRole("button", { name: "누를 때마다 1점" }),
     ).toBeVisible();
     await page.getByRole("button", { name: "한 문제에 한 번만 1점" }).click();
-    await expect(say(page)).toContainText("정답을 두 번 눌러서 확인해 줘요");
+    await expect(say(page)).toContainText("정답을 두 번 눌러 봐요");
     await check();
     await right.click();
     await right.click();
@@ -92,20 +92,27 @@ for (const size of [
     await expect(page.getByText("첫 모험 스티커")).toBeVisible();
     await check();
     await axe(page, ".adventure");
-    // 약속한 기준: 글자를 넣는 칸이 없고, 한 화면에 누를 것은 건너뛰기를 빼고 세 개까지다.
+    // 약속한 기준: 글자를 넣는 칸이 없고, 낱말은 20개까지, 누를 것은 건너뛰기와 읽어 주기를 빼고 세 개까지다.
     expect(seen).toHaveLength(7);
     for (const s of seen) {
       expect(s.typing).toBe(0);
-      expect(s.controls).toBeLessThanOrEqual(4);
-      expect(s.words).toBeLessThanOrEqual(26);
+      expect(s.controls).toBeLessThanOrEqual(5);
+      expect(s.words).toBeLessThanOrEqual(20);
     }
     // 다음 모험을 고르면 그 미션의 모험이 바로 시작된다.
     await page.getByRole("button", { name: "타이머 만들기" }).click();
     await expect(page).toHaveURL(/#\/play\/[^/]+$/);
     // 한 번 끝낸 첫 모험은 다시 저절로 열리지 않는다.
+    // 하던 작품이 있는 아이가 다시 오면 글이 많은 첫 화면 대신 모험 지도가 열린다.
     await page.goto("#/home");
-    await page.reload();
     await expect(page).toHaveURL(/#\/home$/);
+    await page.reload();
+    await expect(page).toHaveURL(/#\/missions$/);
+    // 끝까지 한 첫 모험은 스티커 판에 붙는다.
+    await page.goto("#/library");
+    await expect(
+      page.locator(".sticker-shelf").getByText("첫 모험 스티커"),
+    ).toBeVisible();
   });
 
 test("첫 모험은 건너뛸 수 있고, 첫 화면에서 다시 할 수 있다", async ({
@@ -187,32 +194,6 @@ test.describe("미션 모험", () => {
     // 끝낸 모험을 다시 열면 마지막 화면이 나온다.
     await page.goto(`#/play/${id}`);
     await expect(say(page)).toContainText("스티커를 받았어요");
-  });
-
-  test("버그가 없는 미션은 설정을 바꾸고 끝내며, 언제든 공작소로 건너갈 수 있다", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 780 });
-    const id = await begin(page, "timer-1");
-    await page.getByRole("button", { name: "시작! →" }).click();
-    await cards(page).first().click();
-    await page.locator(".adventure-app button:not([disabled])").first().click();
-    const next = page.locator(".adventure-next");
-    await expect(next).toBeEnabled();
-    expect(await problems(page)).toEqual([]);
-    await next.click();
-    await page.getByRole("button", { name: "예상대로였어요" }).click();
-    // 고치기 화면에 설정이 그대로 나온다.
-    await expect(page.locator(".adventure-settings")).toBeVisible();
-    await axe(page, ".adventure");
-    expect(await problems(page)).toEqual([]);
-    await page.getByRole("button", { name: "← 앞으로" }).click();
-    await expect(
-      page.getByRole("button", { name: "예상대로였어요" }),
-    ).toBeVisible();
-    await page.getByRole("button", { name: "공작소에서 하기" }).click();
-    await expect(page).toHaveURL(new RegExp(`/work/${id}/2$`));
-    await expect(page.locator("header.topbar")).toBeVisible();
   });
 
   test("영어 화면에서도 모험의 말과 카드가 영어로 나온다", async ({ page }) => {

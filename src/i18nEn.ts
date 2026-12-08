@@ -2740,4 +2740,175 @@ export const en: Record<string, string> = {
   "값이 그 숫자를 넘어가면 멈추기": "Stop when the value goes past that number",
   "이미 있는 낱말도 또 넣기": "Add a word even if it is already there",
   "이미 있는 낱말은 넣지 않기": "Do not add a word that is already there",
+  "한 가지를 바꿔 볼까요? 하나를 골라요.":
+    "Shall we change one thing? Pick one.",
+  "바꿀 것 고르기": "Pick what to change",
+  "바꿨어요! 다시 눌러서 달라진 것을 확인해 봐요.":
+    "Changed! Press it again and see what is different.",
+  "설정을 열어 더 바꾸기": "Open the settings to change more",
+  "이 앱의 규칙이에요. 가장 중요한 것 하나를 골라요.":
+    "These are this app's rules. Pick the most important one.",
+  "맞아요. 그 규칙이 이 앱을 움직여요. 누가 도와줬나요?":
+    "Right. That rule makes this app work. Who helped you?",
+  "마지막이에요. 누가 도와줬나요?": "Last one. Who helped you?",
+  "안녕! 나는 뚝딱이예요. 내 퀴즈를 봐 줄래요?":
+    "Hi! I'm Ttukttak. Will you look at my quiz?",
+  "정답을 눌러 봐요.": "Press the right answer.",
+  "맞았어요, 1점! 같은 답을 또 눌러 볼래요?":
+    "Correct, 1 point! Will you press the same answer again?",
+  "어? 문제는 하나인데 2점이에요! 뭐가 이상할까요?":
+    "Huh? One question but 2 points! What is odd?",
+  "규칙이 잘못됐나 봐요. 어느 쪽으로 고칠까요?":
+    "The rule must be wrong. Which way shall we fix it?",
+  "고쳤어요! 정답을 두 번 눌러 봐요.": "Fixed! Press the right answer twice.",
+  "1점에서 멈췄어요! 버그를 고쳤네요. 다음엔 뭘 만들까요?":
+    "It stopped at 1 point! You fixed the bug. What shall we make next?",
+  "같이 찾아봐요. 같은 답인데 점수가 또 올랐어요. 어느 쪽으로 고칠까요?":
+    "Let's find it together. Same answer, but the score went up again. Which way shall we fix it?",
+  "끝! 수고했어요.": "Done! Good work.",
+  "딩동댕! 맞았어요.": "Ding-dong! Correct.",
+  "괜찮아요, 한 번 더!": "It's okay, try once more!",
+  "우리 반 최고!": "Our class is the best!",
+  "가방이 꽉 찼어요!": "The bag is packed full!",
+  "큰 나무 아래로": "Under the big tree",
+  "꽃길 쪽으로": "Toward the flower path",
+  "또 놀러 올게요!": "I'll come and play again!",
+  "꽃이 활짝 피었어요.": "The flowers are in full bloom.",
+  "천천히 골라도 돼요.": "You can take your time choosing.",
+  "여섯 발 동물": "Six-legged animals",
+  "같은 답인데 점수가 또 올랐어요.":
+    "Same answer, but the score went up again.",
+  "약속대로 움직이게 고쳤군요. 멋져요!":
+    "You fixed it to work as agreed. Great!",
+  "쓰는 사람을 먼저 생각했군요!": "You thought of the people using it first!",
+  "잘 모르겠지만 고치니 잘 움직였어요.":
+    "I'm not sure, but it worked after I fixed it.",
+  "괜찮아요. 고치고 확인한 것도 큰일이에요.":
+    "That's okay. Fixing and checking is a big deal too.",
+  "재미가 더해졌겠어요!": "It must be more fun now!",
+  "쓰는 사람이 알기 쉽게 하려고 바꿨어요.":
+    "I changed it so it is easy for people to understand.",
+  "어떻게 달라지는지 궁금해서 바꿨어요.":
+    "I changed it because I wondered what would be different.",
+  "궁금한 건 해 보는 게 최고예요!": "Trying it is the best way to find out!",
+  "혼자 해냈군요!": "You did it on your own!",
+  "도와준 친구에게 고맙다고 해요.": "Say thank you to the friend who helped.",
+  "도와주신 분께 고맙다고 해요.": "Say thank you to the person who helped.",
+  "두 길 모두 같은 곳으로 가기": "Both paths go to the same place",
+  "한 길은 「{scene}」으로 가기": "One path goes to “{scene}”",
+  "여기서 그리기 끝내기": "Stop drawing here",
+  "「{dir} {k}칸」 명령 더하기": "Add the command “{dir} {k} cells”",
+  "막히면 그 자리에서 멈추기": "Stop right there when blocked",
+  "막히면 오른쪽으로 돌아서 계속 가기":
+    "Turn right and keep going when blocked",
+  "답을 누르면 맞았는지 알려 주는 퀴즈예요.":
+    "A quiz that tells you if your answer is right.",
+  "문제를 맞힐 때마다 점수가 쌓여요.":
+    "Points add up each time you get one right.",
+  "이 퀴즈는 점수가 이상해요. 같이 찾아봐요!":
+    "This quiz's score is odd. Let's find out why!",
+  "다시 시작했는데 점수가 남아 있대요!":
+    "It started again, but the score is still there!",
+  "내가 고른 길로 이야기가 이어져요.": "The story follows the path you choose.",
+  "길이 두 개면 끝도 두 개예요.": "Two paths mean two endings.",
+  "어느 길로 가도 같은 곳이 나온대요!": "Every path leads to the same place!",
+  "친구가 읽기 쉬운 이야기로 다듬어요.":
+    "Polish the story so a friend can read it easily.",
+  "시작을 누르면 시간이 줄어들어요.": "Press start and the time counts down.",
+  "멈췄다가 다시 이어 갈 수 있어요.": "You can pause and carry on again.",
+  "0초가 됐는데 아무 말이 없대요!": "It reached 0 seconds but says nothing!",
+  "처음으로 돌려서 또 쓸 수 있어요.": "Reset it and use it again.",
+  "명령 차례대로 칸을 칠해요.": "Paint cells in the order of the commands.",
+  "같은 명령을 되풀이하면 계단이 돼요.":
+    "Repeat the same commands to make stairs.",
+  "그림이 반대쪽에서 튀어나온대요!": "The drawing pops out on the other side!",
+  "네모가 덜 그려졌어요. 빠진 곳을 찾아요!":
+    "The square is not finished. Find what is missing!",
+  "벽에 막히면 그림이 멈춘대요!": "The drawing stops when it hits the wall!",
+  "스티커 5개를 모으면 축하해 줘요.":
+    "Collect 5 stickers and it cheers for you.",
+  "스티커는 0개보다 적어질 수 없어요.": "You can't have fewer than 0 stickers.",
+  "6개를 모아도 「최고예요!」가 안 나온대요!":
+    "Even with 6, it never says “You're the best!”",
+  "딱 10걸음일 때만 보물이 나와요.":
+    "The treasure shows only at exactly 10 steps.",
+  "동물을 다리 수로 나눠 담아요.": "Sort animals by number of legs.",
+  "키가 120이면 놀이기구를 탈 수 있을까요?":
+    "Can you ride if you are exactly 120 tall?",
+  "「다리가 많아요」 바구니가 텅 비었대요!": "The “Many legs” basket is empty!",
+  "가볍지도 무겁지도 않으면 어디로 갈까요?":
+    "Where does it go if it is neither light nor heavy?",
+  "다리가 6개이고 날개도 있어야 해요.": "It needs 6 legs and wings too.",
+  "덥거나 먼지가 많으면 실내에서 해요.":
+    "If it is hot or dusty, we stay indoors.",
+  "매일 500원씩 일주일 동안 모아요.": "Save 500 won every day for a week.",
+  "이미 읽은 쪽에서 이어서 세어요.":
+    "Keep counting from the pages already read.",
+  "줄넘기를 한 세트 더 했대요!": "It did one more set of jump rope!",
+  "사탕을 나눠 주면 점점 줄어들어요.": "Sharing candies makes them go down.",
+  "3000원이 모이면 그만 모아요.": "Stop saving when you reach 3000 won.",
+  "물통이 넘치는데 멈추지 않는대요!": "The bottle overflows but it won't stop!",
+  "5일째마다 스티커를 더 받아요.": "Get extra stickers every 5th day.",
+  "소풍 준비물을 차례로 적어요.": "List picnic things in order.",
+  "작은 가방에는 세 개만 들어가요.": "Only three things fit in the small bag.",
+  "출석부에 같은 이름이 두 번 있대요!": "The same name is on the roll twice!",
+  "먼저 줄 선 모둠이 먼저 받아요.": "The group that lined up first goes first.",
+  "한 번에 여러 낱말을 넣어요.": "Add many words at once.",
+  "찾는 이름이 몇 번째에 있을까요?": "Where in the list is the name?",
+  "줄을 거꾸로 세워 봐요.": "Turn the line around.",
+  "정답 안내를 「딩동댕! 맞았어요.」로 바꾸기":
+    "Change the right-answer message to “Ding-dong! Correct.”",
+  "오답 안내를 「괜찮아요, 한 번 더!」로 바꾸기":
+    "Change the wrong-answer message to “It's okay, try once more!”",
+  "문제당 점수를 {n}점으로 바꾸기": "Change points per question to {n}",
+  "첫째 선택지를 「큰 나무 아래로」로 바꾸기":
+    "Change the first choice to “Under the big tree”",
+  "둘째 선택지를 「꽃길 쪽으로」로 바꾸기":
+    "Change the second choice to “Toward the flower path”",
+  "나무 도서관 결말에 「또 놀러 올게요!」 붙이기":
+    "Add “I'll come and play again!” to the Tree Library ending",
+  "햇살 정원 결말에 「꽃이 활짝 피었어요.」 붙이기":
+    "Add “The flowers are in full bloom.” to the Sunny Garden ending",
+  "갈림길 설명에 「천천히 골라도 돼요.」 붙이기":
+    "Add “You can take your time choosing.” to the fork scene",
+  "시간을 {n}초로 바꾸기": "Change the time to {n} seconds",
+  "끝 문구를 「끝! 수고했어요.」로 바꾸기":
+    "Change the end message to “Done! Good work.”",
+  "두 명령의 순서 바꾸기": "Swap the order of the two commands",
+  "반복을 {n}번으로 바꾸기": "Change repeats to {n}",
+  "축하 문구를 「우리 반 최고!」로 바꾸기":
+    "Change the cheer to “Our class is the best!”",
+  "3개만 모아도 축하하기": "Cheer at just 3 stickers",
+  "0 아래로 내려가도 되게 하기": "Let it go below 0",
+  "0 아래로 못 내려가게 하기": "Keep it from going below 0",
+  "10걸음 이상이면 보물 문구 보여 주기":
+    "Show the treasure message at 10 steps or more",
+  "딱 10걸음일 때만 보물 문구 보여 주기":
+    "Show the treasure message only at exactly 10 steps",
+  "개미 카드와 「여섯 발 동물」 바구니 더하기":
+    "Add an ant card and a “Six-legged animals” basket",
+  "거미 카드 더하기": "Add a spider card",
+  "기준을 {n} 이상으로 바꾸기": "Change the limit to {n} or more",
+  "가벼운 기준을 {n}g 이하로 바꾸기": "Change the light limit to {n} g or less",
+  "무거운 기준을 {n}g 이상으로 바꾸기":
+    "Change the heavy limit to {n} g or more",
+  "날개가 {n}개 이상이어야 나는 곤충으로 하기":
+    "Count as a flying insect only with {n} or more wings",
+  "「또는」을 「그리고」로 바꾸기": "Change “or” to “and”",
+  "「그리고」를 「또는」으로 바꾸기": "Change “and” to “or”",
+  "하루에 {n}원씩 저금하기": "Save {n} won a day",
+  "처음 값을 {n}으로 바꾸기": "Change the starting value to {n}",
+  "친구를 {n}명으로 바꾸기": "Change to {n} friends",
+  "사탕을 {n}개로 바꾸기": "Change to {n} candies",
+  "{n}원이 모이면 멈추기": "Stop at {n} won",
+  "일주일에 {n}원씩 모으기": "Save {n} won a week",
+  "{n}일째마다 보너스 받기": "Get a bonus every {n} days",
+  "보너스를 {n}개로 바꾸기": "Change the bonus to {n}",
+  "낱말 「간식」 더하기": "Add the word “Snack”",
+  "낱말 「별」 더하기": "Add the word “Star”",
+  "가장 많은 개수를 {n}개로 바꾸기": "Change the most it can hold to {n}",
+  "가득 찼을 때 문구를 「가방이 꽉 찼어요!」로 바꾸기":
+    "Change the full message to “The bag is packed full!”",
+  "맨 뒤에서 꺼내기": "Take from the back",
+  "맨 앞에서 꺼내기": "Take from the front",
 };

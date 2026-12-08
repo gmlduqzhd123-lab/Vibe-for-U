@@ -3,6 +3,7 @@ import { AdventureShell, Cards } from "./AdventureShell";
 import { APP_PREFIX } from "./model";
 import type { Kind } from "./model";
 import { Icon } from "./ui";
+import { markHelloSticker } from "./adventureData";
 import { useT } from "./i18n";
 // 첫 모험: 처음 온 아이가 메뉴 없이, 글을 쓰지 않고, 한 화면에 한 가지씩 눌러 가며 버그를 찾고 고친다.
 // 일곱 화면이며 기록은 남기지 않는다. 끝냈다는 것만 이 기기에 기억해 다음에는 바로 공작소가 열린다.
@@ -23,7 +24,7 @@ export const markHello = () => {
 };
 const answers = ["햇빛과 물", "리모컨", "장난감"];
 export const helloOdd = [
-  "같은 답을 또 눌렀는데 점수가 또 올랐어요.",
+  "같은 답인데 점수가 또 올랐어요.",
   "문제가 너무 어려워요.",
   "잘 모르겠어요.",
 ];
@@ -37,7 +38,12 @@ export const helloNext: [Kind, string, string][] = [
 export function Hello({
   start,
   exit,
+  lang,
+  setLang,
 }: {
+  // 첫 화면에서 언어를 바꿀 수 있다(모험 화면에는 메뉴가 없다).
+  lang: "ko" | "en";
+  setLang: (lang: "ko" | "en") => void;
   // 다음 모험을 고르면 그 미션을 시작한다. 없으면(지도 보기) 미션 지도로 간다.
   start: (missionId?: string) => void;
   exit: () => void;
@@ -74,6 +80,8 @@ export function Hello({
       setPresses(presses + 1);
       if (presses + 1 >= 2) {
         markHello();
+        // 끝까지 한 첫 모험은 스티커 판에 붙는다.
+        markHelloSticker();
         go(6);
       }
     }
@@ -99,15 +107,13 @@ export function Hello({
     </div>
   );
   const says = [
-    t("안녕하세요! 나는 뚝딱이예요. 내가 만든 퀴즈를 한번 봐 줄래요?"),
-    t("정답이라고 생각하는 것을 눌러 봐요."),
-    t("맞았어요, 1점! 그런데… 같은 답을 한 번 더 눌러 볼래요?"),
-    t("어? 문제는 하나인데 2점이 됐어요! 뭐가 이상한 걸까요?"),
-    t("내가 규칙을 잘못 썼나 봐요. 어느 쪽으로 고칠까요?"),
-    t("고쳤어요! 정답을 두 번 눌러서 확인해 줘요."),
-    t(
-      "1점에서 멈췄어요! 버그를 찾아서 고쳤네요. 고마워요. 다음에는 무엇을 만들어 볼까요?",
-    ),
+    t("안녕! 나는 뚝딱이예요. 내 퀴즈를 봐 줄래요?"),
+    t("정답을 눌러 봐요."),
+    t("맞았어요, 1점! 같은 답을 또 눌러 볼래요?"),
+    t("어? 문제는 하나인데 2점이에요! 뭐가 이상할까요?"),
+    t("규칙이 잘못됐나 봐요. 어느 쪽으로 고칠까요?"),
+    t("고쳤어요! 정답을 두 번 눌러 봐요."),
+    t("1점에서 멈췄어요! 버그를 고쳤네요. 다음엔 뭘 만들까요?"),
   ];
   return (
     <AdventureShell
@@ -128,6 +134,18 @@ export function Hello({
         at === 0 ? { label: t("좋아요!"), onClick: () => go(1) } : undefined
       }
     >
+      {at === 0 ? (
+        <p className="adventure-lang">
+          <button
+            type="button"
+            className="text-button"
+            lang={lang === "ko" ? "en" : "ko"}
+            onClick={() => setLang(lang === "ko" ? "en" : "ko")}
+          >
+            {lang === "ko" ? "English" : "한국어"}
+          </button>
+        </p>
+      ) : null}
       {at === 1 || at === 2 || at === 5 ? quiz : null}
       {at === 3 ? (
         <Cards
@@ -139,7 +157,7 @@ export function Hello({
             if (i !== 0)
               setNote(
                 t(
-                  "같이 찾아봐요. 같은 답을 또 눌렀는데 점수가 또 오른 게 이상해요. 규칙을 고쳐 볼까요?",
+                  "같이 찾아봐요. 같은 답인데 점수가 또 올랐어요. 어느 쪽으로 고칠까요?",
                 ),
               );
           }}

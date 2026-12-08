@@ -514,14 +514,13 @@ export default function App() {
   useEffect(() => {
     if (loading || !firstVisit.current) return;
     firstVisit.current = false;
-    if (
-      view === "home" &&
-      flow === "play" &&
-      !works.length &&
-      getSetting<string>("hello", "") !== "done"
-    )
+    if (view !== "home" || flow !== "play") return;
+    if (!works.length && getSetting<string>("hello", "") !== "done")
       go("hello");
-  }, [loading, view, flow, works.length, go]);
+    // 다시 온 아이: 하던 작품이 있으면 글이 많은 첫 화면 대신 모험 지도에서 시작한다.
+    // (주소를 직접 열었을 때만이다. 메뉴에서 첫 화면으로 가면 첫 화면이 그대로 나온다.)
+    else if (works.length && mode === "child") go("missions");
+  }, [loading, view, flow, mode, works.length, go]);
   const edit = (fn: (d: Snapshot) => Snapshot, record = true) => {
     if (!active || readOnly) return;
     const current = worksRef.current.find((w) => w.id === active.id)!;
@@ -1470,6 +1469,8 @@ export default function App() {
                         else go("missions");
                       }}
                       exit={() => go("home")}
+                      lang={lang}
+                      setLang={setLang}
                     />
                   ) : parts[0] === "play" && active && mission ? (
                     <Adventure
@@ -1479,6 +1480,7 @@ export default function App() {
                       edit={edit}
                       updateWork={updateWork}
                       go={go}
+                      start={(next) => create(next)}
                     />
                   ) : parts[0] === "work" && active && mission ? (
                     <Workspace

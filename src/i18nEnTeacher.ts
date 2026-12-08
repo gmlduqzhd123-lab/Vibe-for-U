@@ -511,4 +511,8 @@ export const enTeacher: Record<string, string> = {
   "진행 순서 안내": "About the order of steps",
   "어린이·쉬운 모드는 먼저 눌러 보고 고친 뒤 적는 순서가 기본이에요. 활동지(1→5단계)와 함께 수업할 때는 학생 기기의 화면 위쪽 ‘화면 보기’에서 ‘활동지 순서로 하기’를 켜 주세요. 기록은 어느 순서로 해도 같은 다섯 단계로 남아요.":
     "In Kids and Easy modes, the default order is try first, fix, then write. When teaching with the worksheets (steps 1→5), turn on “Follow the worksheet order” under “Display” at the top of each student device. Records are kept as the same five steps in either order.",
+  "모험으로 끝냄 (목표·요청 글 없음)":
+    "Finished as an adventure (no goal or request text)",
+  "모험 모드로 끝낸 작품이에요. 예상·검사·설명은 카드에서 골랐고, 목표와 요청 글(1·2단계)은 적지 않았을 수 있어요.":
+    "This work was finished in adventure mode. The prediction, checks and explanation were picked from cards, and the goal and request text (stages 1–2) may not be written.",
 };

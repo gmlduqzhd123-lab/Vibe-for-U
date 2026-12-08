@@ -67,6 +67,14 @@ jobs:
           PW_BROWSER: ${{ matrix.browser }}
           # 컨테이너는 root로 돌아 HOME이 달라진다(브라우저가 설정 폴더를 만들 수 있게 맞춘다).
           HOME: ${{ matrix.container && '/root' || '/home/runner' }}
+      # 같은 빌드를 다른 주소(localhost)로 한 번 더 검사한다. 저장 상태가 주소에 묶여 있어
+      # 공개 사이트에서만 드러나던 실수(첫 모험·먼저 눌러 보는 흐름)를 병합 전에 잡는다.
+      - if: matrix.browser == 'chromium'
+        run: npx playwright test tests/fourteenth.spec.ts tests/fifteenth.spec.ts tests/sixteenth.spec.ts tests/seventeenth.spec.ts
+        env:
+          PW_BROWSER: chromium
+          PW_BASE: http://localhost:4173/pages-check/
+          HOME: /root
       # 화면 모습 검사가 찍은 휴대전화·태블릿·PC 사진(한국어·영어)을 사람이 훑어볼 수 있게 남긴다.
       - if: always() && matrix.browser == 'chromium'
         uses: actions/upload-artifact@v6

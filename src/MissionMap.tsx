@@ -13,7 +13,9 @@ import type { Navigate } from "./Pages";
 type State = "done" | "doing" | "new";
 export function missionState(works: Work[], id: string): State {
   const mine = works.filter((w) => w.missionId === id);
-  if (mine.some((w) => stageDone(w.draft).every(Boolean))) return "done";
+  // 모험 모드로 끝냈거나 공작소에서 다섯 단계를 모두 기록한 미션
+  if (mine.some((w) => w.adventureDone || stageDone(w.draft).every(Boolean)))
+    return "done";
   return mine.length ? "doing" : "new";
 }
 const mark: Record<State, string> = { done: "✓", doing: "…", new: "○" };
