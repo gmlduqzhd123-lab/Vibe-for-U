@@ -306,7 +306,7 @@
     font-size: 1.9375rem;
   }
   .role-home-eyebrow {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     margin-bottom: 12px;
   }
   .role-home-intro p {
@@ -341,7 +341,7 @@
     margin-top: 2px;
   }
   .role-home-overline {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
   .role-home-copy p {
     font-size: 0.75rem;
@@ -366,7 +366,7 @@
     min-height: 35px;
   }
   .role-home-footer {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     gap: 6px;
     padding: 22px 10px;
     margin-top: 22px;

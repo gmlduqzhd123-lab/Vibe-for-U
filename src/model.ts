@@ -413,6 +413,19 @@ export function correctionPrompt(
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
 }
+// 미션을 끝냈는지: 모험 모드로 끝까지 했거나 공작소에서 다섯 단계를 모두 기록했다.
+export const workFinished = (w: Work) =>
+  Boolean(w.adventureDone) || stageDone(w.draft).every(Boolean);
+// 미션의 진행 상태: 끝낸 작품이 있으면 완료, 작품이 있으면 진행 중.
+export type MissionState = "new" | "doing" | "done";
+export function missionState(id: string, works: Work[]): MissionState {
+  const attempts = works.filter((w) => w.missionId === id);
+  return attempts.some(workFinished)
+    ? "done"
+    : attempts.length
+      ? "doing"
+      : "new";
+}
 export function stageDone(d: Snapshot) {
   const current = d.checks.filter((c) => c.revision === d.revision);
   return [

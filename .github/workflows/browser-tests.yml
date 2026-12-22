@@ -70,7 +70,7 @@ jobs:
       # 같은 빌드를 다른 주소(localhost)로 한 번 더 검사한다. 저장 상태가 주소에 묶여 있어
       # 공개 사이트에서만 드러나던 실수(첫 모험·먼저 눌러 보는 흐름)를 병합 전에 잡는다.
       - if: matrix.browser == 'chromium'
-        run: npx playwright test tests/fourteenth.spec.ts tests/fifteenth.spec.ts tests/sixteenth.spec.ts tests/seventeenth.spec.ts
+        run: npx playwright test tests/fourteenth.spec.ts tests/fifteenth.spec.ts tests/sixteenth.spec.ts tests/seventeenth.spec.ts tests/eighteenth.spec.ts
         env:
           PW_BROWSER: chromium
           PW_BASE: http://localhost:4173/pages-check/

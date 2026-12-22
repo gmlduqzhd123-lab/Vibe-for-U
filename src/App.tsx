@@ -62,6 +62,7 @@ import { Icon, Mascot, Empty, Field } from "./ui";
 
 import { announceChange, useChanges, useWorkLock } from "./tabLock";
 import { ErrorBoundary } from "./ErrorBoundary";
+import { forgetViewState } from "./viewState";
 import {
   forgetHistory,
   loadHistory,
@@ -209,6 +210,20 @@ export default function App() {
       ? v.filter((id): id is string => typeof id === "string")
       : [];
   });
+  // 다른 탭에서 다음 사용자를 시작하면 이 탭도 접어 둔 목록을 따라간다.
+  useEffect(() => {
+    const sync = (e: StorageEvent) => {
+      if (e.key !== `${APP_PREFIX}hidden`) return;
+      const v = getSetting<unknown>("hidden", []);
+      setHidden(
+        Array.isArray(v)
+          ? v.filter((id): id is string => typeof id === "string")
+          : [],
+      );
+    };
+    addEventListener("storage", sync);
+    return () => removeEventListener("storage", sync);
+  }, []);
   const [lastId, setLastId] = useState<string>(() => getSetting("last", ""));
   // 화면 보기: 고대비, 읽기 쉬운 글꼴·넓은 줄 간격. 기기에 기억하고 문서 전체에 표시한다.
   const [display, setDisplayState] = useState(() => {
@@ -424,11 +439,21 @@ export default function App() {
     setModeState(v);
     setting("mode", v);
   };
+  // 같은 단추를 1초 안에 잇달아 누른 것인지(다른 미션·다른 작품은 막지 않는다).
+  const pressed = useRef({ key: "", at: 0 });
+  const again = (key: string) => {
+    const now = Date.now();
+    const same = pressed.current.key === key && now - pressed.current.at < 1000;
+    pressed.current = { key, at: now };
+    return same;
+  };
   const create = (
     m: Mission,
     normal = false,
     starter?: { prediction: string; reason: string },
   ) => {
+    // 단추를 잇달아 눌러도 작품은 하나만 만든다.
+    if (again(`create:${m.id}`)) return;
     const work = makeWork(m, normal);
     if (starter) {
       work.draft.prediction = starter.prediction;
@@ -485,7 +510,9 @@ export default function App() {
     go(`work/${work.id}/2`);
   };
   const parts = route.split("/");
-  const active = works.find((w) => w.id === parts[1]);
+  // 접어 둔(이전 사용자) 작품은 주소나 뒤로 가기로도 열지 않는다. 작품 선반에서 명시적으로 열어야 한다.
+  const folded = hidden.includes(parts[1] ?? "");
+  const active = folded ? undefined : works.find((w) => w.id === parts[1]);
   const lock = useWorkLock(
     parts[0] === "work" || parts[0] === "play" ? active?.id : undefined,
     refresh,
@@ -511,16 +538,17 @@ export default function App() {
   // 처음 온 아이: 이 기기에 작품이 없고 첫 모험을 한 적이 없으면, 첫 화면 대신 첫 모험을 연다.
   // 일반 입문자 모드나 활동지 순서를 고른 기기(수업용)에서는 열지 않는다.
   const firstVisit = useRef(true);
+  // 접어 둔(이전 사용자) 작품은 세지 않는다.
+  const shownCount = works.filter((w) => !hidden.includes(w.id)).length;
   useEffect(() => {
     if (loading || !firstVisit.current) return;
     firstVisit.current = false;
     if (view !== "home" || flow !== "play") return;
-    if (!works.length && getSetting<string>("hello", "") !== "done")
-      go("hello");
+    if (!shownCount && getSetting<string>("hello", "") !== "done") go("hello");
     // 다시 온 아이: 하던 작품이 있으면 글이 많은 첫 화면 대신 모험 지도에서 시작한다.
     // (주소를 직접 열었을 때만이다. 메뉴에서 첫 화면으로 가면 첫 화면이 그대로 나온다.)
-    else if (works.length && mode === "child") go("missions");
-  }, [loading, view, flow, mode, works.length, go]);
+    else if (shownCount && mode === "child") go("missions");
+  }, [loading, view, flow, mode, shownCount, go]);
   const edit = (fn: (d: Snapshot) => Snapshot, record = true) => {
     if (!active || readOnly) return;
     const current = worksRef.current.find((w) => w.id === active.id)!;
@@ -617,7 +645,9 @@ export default function App() {
     });
   };
   const exportAll = () => {
-    if (worksRef.current.length) backup(worksRef.current);
+    // 접어 둔(이전 사용자) 작품은 넣지 않는다.
+    const mine = worksRef.current.filter((w) => !hidden.includes(w.id));
+    if (mine.length) backup(mine);
     else message("백업할 작품이 없어요.");
   };
   const ask = (d: Dialog) => setDialog(d);
@@ -669,6 +699,44 @@ export default function App() {
         message("선택한 작품을 삭제했어요.");
       },
     });
+  // 복사본 만들기: 지금 편집본을 그대로 옮긴 새 작품을 만든다. 원래 작품과 그 버전·평가는 건드리지 않는다.
+  const duplicate = (w: Work) => {
+    if (again(`copy:${w.id}`)) return;
+    const stamp = now();
+    // 이름이 길어도 ‘(복사본)’ 표시는 잘리지 않게 한다. 검사·실행 기록이 그대로 이어지도록 편집본의 이름표(revision)는 바꾸지 않는다.
+    const tail = t("{title} (복사본)", { title: "" });
+    const draft = {
+      ...clone(w.draft),
+      title:
+        (w.draft.title || t("제목 없는 작품")).slice(
+          0,
+          LIMITS.short - tail.length,
+        ) + tail,
+    };
+    persist({
+      schemaVersion: w.schemaVersion,
+      id: uid(),
+      kind: w.kind,
+      missionId: w.missionId,
+      createdAt: stamp,
+      updatedAt: stamp,
+      editingLabel: "복사본 · 현재 편집본",
+      draft,
+      versions: [
+        {
+          id: uid(),
+          label: "복사한 작품",
+          at: stamp,
+          reason: "다른 작품을 복사해 시작",
+          data: clone(draft),
+        },
+      ],
+      feedback: null,
+      hintsUsed: 0,
+      selfAssessment: null,
+    });
+    message(t("「{title}」을 만들었어요.", { title: draft.title }));
+  };
   const clearAll = () =>
     ask({
       title: "이 앱의 데이터 전체를 삭제할까요?",
@@ -686,6 +754,7 @@ export default function App() {
         void import("./lessonData").then((m) => m.resetRubric());
         histories.current.clear();
         forgetHistory();
+        forgetViewState();
         announceChange();
         pending.current.clear();
         setAll([]);
@@ -702,11 +771,28 @@ export default function App() {
         go("home");
       },
     });
+  // 첫 모험을 했다는 표시와 스티커를 접어 두거나(다음 사용자 시작) 되돌린다(공용 기록 다시 열기).
+  const foldHello = (fold: boolean) => {
+    try {
+      for (const name of ["hello", "helloSticker"]) {
+        const [from, to] = fold
+          ? [APP_PREFIX + name, `${APP_PREFIX}folded:${name}`]
+          : [`${APP_PREFIX}folded:${name}`, APP_PREFIX + name];
+        const v = localStorage.getItem(from);
+        if (v === null) continue;
+        localStorage.setItem(to, v);
+        localStorage.removeItem(from);
+      }
+    } catch {
+      // 옮기지 못해도 작품은 이미 접어 두었다.
+    }
+  };
   const nextUser = () =>
     ask({
       title: "다음 사용자를 시작할까요?",
       body: "기존 작품은 삭제하지 않지만 목록에서 접어 두고, 이어서 학습 연결을 비워요. 공용 기록은 내 작품 화면에서 명시적으로 다시 열 수 있어요. 다음 사용자는 새 미션부터 시작해요.",
-      backup: works,
+      // 이미 접어 둔(그 전 사용자) 작품은 지금 사용자의 백업에 넣지 않는다.
+      backup: works.filter((w) => !hidden.includes(w.id)),
       action: async () => {
         await flush();
         const ids = worksRef.current.map((w) => w.id);
@@ -717,13 +803,22 @@ export default function App() {
         forgetHistory();
         setHidden(ids);
         setLastId("");
-        go("home");
+        // 이전 사용자가 열어 둔 친구 작품, 찾던 낱말, 첫 모험 스티커도 다음 사용자에게 넘기지 않는다.
+        setPeerRequest(null);
+        setPeerResponse(null);
+        forgetViewState();
+        // 첫 모험 표시는 접어 두었다가, 공용 기록을 다시 열면 되돌린다.
+        foldHello(true);
+        // 먼저 눌러 보는 화면이면 다음 사용자도 첫 모험부터 시작한다.
+        go(flow === "play" ? "hello" : "home");
         message("다음 사용자는 새 작품으로 시작해요.");
       },
       label: "다음 사용자로 시작",
     });
   const saveVersion = (label: string) => {
     if (!active || blocked()) return;
+    // 저장 단추를 잇달아 눌러도 같은 버전은 하나만 남기고, 두 번째 누름이 안내를 덮지 않게 한다.
+    if (again(`version:${active.id}`)) return;
     if (active.versions.length >= LIMITS.versions) {
       message("버전은 작품당 30개까지예요. 파일로 백업해 주세요.");
       return;
@@ -948,7 +1043,9 @@ export default function App() {
       if (peer === "response") {
         const r = validatePeerResponse(data);
         await flush();
-        const target = worksRef.current.find((w) => w.id === r.workId);
+        const target = worksRef.current.find(
+          (w) => w.id === r.workId && !hidden.includes(w.id),
+        );
         // 작품을 파일로 옮겨 이름표가 바뀌었으면 학생이 붙일 작품을 고른다.
         if (!target) {
           setPeerResponse(r);
@@ -1221,6 +1318,23 @@ export default function App() {
                         {t("활동지 순서로 하기 (1→5단계)")}
                       </label>
                     )}
+                    {/* 전자칠판·태블릿에서 주소창 없이 넓게 쓴다. 지원하지 않는 기기에서는 보이지 않는다. */}
+                    {document.fullscreenEnabled ? (
+                      <button
+                        onClick={(e) => {
+                          void (
+                            document.fullscreenElement
+                              ? document.exitFullscreen()
+                              : document.documentElement.requestFullscreen()
+                          )?.catch(() => {});
+                          const menu = e.currentTarget.closest("details")!;
+                          menu.open = false;
+                          menu.querySelector("summary")?.focus();
+                        }}
+                      >
+                        {t("전체 화면 켜기·끄기")}
+                      </button>
+                    ) : null}
                   </div>
                 </details>
                 <label className="mode-select lang-select">
@@ -1407,7 +1521,7 @@ export default function App() {
                       receiveWork={receiveWork}
                       receiveFeedback={(p) => {
                         const target = worksRef.current.find(
-                          (w) => w.id === p.workId,
+                          (w) => w.id === p.workId && !hidden.includes(w.id),
                         );
                         if (!target) return false;
                         persist({ ...target, feedback: p.feedback });
@@ -1452,6 +1566,7 @@ export default function App() {
                       }
                       importFile={() => importInput.current?.click()}
                       remove={remove}
+                      duplicate={duplicate}
                       nextUser={nextUser}
                       clearAll={clearAll}
                       hiddenCount={works.length - visible.length}
@@ -1459,6 +1574,7 @@ export default function App() {
                       reveal={() => {
                         setHidden([]);
                         setting("hidden", []);
+                        foldHello(false);
                       }}
                     />
                   ) : parts[0] === "hello" ? (
@@ -1526,6 +1642,25 @@ export default function App() {
                       }
                       message={message}
                     />
+                  ) : folded ? (
+                    <Empty title={t("이전 사용자의 작품이에요")}>
+                      <p>
+                        {t(
+                          "다음 사용자를 시작해서 이 작품은 접어 두었어요. 내 작품이 맞다면 작품 선반에서 ‘공용 기기 기록을 명시적으로 열기’를 눌러 주세요.",
+                        )}
+                      </p>
+                      <div className="button-row">
+                        <button
+                          className="primary"
+                          onClick={() => go("missions")}
+                        >
+                          {t("새 미션 고르기")}
+                        </button>
+                        <button onClick={() => go("library")}>
+                          {t("작품 선반으로")}
+                        </button>
+                      </div>
+                    </Empty>
                   ) : (
                     <Empty title={t("이 작품이나 미션을 찾을 수 없어요")}>
                       <p>

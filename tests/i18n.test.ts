@@ -1,8 +1,9 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { addTranslations, translate } from "../src/i18n";
-import { en as student } from "../src/i18nEn";
+import { en as first } from "../src/i18nEn";
+import { enMore } from "../src/i18nEnMore";
 import { enTeacher } from "../src/i18nEnTeacher";
-const en = { ...student, ...enTeacher };
+const en = { ...first, ...enMore, ...enTeacher };
 import { stageNames, kindNames, aiStatus, makeWork } from "../src/model";
 import { dirNames, autoChecks } from "../src/engines";
 import { missions, quiz, story, timer } from "../src/data";
