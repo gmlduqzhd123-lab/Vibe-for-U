@@ -120,7 +120,7 @@ test("버그가 없는 미션: 설정 화면 대신 ‘한 가지 바꾸기’ �
   // 끝낸 미션은 지도에서도 끝낸 것으로 보인다.
   await page.goto("#/missions");
   await expect(
-    page.getByRole("button", { name: /타이머 1 · .* · 다섯 단계 기록 완료/ }),
+    page.getByRole("button", { name: /타이머 1 · .* · 끝낸 미션/ }),
   ).toBeVisible();
 });
 

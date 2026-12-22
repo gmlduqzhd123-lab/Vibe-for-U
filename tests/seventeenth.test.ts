@@ -3,7 +3,7 @@ import { missions } from "../src/data";
 import { diagnose } from "../src/diagnose";
 import { quickFor } from "../src/quickFix";
 import { missionIntro, settle, tweaks } from "../src/adventureData";
-import { missionState } from "../src/MissionMap";
+import { missionState } from "../src/model";
 import { makeWork } from "../src/model";
 
 const same = (text: string) => text;
@@ -58,8 +58,8 @@ describe("모험 모드의 미션별 자료", () => {
   });
   it("모험으로 끝낸 미션은 지도에서도 끝낸 것으로 보인다", () => {
     const w = makeWork(missions[0]);
-    expect(missionState([w], missions[0].id)).toBe("doing");
-    expect(missionState([{ ...w, adventureDone: true }], missions[0].id)).toBe(
+    expect(missionState(missions[0].id, [w])).toBe("doing");
+    expect(missionState(missions[0].id, [{ ...w, adventureDone: true }])).toBe(
       "done",
     );
   });

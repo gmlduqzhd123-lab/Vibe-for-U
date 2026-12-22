@@ -6,12 +6,14 @@ import type { MissionText } from "./missionsEn";
 let english: Record<string, MissionText> | null = null;
 export async function loadEnglishMissions() {
   if (!english) {
-    const [m, more, teacher] = await Promise.all([
+    const [m, more, rest, teacher] = await Promise.all([
       import("./missionsEn"),
       import("./i18nEn"),
+      import("./i18nEnMore"),
       import("./i18nEnTeacher"),
     ]);
     addTranslations("en", more.en);
+    addTranslations("en", rest.enMore);
     addTranslations("en", teacher.enTeacher);
     applyEnglishFixes();
     english = m.missionsEn;

@@ -1,9 +1,16 @@
 import "./late.css";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { missions } from "./data";
-import { kindNames, kinds, stageDone } from "./model";
-import type { Kind, Mission, Work } from "./model";
+import {
+  kindNames,
+  kinds,
+  missionState,
+  stageDone,
+  workFinished,
+} from "./model";
+import type { Kind, Mission, MissionState, Work } from "./model";
 import { Empty, Icon, Pill } from "./ui";
+import { useViewState } from "./viewState";
 import { StoragePanel } from "./storageHealth";
 import { helloSticker } from "./adventureData";
 import { SpeakButton } from "./Speak";
@@ -28,8 +35,14 @@ export function Missions({
   const lang = useLang();
   const picks = useMemo(() => recommend(works), [works]);
   // 미션 찾기: 제목·목표 글로 찾고, 진행 상태로 걸러 본다.
-  const [query, setQuery] = useState("");
-  const [state, setState] = useState<MissionState | "all">("all");
+  // 미션을 열었다가 뒤로 돌아와도 찾던 낱말과 고른 상태가 남는다.
+  const [find, setFind] = useViewState("missions", { query: "", state: "all" });
+  const query = find.query;
+  const state = missionStates.some(([id]) => id === find.state)
+    ? (find.state as MissionState)
+    : "all";
+  const setQuery = (query: string) => setFind({ query });
+  const setState = (state: MissionState | "all") => setFind({ state });
   const shown = missions
     .map((m) => localizeMission(m, lang))
     .filter((m) => !valid || m.kind === filter)
@@ -219,29 +232,22 @@ export function Missions({
     </>
   );
 }
-// 미션의 진행 상태: 다섯 단계를 다 기록한 작품이 있으면 완료, 작품이 있으면 진행 중.
-export type MissionState = "new" | "doing" | "done";
+export { missionState };
+export type { MissionState };
 export const missionStates: [MissionState, string][] = [
   ["new", "아직 시작하지 않음"],
   ["doing", "진행 중"],
-  ["done", "기록 완료"],
+  ["done", "끝낸 미션"],
 ];
-export function missionState(id: string, works: Work[]): MissionState {
-  const attempts = works.filter((w) => w.missionId === id);
-  return attempts.some((w) => stageDone(w.draft).every(Boolean))
-    ? "done"
-    : attempts.length
-      ? "doing"
-      : "new";
-}
 // 띄어쓰기로 나눈 낱말이 모두 제목·목표·할 일·앱 종류 이름 가운데 어딘가에 있으면 찾은 것으로 본다.
-export function missionMatches(m: Mission, query: string, kindName = "") {
-  const text = [m.title, m.goal, m.task, kindName].join(" ").toLowerCase();
-  return query
+const hasWords = (text: string, query: string) =>
+  query
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean)
-    .every((word) => text.includes(word));
+    .every((word) => text.toLowerCase().includes(word));
+export function missionMatches(m: Mission, query: string, kindName = "") {
+  return hasWords([m.title, m.goal, m.task, kindName].join(" "), query);
 }
 export function MissionDetail({
   mission: m,
@@ -342,12 +348,37 @@ export function MissionDetail({
     </>
   );
 }
+// 작품 선반: 작품이 이만큼 모이면 찾기·종류·정렬을 보여 주고, 한 번에 이만큼씩 그린다.
+export const LIBRARY_FIND_FROM = 7;
+export const LIBRARY_PAGE = 24;
+export const workSorts: [string, string][] = [
+  ["recent", "최근에 고친 순"],
+  ["old", "오래된 순"],
+  ["name", "이름순"],
+];
+// 띄어쓰기로 나눈 낱말이 모두 작품 이름·앱 종류 이름 가운데 어딘가에 있으면 찾은 것으로 본다.
+export function workMatches(w: Work, query: string, kindName = "") {
+  return hasWords(`${w.draft.title} ${kindName}`, query);
+}
+export function sortWorks(works: Work[], sort: string) {
+  const byRecent = (a: Work, b: Work) => b.updatedAt.localeCompare(a.updatedAt);
+  return [...works].sort(
+    sort === "name"
+      ? (a, b) =>
+          a.draft.title.localeCompare(b.draft.title, "ko", { numeric: true }) ||
+          byRecent(a, b)
+      : sort === "old"
+        ? (a, b) => byRecent(b, a)
+        : byRecent,
+  );
+}
 export function Library({
   works,
   go,
   exportAll,
   importFile,
   remove,
+  duplicate,
   nextUser,
   clearAll,
   hiddenCount,
@@ -359,6 +390,7 @@ export function Library({
   exportAll: () => void;
   importFile: () => void;
   remove: (w: Work) => void;
+  duplicate: (w: Work) => void;
   nextUser: () => void;
   clearAll: () => void;
   hiddenCount: number;
@@ -376,6 +408,47 @@ export function Library({
   }, []);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const reminder = useMemo(() => backupDue(works), [works, tick]);
+  // 작품이 많아지면 찾기·종류·정렬을 보여 주고, 한 번에 24개씩만 그린다(작품 1,000개에서도 바로 열리게).
+  // 찾던 조건과 펼친 개수는 작품을 열었다가 돌아와도 남는다.
+  const [find, setFind] = useViewState("library", {
+    query: "",
+    kind: "all",
+    sort: "recent",
+    shown: LIBRARY_PAGE,
+  });
+  const usedKinds = kinds.filter((k) => works.some((w) => w.kind === k));
+  // 그 종류의 작품이 이제 없으면(모두 지웠거나 값이 깨졌으면) 모든 종류로 본다.
+  const kind = (usedKinds as string[]).includes(find.kind) ? find.kind : "all";
+  // 앱 종류 이름은 화면 언어의 번역표가 도착하면 바뀌므로, 이름 자체를 다시 계산할 조건으로 둔다.
+  const names = kinds.map((k) => t(kindNames[k])).join("|");
+  const found = useMemo(() => {
+    const name = names.split("|");
+    return sortWorks(
+      works.filter(
+        (w) =>
+          (kind === "all" || w.kind === kind) &&
+          workMatches(w, find.query, name[kinds.indexOf(w.kind)]),
+      ),
+      find.sort,
+    );
+  }, [works, kind, find.query, find.sort, names]);
+  const finding = Boolean(find.query.trim()) || kind !== "all";
+  const page = found.slice(0, Math.max(LIBRARY_PAGE, find.shown));
+  const findInput = useRef<HTMLInputElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  // 조건을 지우면 단추가 사라지므로 초점을 찾기 칸으로 옮긴다.
+  const clearFind = () => {
+    setFind({ query: "", kind: "all", shown: LIBRARY_PAGE });
+    findInput.current?.focus();
+  };
+  // 더 보기를 누르면 새로 나온 첫 작품으로 초점을 옮긴다(단추가 사라져도 초점을 잃지 않게).
+  const focusCard = useRef(-1);
+  useEffect(() => {
+    if (focusCard.current < 0) return;
+    const cards = grid.current?.querySelectorAll<HTMLElement>(".work-card");
+    cards?.item(focusCard.current)?.querySelector("button")?.focus();
+    focusCard.current = -1;
+  }, [page.length]);
   return (
     <>
       <div className="page-heading">
@@ -449,20 +522,76 @@ export function Library({
           </button>
         </div>
       ) : null}
-      {works.length ? (
-        <div className="work-grid">
-          {[...works]
-            .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-            .map((w) => (
+      {works.length >= LIBRARY_FIND_FROM ? (
+        <div className="mission-find work-find">
+          <label className="field">
+            <span>{t("작품 찾기")}</span>
+            <input
+              ref={findInput}
+              type="search"
+              value={find.query}
+              maxLength={40}
+              placeholder={t("예: 작품 이름, 퀴즈")}
+              onChange={(e) =>
+                setFind({ query: e.target.value, shown: LIBRARY_PAGE })
+              }
+            />
+          </label>
+          <label className="field">
+            <span>{t("앱 종류")}</span>
+            <select
+              value={kind}
+              onChange={(e) =>
+                setFind({ kind: e.target.value, shown: LIBRARY_PAGE })
+              }
+            >
+              <option value="all">{t("모든 종류")}</option>
+              {usedKinds.map((k) => (
+                <option key={k} value={k}>
+                  {t(kindNames[k])}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span>{t("정렬")}</span>
+            <select
+              value={find.sort}
+              onChange={(e) => setFind({ sort: e.target.value })}
+            >
+              {workSorts.map(([id, label]) => (
+                <option key={id} value={id}>
+                  {t(label)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {finding ? (
+            <button onClick={clearFind}>{t("조건 지우기")}</button>
+          ) : null}
+          <p role="status" className="muted small">
+            {t("작품 {n}개 가운데 {m}개를 찾았어요.", {
+              n: works.length,
+              m: found.length,
+            })}
+          </p>
+        </div>
+      ) : null}
+      {page.length ? (
+        <>
+          <div className="work-grid" ref={grid}>
+            {page.map((w) => (
               <article className="panel work-card" key={w.id}>
                 <div className="project-card-top">
                   <span className={`project-icon ${w.kind}`}>
                     <Icon name={w.kind} />
                   </span>
-                  <Pill tone="paper">
-                    {t("{n} / 5단계 기록", {
-                      n: stageDone(w.draft).filter(Boolean).length,
-                    })}
+                  <Pill tone={w.adventureDone ? "green" : "paper"}>
+                    {w.adventureDone
+                      ? t("모험 완료")
+                      : t("{n} / 5단계 기록", {
+                          n: stageDone(w.draft).filter(Boolean).length,
+                        })}
                   </Pill>
                 </div>
                 <h2>{w.draft.title || t("제목 없는 작품")}</h2>
@@ -485,6 +614,14 @@ export function Library({
                     {t("포트폴리오")}
                   </button>
                   <button
+                    aria-label={t("{title} 복사본 만들기", {
+                      title: w.draft.title,
+                    })}
+                    onClick={() => duplicate(w)}
+                  >
+                    {t("복사본")}
+                  </button>
+                  <button
                     className="danger-text"
                     aria-label={t("{title} 삭제", { title: w.draft.title })}
                     onClick={() => remove(w)}
@@ -495,7 +632,33 @@ export function Library({
                 </div>
               </article>
             ))}
-        </div>
+          </div>
+          {found.length > page.length ? (
+            <div className="button-row work-more">
+              <button
+                onClick={() => {
+                  focusCard.current = page.length;
+                  setFind({ shown: page.length + LIBRARY_PAGE });
+                }}
+              >
+                {t("작품 {n}개 더 보기", {
+                  n: Math.min(LIBRARY_PAGE, found.length - page.length),
+                })}
+              </button>
+              <span className="muted small">
+                {t("{n}개 가운데 {m}개를 보고 있어요.", {
+                  n: found.length,
+                  m: page.length,
+                })}
+              </span>
+            </div>
+          ) : null}
+        </>
+      ) : works.length ? (
+        <Empty title={t("찾는 작품이 없어요")}>
+          <p>{t("다른 낱말로 찾거나 조건을 지워 보세요.")}</p>
+          <button onClick={clearFind}>{t("조건 지우기")}</button>
+        </Empty>
       ) : (
         <Empty title={t("첫 생각을 담을 빈 선반이에요")}>
           <p>
@@ -545,11 +708,7 @@ export function Library({
 export function stickers(works: Work[]) {
   // 모험 모드로 끝냈거나 공작소에서 다섯 단계를 모두 기록한 미션
   const done = missions.filter((m) =>
-    works.some(
-      (w) =>
-        w.missionId === m.id &&
-        (w.adventureDone || stageDone(w.draft).every(Boolean)),
-    ),
+    works.some((w) => w.missionId === m.id && workFinished(w)),
   );
   const detective = works.filter(
     (w) =>

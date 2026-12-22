@@ -105,7 +105,15 @@ test("다음 사용자를 시작하면 이전 사용자의 되돌리기 기록�
   );
   expect(kept).toEqual([]);
 
-  // 접힌 기록을 일부러 다시 열어도 이전 편집은 되돌릴 수 없다.
+  // 접힌 작품은 주소로는 열리지 않는다. 작품 선반에서 일부러 다시 열어도 이전 편집은 되돌릴 수 없다.
+  await page.goto(`#/work/${id}/0`);
+  await expect(
+    page.getByRole("heading", { name: "이전 사용자의 작품이에요" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "작품 선반으로" }).click();
+  await page
+    .getByRole("button", { name: "공용 기기 기록을 명시적으로 열기" })
+    .click();
   await page.goto(`#/work/${id}/0`);
   await expect(title).toHaveValue("이전 사용자 제목");
   await expect(page.getByRole("button", { name: "↶ 되돌리기" })).toBeDisabled();

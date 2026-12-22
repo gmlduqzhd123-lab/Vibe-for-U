@@ -1,5 +1,5 @@
 // 교사 화면(교사 자료실·학급 모으기·미션 만들기·수업 진행 화면 등)에서만 쓰는 영어 번역.
-// 학생 화면 번역(src/i18nEn.ts)과 나눠 두어 파일 하나가 너무 커지지 않게 한다. 영어를 고르면 둘을 함께 불러온다.
+// 학생 화면 번역(src/i18nEn.ts·src/i18nEnMore.ts)과 나눠 두어 파일 하나가 너무 커지지 않게 한다. 영어를 고르면 모두 함께 불러온다.
 export const enTeacher: Record<string, string> = {
   "평가 목록을 이 기기에 보관하지 못했어요. CSV나 평가 파일로 내려받아 두세요.":
     "Couldn't keep the rating list on this device. Download it as a CSV or rating file.",
